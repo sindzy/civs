@@ -1,2 +1,2 @@
 # civs
-civs development timechart
+worldwide civs over time development visualization 
