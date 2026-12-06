@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CIVS data: raw downloads are re-fetched by the pipeline, not committed
+data/raw/

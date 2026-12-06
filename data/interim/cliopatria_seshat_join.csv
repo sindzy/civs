@@ -1,0 +1,1390 @@
+Name,FromYear,ToYear,Area,Type,Wikipedia,Wikidata,SeshatID,Components,MemberOf,year,seshat_id_used,tier
+Xia Dynasty,-2100,-1601,92729.42004460281,POLITY,Xia dynasty,Q169705,,,,-2000,,unmatched
+Indus Valley Civilization,-2000,-1801,754732.7512173573,POLITY,Indus Valley Civilisation,Q42534,pk_kachi_urban_2,,,-2000,pk_kachi_urban_2,T1
+Sumerian City-States,-2000,-1801,53906.97475454755,POLITY,Sumer,Q35355,,,,-2000,,unmatched
+Elam,-2000,-1801,111361.52737181543,POLITY,Elam,Q128904,ir_elam_2,,,-2000,ir_elam_2,T1
+Middle Kingdom of Egypt,-2000,-1801,93701.5063473177,POLITY,Middle Kingdom of Egypt,Q191324,eg_middle_k,,,-2000,eg_middle_k,T0
+Minoan civilization,-1600,-1401,5599.134927159391,POLITY,Minoan civilization,Q134178,gr_crete_new_palace,,,-1500,gr_crete_new_palace,T1
+Elam,-1600,-1401,79182.68041912907,POLITY,Elam,Q128904,ir_elam_4,,,-1500,ir_elam_4,T1
+Hittites,-1500,-1401,58009.15293778537,POLITY,Hittites,Q5406,tr_hatti_old_k,,,-1500,tr_hatti_old_k,T0
+Shang Dynasty,-1500,-1241,154291.40214316867,POLITY,Shang dynasty,Q128938,cn_erligang,,,-1500,cn_erligang,T0
+First Sealand Dynasty,-1500,-1401,15392.231756329229,POLITY,First Sealand dynasty,Q7440601,,,,-1500,,unmatched
+Mitanni,-1500,-1401,189098.75356756404,POLITY,Mitanni,Q178665,,,,-1500,,unmatched
+Mycenaean Greece,-1500,-1401,45638.38471298109,POLITY,Mycenaean Greece,Q181264,,,,-1500,,unmatched
+Assyria,-1500,-1401,35890.806733354344,POLITY,Assyria,Q41137,,,,-1500,,unmatched
+New Kingdom of Egypt,-1500,-1401,703225.8854191285,POLITY,New Kingdom of Egypt,Q180568,eg_new_k_1,,,-1500,eg_new_k_1,T0
+Babylonia,-1500,-1401,119168.63280093172,POLITY,Babylonia,Q47690,iq_babylonia_2,,,-1500,iq_babylonia_2,T1
+Zhou Dynasty,-1000,-751,699703.6222999113,POLITY,Zhou dynasty,Q35216,cn_western_zhou_dyn,,,-1000,cn_western_zhou_dyn,T0
+Babylonia,-1000,-901,25139.896206431895,POLITY,Babylonia,Q47690,iq_bazi_dyn,,,-1000,iq_bazi_dyn,T1
+Kingdom of Israel,-1000,-901,19967.986786330228,POLITY,Kingdom of Israel (united monarchy),Q3185305,il_yisrael,,,-1000,il_yisrael,T0
+Greek Dark Ages,-1000,-801,60721.06547164757,POLITY,Greek Dark Ages,Q210443,,,,-1000,,unmatched
+Twenty-first Dynasty of Egypt,-1000,-901,340683.3859279985,POLITY,Twenty-first Dynasty of Egypt,Q748151,,,,-1000,,unmatched
+Elam,-1000,-901,19417.69429373603,POLITY,Elam,Q128904,ir_elam_8,,,-1000,ir_elam_8,T1
+Assyria,-1000,-901,25523.096974299526,POLITY,Assyria,Q41137,iq_middle_assyrian_emp,,,-1000,iq_middle_assyrian_emp,id_not_in_polaris
+Neo-Hittite states,-1000,-801,24684.844989977246,POLITY,Neo-Hittite states,Q770281,tr_neo_hittite_k,,,-1000,tr_neo_hittite_k,T1
+Phoenicia,-1000,-901,12782.536153172792,POLITY,Phoenicia,Q41642,lb_phoenician_emp,,(Phoenician Empire),-1000,lb_phoenician_emp,T0
+Kingdom of Kush,-1000,-801,336087.05094295373,POLITY,Kingdom of Kush,Q241790,,,,-1000,,unmatched
+Philistia,-1000,-901,7584.233369267132,POLITY,Philistia,Q7185566,,,,-1000,,unmatched
+Qin,-750,-481,56707.15688114858,POLITY,Qin (state),Q34756,,,(Spring and Autumn States),-500,,unmatched
+Eastern Zhou,-750,-481,9552.91583658411,POLITY,Eastern Zhou,Q307066,,,(Spring and Autumn States),-500,,unmatched
+Song,-750,-481,22523.03366561345,POLITY,Song (state),Q1065073,,,(Spring and Autumn States),-500,,unmatched
+Teng,-750,-481,4424.097882182787,POLITY,Teng (state),Q1356151,,,(Spring and Autumn States),-500,,unmatched
+Chen,-750,-481,5123.168393045173,POLITY,Chen (state),Q1069690,,,(Spring and Autumn States),-500,,unmatched
+Cao,-750,-481,4012.2402103519344,POLITY,Cao (state),Q284964,,,(Spring and Autumn States),-500,,unmatched
+Lu,-750,-481,43620.80506428693,POLITY,Lu (state),Q736936,,,(Spring and Autumn States),-500,,unmatched
+Zheng,-750,-481,5278.024316337083,POLITY,Zheng (state),Q197598,,,(Spring and Autumn States),-500,,unmatched
+Cai,-750,-481,3783.94888984511,POLITY,Cai (state),Q1025803,,,(Spring and Autumn States),-500,,unmatched
+Zhu,-750,-481,6599.905608590548,POLITY,Zhu (state),Q227007,,,(Spring and Autumn States),-500,,unmatched
+Yan,-750,-481,49457.112504082506,POLITY,Yan (state),Q1055713,,,(Spring and Autumn States),-500,,unmatched
+Xu,-750,-481,4636.912571445049,POLITY,Xu (state),Q2650109,,,(Spring and Autumn States),-500,,unmatched
+Chu,-700,-481,352884.9837705495,POLITY,Chu (state),Q504759,cn_chu_dyn_spring_autumn,,(Spring and Autumn States),-500,cn_chu_dyn_spring_autumn,T1
+Hadhramaut,-700,-351,85892.7729172675,POLITY,Kingdom of Hadhramaut,Q369778,,,,-500,,unmatched
+Olmec Civilization,-650,-367,17269.34119539971,POLITY,Olmecs,Q135364,,,,-500,,unmatched
+Kingdom of Kush,-630,346,336087.2352405647,POLITY,Kingdom of Kush,Q241790,,,,-500,,unmatched
+Janapada of Avanti,-600,-405,5212.665262984857,POLITY,Avanti (region),Q4827705,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Malla,-600,-451,5538.840773360937,POLITY,Malla (tribe),Q1376303,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Vajji,-600,-481,5163.4980201952485,POLITY,Vajjika League,Q605199,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Cedī,-600,-451,4502.707554620092,POLITY,Cedī (tribe),Q124207979,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Kuru,-600,-405,5153.757143151807,POLITY,Kuru kingdom,Q1068408,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Kosala,-600,-451,5095.99064800244,POLITY,Kosala,Q756854,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Matsya,-600,-405,5219.6544750666535,POLITY,Matsya (tribe),Q2665398,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Surasena,-600,-405,5198.609054233418,POLITY,Surasena,Q1330149,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Pañcāla,-600,-405,5065.170773493394,POLITY,Pañcāla,Q558603,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Vatsa,-600,-451,4014.8040977923347,POLITY,Vatsa,Q1331184,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Janapada of Kāśī,-600,-451,5147.350084008417,POLITY,Kāśī (kingdom),Q12660335,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Sabaeans,-550,-451,64648.25992337239,POLITY,Sabaeans,Q216068,ye_sabaean_commonwealth,,,-500,ye_sabaean_commonwealth,T1
+Peloponnesian League,-550,-481,15482.772270521544,POLITY,Peloponnesian League,Q208742,,,,-500,,unmatched
+Wey,-550,-481,6957.967175828936,POLITY,Wey (state),Q1147897,,,(Spring and Autumn States),-500,,unmatched
+Scythia,-550,-451,645195.7607542672,POLITY,Scythians,Q131802,,,,-500,,unmatched
+Qi,-550,-481,86849.95797603372,POLITY,Qi (state),Q837855,cn_qi_spring_autumn,,(Spring and Autumn States),-500,cn_qi_spring_autumn,id_not_in_polaris
+Janapada of Aśmaka,-550,-351,5411.5305571425515,POLITY,Asmaka,Q1194906,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Jin,-550,-481,152547.2510944379,POLITY,Jin (Chinese state),Q912043,cn_jin_spring_and_autumn,,(Spring and Autumn States),-500,cn_jin_spring_and_autumn,T1
+Wu,-500,-481,82924.09577919602,POLITY,Wu (state),Q912068,cn_wu_confederacy,,(Spring and Autumn States),-500,cn_wu_confederacy,T1
+Greek City-States,-500,-481,145922.21341815568,POLITY,Polis,Q148837,,,,-500,,unmatched
+Yue,-500,-481,110380.19317102038,POLITY,Yue (state),Q1137403,cn_yue_dyn,,,-500,cn_yue_dyn,T1
+Roman Republic,-500,-338,1096.9547197460704,POLITY,Roman Republic,Q17167,it_roman_rep_1,,,-500,it_roman_rep_1,T0
+Carthage,-500,-481,123900.58267309584,POLITY,Ancient Carthage,Q2429397,tn_carthage_emp,,,-500,tn_carthage_emp,id_not_in_polaris
+Etruscans,-500,-451,64511.06915268795,POLITY,Etruscan civilization,Q17161,,,,-500,,unmatched
+Zapotec Civilization,-500,-292,6418.466753079946,POLITY,Zapotec civilization,Q844750,mx_monte_alban_1_early,,,-500,mx_monte_alban_1_early,T0
+Magadha - Haryanka Dynasty,-500,-481,32943.68609860782,POLITY,Haryanka dynasty,Q12459974,in_mahajanapada,,(Mahajanapadas),-500,in_mahajanapada,T1
+Macedonian Empire,-500,-481,27961.67944174154,POLITY,Macedonia (ancient kingdom),Q83958,,,(Macedonian Empire),-500,,unmatched
+Achaemenid Empire,-500,-481,5552963.897692935,POLITY,Achaemenid Empire,Q389688,ir_achaemenid_emp,,,-500,ir_achaemenid_emp,T0
+Kingdom of Kush,-630,346,336087.2352405647,POLITY,Kingdom of Kush,Q241790,,,,1,,unmatched
+Early Cheras,-291,305,25211.354499749377,POLITY,Chera dynasty,Q877155,in_cheras_1,,,1,in_cheras_1,id_not_in_polaris
+Early Pandyas,-291,305,32381.25002083493,POLITY,Early Pandyas,Q3532152,in_pandya_emp_1,,,1,in_pandya_emp_1,T1
+Anurādhapura,-291,77,73472.33866957748,POLITY,Anuradhapura,Q5724,sl_anuradhapura_1,,,1,sl_anuradhapura_1,T1
+Mayan City-States,-247,259,197645.65787272184,POLITY,Maya civilization,Q28567,,,,1,,unmatched
+Early Cholas,-225,305,28659.12342518422,POLITY,Early Cholas,Q3532146,in_cholas_1,,,1,in_cholas_1,T1
+Mahan confederacy,-91,346,49630.40943930922,POLITY,Mahan confederacy,Q704278,,,,1,,unmatched
+Byeonhan confederacy,-91,42,13652.852602408379,POLITY,Byeonhan confederacy,Q1378584,,,,1,,unmatched
+Jinhan,-91,346,23334.130340690397,POLITY,Jinhan confederacy,Q701273,,,,1,,unmatched
+Zapotec Civilization,-91,206,69434.1085925428,POLITY,Zapotec civilization,Q844750,mx_monte_alban_2,,,1,mx_monte_alban_2,T0
+Caucasian Iberia,-63,259,35702.22086297716,POLITY,Kingdom of Iberia,Q19083,,,,1,,unmatched
+Kingdom of Armenia,-63,8,241426.42674747133,POLITY,Kingdom of Armenia (antiquity),Q208404,am_artaxiad_dyn,,,1,am_artaxiad_dyn,T1
+Caucasian Albania,-63,259,50255.47302388971,POLITY,Caucasian Albania,Q177076,,,,1,,unmatched
+Kingdom of Gordyene,-63,113,14248.020137598422,POLITY,Corduene,Q29237,,,,1,,unmatched
+Kingdom of Commagene,-63,22,9719.67521848925,POLITY,Commagene,Q332137,,,,1,,unmatched
+Lazica,-63,67,28595.540780363044,POLITY,Lazica,Q136884,,,,1,,unmatched
+Cimmerian Bosporus,-63,67,24746.1840298721,POLITY,Bosporan Kingdom,Q321371,,,,1,,unmatched
+Kingdom of Adiabene,-63,116,13310.122997191791,POLITY,Adiabene,Q149747,,,,1,,unmatched
+Dayuan,-50,13,50940.52245409346,POLITY,Dayuan,Q1179260,,,,1,,unmatched
+Teotihuacan,-50,105,5784.33233248205,POLITY,Teotihuacan,Q172613,,,,1,,unmatched
+Kingdom of Axum,-50,237,96835.2880770454,POLITY,Kingdom of Aksum,Q139377,et_aksum_emp_1,,,1,et_aksum_emp_1,T0
+Wusun,-50,5,194516.7032931764,POLITY,Wusun,Q854062,,,,1,,unmatched
+Mauretania,-41,42,215091.69674439877,POLITY,Mauretania,Q309272,ma_mauretania,,,1,ma_mauretania,T1
+Xiongnu,-40,5,2404134.1701779426,POLITY,Xiongnu,Q188836,mn_hunnu_late,,,1,mn_hunnu_late,T1
+Kingdom of Osroene,-36,22,50366.1688519647,POLITY,Osroene,Q237234,,,,1,,unmatched
+Han Dynasty,-36,5,4464990.205065373,POLITY,Han dynasty,Q7209,cn_western_han_dyn,,,1,cn_western_han_dyn,T0
+Goguryeo,-36,22,94055.28297960173,POLITY,Goguryeo,Q28370,kr_goguryeo_k,,,1,kr_goguryeo_k,id_not_in_polaris
+Dongye,-36,223,29201.008365479192,POLITY,Eastern Ye,Q713397,,,,1,,unmatched
+Dong-okjeo,-36,22,32120.46378202288,POLITY,Okjeo,Q713393,,,,1,,unmatched
+Greek City-States,-27,67,13519.775672196678,POLITY,Polis,Q148837,,,,1,,unmatched
+Thracian Kingdom,-27,50,90345.91322518961,POLITY,Sapaean kingdom,Q104834466,,,,1,,unmatched
+Satavahana Dynasty,-27,83,889788.8111255093,POLITY,Satavahana dynasty,Q5257,in_satavahana_emp,,,1,in_satavahana_emp,T0
+Kingdom of Pontus,-25,22,80309.67800629752,POLITY,Kingdom of Pontus,Q7380487,,,,1,,unmatched
+Kingdom of Cappadocia,-25,22,86768.8066074216,POLITY,Kingdom of Cappadocia,Q29654286,,,,1,,unmatched
+Hadhramaut,-19,153,85921.62009603663,POLITY,Kingdom of Hadhramaut,Q369778,,,,1,,unmatched
+Judea,-19,5,31972.464165146295,POLITY,Judea,Q104028,il_judea,,,1,il_judea,T1_date_mismatch
+Nabataeans,-19,5,90433.51742223048,POLITY,Nabataeans,Q220594,jo_nabataean_k,,,1,jo_nabataean_k,id_not_in_polaris
+Himyarite Kingdom,-19,105,334627.74642934883,POLITY,Himyarite Kingdom,Q289577,,,,1,,unmatched
+Yuezhi,1,13,458099.09838332655,POLITY,Yuezhi,Q467985,af_tocharian,,,1,af_tocharian,T1
+Indo-Scythians,1,13,832694.3232214757,POLITY,Indo-Scythians,Q240123,,,,1,,unmatched
+Parthian Empire,1,29,2702987.073255812,POLITY,Parthian Empire,Q1986139,ir_parthian_emp_1,,,1,ir_parthian_emp_1,T0
+Indo-Parthians,1,13,487424.8494036522,POLITY,Indo-Parthian kingdom,Q1255614,pk_indo_parthian_k,,,1,pk_indo_parthian_k,id_not_in_polaris
+Roman Empire,1,5,3549590.9461987345,POLITY,Roman Empire,Q2277,it_roman_principate,,,1,it_roman_principate,T0
+Indo-Greeks,1,13,73642.3073733413,POLITY,Indo-Greek Kingdom,Q215643,,,,1,,unmatched
+Pyu City-States,84,849,116118.83305440063,POLITY,Pyu city-states,Q1627675,,,,500,,unmatched
+Teotihuacan,106,655,5784.33233248205,POLITY,Teotihuacan,Q172613,mx_basin_of_mexico_7,,,500,mx_basin_of_mexico_7,T1
+Chámpa,207,545,72490.28057319803,POLITY,Champa,Q216786,,,,500,,unmatched
+Zapotec Civilization,207,509,69434.1085925428,POLITY,Zapotec civilization,Q844750,mx_monte_alban_3_a,,,500,mx_monte_alban_3_a,T0
+Funan,238,545,245284.49906501826,POLITY,Funan,Q867782,kh_funan_1,,,500,kh_funan_1,T1
+Tamna,263,681,2290.3086847122577,POLITY,Tamna,Q28057,,,,500,,unmatched
+Caucasian Iberia,287,509,35702.22086297716,POLITY,Kingdom of Iberia,Q19083,,,,500,,unmatched
+Mayan City-States,299,554,378417.9786422894,POLITY,Maya civilization,Q28567,gt_tikal_early_classic,,,500,gt_tikal_early_classic,T1
+Alodia,347,601,123085.34507055681,POLITY,Alodia,Q449639,,,,500,,unmatched
+Makuria,347,568,65373.310470553195,POLITY,Makuria,Q829356,,,,500,,unmatched
+Kaya confederacy,347,533,13427.798397926366,POLITY,Kaya confederacy,Q28084,,,,500,,unmatched
+Nobatia,347,655,147157.62220479935,POLITY,Nobatia,Q568523,,,,500,,unmatched
+Kingdom of Axum,353,533,96835.2880770454,POLITY,Kingdom of Aksum,Q139377,et_aksum_emp_2,,,500,et_aksum_emp_2,T0
+Tarumanagara,367,533,17438.24722289056,POLITY,Tarumanagara,Q2247225,,,,500,,unmatched
+Himyarite Kingdom,378,533,295707.37968891504,POLITY,Himyarite Kingdom,Q289577,ye_himyar_2,,,500,ye_himyar_2,T0
+Silla,378,533,23308.735876146027,POLITY,Silla,Q28456,,,,500,,unmatched
+Lakhmid Kingdom,402,509,258370.89822343172,POLITY,Lakhmid kingdom,Q943191,iq_lakhmid_k,,,500,iq_lakhmid_k,T1
+Lazica,402,533,24412.041271064485,POLITY,Lazica,Q136884,,,,500,,unmatched
+Anurādhapura,439,616,73472.33866957748,POLITY,Anuradhapura,Q5724,sl_anuradhapura_3,,,500,sl_anuradhapura_3,T1
+Late Pallava Empire,451,554,37858.91855632893,POLITY,Pallava dynasty,Q466803,in_pallava_emp_2,,,500,in_pallava_emp_2,T1
+Kalabhra Dynasty,451,591,137833.21913340554,POLITY,Kalabhra dynasty,Q2572901,in_kalabhra_dyn,,,500,in_kalabhra_dyn,T1
+Kadamba Empire,451,545,203001.438960556,POLITY,Kadamba Empire,Q1479952,in_kadamba_emp,,,500,in_kadamba_emp,T1
+Kamarupa Kingdom,451,554,130013.14417630492,POLITY,Kamarupa,Q1194765,in_kamarupa_k,,,500,in_kamarupa_k,T1
+Ripuarian Franks,476,509,44117.62336745386,POLITY,Ripuarian Franks,Q316860,,,,500,,unmatched
+Maitraka Dynasty,476,533,144715.29335577547,POLITY,Maitraka dynasty,Q6737189,in_maitraka_dyn,,,500,in_maitraka_dyn,T1
+Protectorate of the Western Regions,476,554,437554.409680674,POLITY,Protectorate of the Western Regions,Q911440,,,,500,,unmatched
+Kingdom of Thuringia,476,509,40915.34832986069,POLITY,Basina of Thuringia,Q268562,,,,500,,unmatched
+Baekje,476,554,34854.47979016642,POLITY,Baekje,Q28428,,,,500,,unmatched
+Tuyuhun,476,533,554384.9638405374,POLITY,Tuyuhun,Q1196201,cn_tuyuhun,,,500,cn_tuyuhun,T1
+Kingdom of the Suebi,476,586,91778.86356422977,POLITY,Kingdom of the Suebi,Q1048918,pt_suebi_k,,,500,pt_suebi_k,id_not_in_polaris
+Northern Wei,480,509,1166401.2524569945,POLITY,Northern Wei,Q875305,cn_northern_wei_dyn,,,500,cn_northern_wei_dyn,T0
+Brythons,480,522,129640.41452427644,POLITY,Celtic Britons,Q849967,gb_brythonic_k,,(Brythonic Kingdoms),500,gb_brythonic_k,id_not_in_polaris
+Rouran Khaganate,480,533,3852614.9109883173,POLITY,Rouran Khaganate,Q155361,mn_rouran_khaganate,,,500,mn_rouran_khaganate,T1
+Southern Qi,480,509,2361344.1721082237,POLITY,Southern Qi,Q62456,cn_southern_qi_dyn,,,500,cn_southern_qi_dyn,T1
+Kingdom of Kent,490,533,4304.900204953879,POLITY,Kingdom of Kent,Q328818,gb_anglo_saxon_1,,(Anglo-Saxon England),500,gb_anglo_saxon_1,T1
+Gupta Empire,490,533,1009502.4889314364,POLITY,Gupta Empire,Q11774,in_gupta_emp,,,500,in_gupta_emp,T1
+Sasanian Empire,490,509,2155025.7347650654,POLITY,Sasanian Empire,Q83891,ir_sassanid_emp_2,,,500,ir_sassanid_emp_2,T0
+Vandal Kingdom,490,522,248411.69819672595,POLITY,Vandal Kingdom,Q10416611,dz_vandal_k,,,500,dz_vandal_k,id_not_in_polaris
+Anglo-Saxon England,490,533,66891.62699615044,POLITY,History of Anglo-Saxon England,Q784963,gb_anglo_saxon_1,,(Anglo-Saxon England),500,gb_anglo_saxon_1,T1
+Goguryeo,490,522,409021.530061354,POLITY,Goguryeo,Q28370,kr_goguryeo_k,,,500,kr_goguryeo_k,id_not_in_polaris
+Vakataka Kingdom,490,545,670771.7727078386,POLITY,Vakataka dynasty,Q1501306,in_vakataka_k,,,500,in_vakataka_k,T1
+Eastern Roman Empire,490,509,2002199.3664059704,POLITY,Byzantine Empire,Q12544,tr_east_roman_emp,,,500,tr_east_roman_emp,T0
+Hephthalites,490,522,3300741.0249060793,POLITY,Hephthalites,Q26576,af_hephthalite_emp,,,500,af_hephthalite_emp,T1
+Visigothic Kingdom,490,509,689711.932747314,POLITY,Visigothic Kingdom,Q126936,es_visigothic_k,,,500,es_visigothic_k,id_not_in_polaris
+Kingdom of Sussex,490,533,5700.883255706931,POLITY,Kingdom of Sussex,Q676184,gb_anglo_saxon_1,,(Anglo-Saxon England),500,gb_anglo_saxon_1,T1
+Caucasian Albania,490,509,75191.59968461412,POLITY,Caucasian Albania,Q177076,,,,500,,unmatched
+Lombards,500,539,14368.90982397476,POLITY,Lombards,Q130900,,,,500,,unmatched
+Salian Franks,500,509,277289.2582909125,POLITY,Salian Franks,Q939852,fr_merovingian_emp_1,,(Merovingian Empire),500,fr_merovingian_emp_1,T0
+Kingdom of the Franks,500,509,28926.07868276148,POLITY,Francia,Q146246,fr_merovingian_emp_1,,(Kingdom of the Franks);(Merovingian Empire),500,fr_merovingian_emp_1,T0
+Ostrogothic Kingdom,500,509,556094.1326928552,POLITY,Ostrogothic Kingdom,Q583038,it_ostrogoth_k,,,500,it_ostrogoth_k,T0
+Burgundian Kingdom,500,509,119678.68722910441,POLITY,Kingdom of the Burgundians,Q13590051,fr_burgundian_k,,,500,fr_burgundian_k,id_not_in_polaris
+Scandinavian minor kingdoms,500,522,378426.7764103427,POLITY,Vendel Period,Q1275225,sv_scandinavian_minor_k,,,500,sv_scandinavian_minor_k,id_not_in_polaris
+Alodia,602,1506,123085.34507055681,POLITY,Alodia,Q449639,sd_alodia,,,1000,sd_alodia,id_not_in_polaris
+Anurādhapura,617,1017,73472.33866957748,POLITY,Anuradhapura,Q5724,sl_anuradhapura_4,,,1000,sl_anuradhapura_4,T1
+Haripuñjaya,666,1065,142740.92084475872,POLITY,Haripuñjaya,Q255931,th_haribhunjaya_k,,,1000,th_haribhunjaya_k,id_not_in_polaris
+Volga Bulgaria,682,1071,43985.24577776874,POLITY,Volga Bulgaria,Q185488,,,,1000,,unmatched
+Classic Veracruz Culture,705,1110,18560.642273709225,POLITY,Classic Veracruz culture,Q2379418,,,,1000,,unmatched
+Ghana Empire,793,1084,203612.47590530937,POLITY,Ghana Empire,Q206789,mr_wagadu_2,,,1000,mr_wagadu_2,T0
+Barghawata Conference,793,1014,35760.05586794452,POLITY,Casablanca,Q7903,,,,1000,,unmatched
+Lavo Kingdom,806,1002,126571.74244786042,POLITY,Lavo Kingdom,Q1332305,th_lavo_k_1,,,1000,th_lavo_k_1,id_not_in_polaris
+Heian Japan,814,1093,244063.44781528215,POLITY,Heian period,Q193292,jp_heian,,,1000,jp_heian,T0
+Makuria,850,1110,212102.5474111534,POLITY,Makuria,Q829356,sd_makuria_k_3,,,1000,sd_makuria_k_3,T1
+Yenisei Kyrgyz,850,1205,424656.50029947626,POLITY,Yenisei Kyrgyz,Q83142,,,,1000,,unmatched
+Puebloans - Chaco Regional System,850,1039,21289.936295233558,POLITY,Ancestral Puebloans,Q478805,us_chaco_1,,,1000,us_chaco_1,id_not_in_polaris
+Srivijaya,860,1138,537655.1221363033,POLITY,Srivijaya,Q234197,id_srivijaya_emp,,,1000,id_srivijaya_emp,id_not_in_polaris
+Giudicato of Gallura,866,1014,4599.001521085053,POLITY,Judicate of Gallura,Q2723760,,,,1000,,unmatched
+Giudicato of Logudoro,866,1014,8271.027823533188,POLITY,Judicate of Logudoro,Q1761381,,,,1000,,unmatched
+Khmer Empire,875,1027,397725.7400880373,POLITY,Khmer Empire,Q201705,kh_angkor_1,,,1000,kh_angkor_1,T1
+Chámpa,875,1071,130045.65915581712,POLITY,Champa,Q216786,,,,1000,,unmatched
+Qocho Kingdom,888,1009,652437.4354041073,POLITY,Qocho,Q2662180,cn_qocho_k,,,1000,cn_qocho_k,id_not_in_polaris
+Galuh Kingdom,896,1009,35583.08498174715,POLITY,Galuh Kingdom,Q5519387,,,,1000,,unmatched
+Mataram Kingdom,896,1009,59411.9749566746,POLITY,Mataram kingdom,Q402580,id_medang_k,,,1000,id_medang_k,T0
+Sunda Kingdom,896,1027,26660.171945718233,POLITY,Sunda Kingdom,Q1469742,,,,1000,,unmatched
+Ziyadid Dynasty,899,1039,215385.53373585688,POLITY,Ziyadid dynasty,Q207017,ye_ziyad_dyn,,,1000,ye_ziyad_dyn,T1
+Toltec,900,1187,5824.679102494334,POLITY,Toltec,Q187897,mx_toltec,,,1000,mx_toltec,T1
+Giudicato of Cagliari,911,1014,10287.396035895668,POLITY,Judicate of Cagliari,Q2297073,,,,1000,,unmatched
+Chimor,911,1187,2545.9029954075504,POLITY,Chimor,Q581741,,,,1000,,unmatched
+Giudicato of Arborea,911,1014,3830.368669410566,POLITY,Judicate of Arborea,Q1241847,,,,1000,,unmatched
+Early Balinese Kingdoms,922,1009,7976.350062031108,POLITY,Bali Kingdom,Q12491027,,,,1000,,unmatched
+Tamna,936,1278,2290.3086847122577,POLITY,Tamna,Q28057,,,,1000,,unmatched
+Icelandic Commonwealth,936,1271,112098.29109959542,POLITY,Icelandic Commonwealth,Q62389,is_icelandic_commonwealth,,,1000,is_icelandic_commonwealth,T0
+Goryeo,936,1215,142610.79693604473,POLITY,Goryeo,Q28208,kr_goryeo_k,,,1000,kr_goryeo_k,id_not_in_polaris
+Zagwe Dynasty,947,1138,14624.512822091765,POLITY,Zagwe kingdom,Q140446,,,,1000,,unmatched
+Jaemtland,947,1002,25820.205221714186,POLITY,Jämtland,Q211661,,,,1000,,unmatched
+Kingdom of Brycheiniog,960,1055,1962.1736142963518,POLITY,Brycheiniog,Q954585,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Kingdom of Gwynedd,960,1039,6342.945330875109,POLITY,Kingdom of Gwynedd,Q816814,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Kingdom of Gwent,960,1055,1267.6445670238868,POLITY,Kingdom of Gwent,Q2594661,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Republic of Amalfi,960,1033,96.36064867231791,POLITY,Duchy of Amalfi,Q686312,,,,1000,,unmatched
+Pyu City-States,960,1045,77576.16222175806,POLITY,Pyu city-states,Q1627675,,,,1000,,unmatched
+Kashmir,960,1017,104697.67511797712,POLITY,Kashmir,Q43100,,,,1000,,unmatched
+Emirate of Sicily,960,1065,21837.058141648406,POLITY,Emirate of Sicily,Q118780154,,,,1000,,unmatched
+Tibetans,960,1009,1845876.5988515357,POLITY,Tibetan people,Q187985,,,,1000,,unmatched
+Later Mayan City-States,960,1259,134545.80574667396,POLITY,Maya civilization,Q28567,gt_tikal_early_postclassic,,,1000,gt_tikal_early_postclassic,id_not_in_polaris
+Chandela Kingdom,960,1039,80332.03607028704,POLITY,Chandelas of Jejakabhukti,Q2039087,in_chandela_k,,,1000,in_chandela_k,T1
+Pagan Kingdom,960,1045,44668.6655983593,POLITY,Pagan Kingdom,Q888574,,,,1000,,unmatched
+Kingdom of Powys,960,1039,4315.658126201681,POLITY,Kingdom of Powys,Q769782,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Kingdom of Morgannwg,960,1055,1554.1804112293642,POLITY,Kingdom of Morgannwg,Q13131807,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Kingdom of Castile,961,1009,40044.2611314647,POLITY,Kingdom of Castile,Q179293,,,,1000,,unmatched
+Kingdom of Dali,970,1055,360363.37800468697,POLITY,Dali Kingdom,Q26472,cn_dali_k,,,1000,cn_dali_k,id_not_in_polaris
+Qarmatians,980,1071,6672.61274367489,POLITY,Qarmatians,Q138803,,,,1000,,unmatched
+Strathclyde,980,1033,9426.213172878428,POLITY,Kingdom of Strathclyde,Q225890,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Chaulukya Dynasty,980,1110,200778.6529311968,POLITY,Chaulukya dynasty,Q18211496,in_chaulukya_dyn,,,1000,in_chaulukya_dyn,T1
+Gurjara-Pratihara Dynasty,980,1033,29284.709709125647,POLITY,Gurjara-Pratihara Dynasty,Q5324,in_gurjara_pratihara_dyn,,,1000,in_gurjara_pratihara_dyn,T1
+Brythons,980,1039,18240.15840992086,POLITY,Celtic Britons,Q849967,gb_brythonic_k,,(Brythonic Kingdoms),1000,gb_brythonic_k,id_not_in_polaris
+Emirate of Nekor,980,1014,6989.159617767889,POLITY,Emirate of Nekor,Q1709337,,,,1000,,unmatched
+Đại Việt,980,1055,135439.18809982526,POLITY,Đại Việt,Q430309,,,,1000,,unmatched
+Kingdom of Alba,980,1033,48519.46972144006,POLITY,Kingdom of Alba,Q1991742,gb_alba_k,,,1000,gb_alba_k,id_not_in_polaris
+Kingdom of England,980,1014,132950.92592229793,POLITY,Kingdom of England,Q179876,gb_anglo_saxon_2,,(Kingdom of England),1000,gb_anglo_saxon_2,T0
+Sind-Habbari Dynasty,980,1014,228057.05065983196,POLITY,Habbari dynasty,Q5636647,pk_sind_abbasid_fatimid,,,1000,pk_sind_abbasid_fatimid,T1
+Paramara Dynasty,980,1039,215423.91208282797,POLITY,Paramara dynasty,Q7135130,in_paramara_dyn,,,1000,in_paramara_dyn,T1
+Chauhan Dynasty,980,1027,243173.9494575911,POLITY,Chauhan dynasty,Q1068371,in_chauhana_dyn,,,1000,in_chauhana_dyn,T1
+Shirvan,980,1009,41891.48506183742,POLITY,Shirvan,Q638064,,,,1000,,unmatched
+County of Ribagorza,990,1014,25667.979289846597,POLITY,County of Ribagorza,Q1297894,,,,1000,,unmatched
+Duchy of Bohemia,990,1002,81126.01844760138,POLITY,Duchy of Bohemia,Q2162698,cz_bohemian_duc,,,1000,cz_bohemian_duc,id_not_in_polaris
+Holy Roman Empire,990,1002,701435.7421969867,POLITY,Holy Roman Empire,Q12548,de_empire_1,,(Holy Roman Empire),1000,de_empire_1,T0
+Duchy of Benevento,990,1009,12930.242411177278,POLITY,Duchy of Benevento,Q267816,,,,1000,,unmatched
+County of Toulouse,990,1027,21239.389312167143,POLITY,County of Toulouse,Q1334322,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Duchy of Gascony,990,1017,40243.207164497246,POLITY,Duchy of Gascony,Q2295939,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Kingdom of León,990,1009,132673.93310587233,POLITY,Kingdom of León,Q175276,es_leon_k,,,1000,es_leon_k,id_not_in_polaris
+County of Blôis,990,1027,10898.662122243526,POLITY,County of Blois,Q19336869,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Papal States,990,1033,15873.762177074368,POLITY,Papal States,Q170174,it_st_peter_rep_2,,,1000,it_st_peter_rep_2,T0
+Liao Dynasty,990,1039,1924205.1218557125,POLITY,Liao dynasty,Q4958,mn_khitan_1,,,1000,mn_khitan_1,T1
+Kingdom of Arles,990,1009,116942.25457520613,POLITY,Kingdom of Arles,Q3271735,fr_arles_k,,,1000,fr_arles_k,id_not_in_polaris
+Kingdom of Poland,990,1002,248224.30814583835,POLITY,Kingdom of Poland,Q8890160,pl_piast_dyn_1,,(Kingdom of Poland),1000,pl_piast_dyn_1,id_not_in_polaris
+Oghuz Turks,990,1033,414767.65944913105,POLITY,Oghuz Khagan,Q2118293,kz_oghuz_state,,,1000,kz_oghuz_state,id_not_in_polaris
+Kievan Rus',990,1017,1170113.227843008,POLITY,Kievan Rus',Q1108445,ua_kievan_rus,,,1000,ua_kievan_rus,T1
+Northern Song,990,1039,2764637.603281986,POLITY,Song dynasty,Q7462,cn_northern_song_dyn,,,1000,cn_northern_song_dyn,T0
+County of Vexin,990,1084,4152.107106315944,POLITY,Vexin,Q1476089,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Fatimid Caliphate,990,1014,1946474.643580573,POLITY,Fatimid Caliphate,Q160307,tn_fatimid_cal,,,1000,tn_fatimid_cal,T0
+County of Flanders,990,1009,19150.81832220889,POLITY,County of Flanders,Q157070,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Western Xia,990,1033,113512.82517147786,POLITY,Western Xia,Q7427,,,,1000,,unmatched
+County of Maine,990,1045,13643.238998693994,POLITY,Maine (province),Q732738,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+County of Vermandois,990,1084,17404.511991980507,POLITY,Vermandois,Q26385,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Caliphate of Córdoba,990,1009,564512.9158523225,POLITY,Caliphate of Córdoba,Q171740,es_cordoba_cal,,,1000,es_cordoba_cal,id_not_in_polaris
+Principality of Capua,990,1009,384.08547258857186,POLITY,Principality of Capua,Q1280122,,,,1000,,unmatched
+County of Rouergue,990,1065,27791.880866735086,POLITY,Rouergue,Q590016,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Kingdom of Denmark,990,1014,82758.57976571366,POLITY,Danish Realm,Q756617,dk_danish_k,,,1000,dk_danish_k,id_not_in_polaris
+Buyid Dynasty,990,1027,1133644.221592725,POLITY,Buyid dynasty,Q273874,ir_buyid_confederation,,,1000,ir_buyid_confederation,T0
+Principality of Salerno,990,1045,5233.019315171338,POLITY,Principality of Salerno,Q1065299,,,,1000,,unmatched
+County of Champagne,990,1002,25253.731964644085,POLITY,County of Champagne,Q546266,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+County of Anjou,990,1045,9829.27590308969,POLITY,County of Anjou,Q2991084,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Duchy of Aquitaine,990,1002,106467.18388986286,POLITY,Duchy of Aquitaine,Q7703611,fr_aquitania_duc_2,,(Kingdom of France),1000,fr_aquitania_duc_2,id_not_in_polaris
+Duchy of Naples,990,1027,890.2486472106733,POLITY,Duchy of Naples,Q1051600,,,,1000,,unmatched
+Duchy of Brittany,990,1055,37070.5671234026,POLITY,Duchy of Brittany,Q71747,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Duchy of Normandy,990,1045,37918.726133096534,POLITY,Duchy of Normandy,Q842091,fr_normandy_duc,,(Kingdom of France),1000,fr_normandy_duc,id_not_in_polaris
+Kingdom of France,990,1002,49295.64763956662,POLITY,Kingdom of France,Q70972,fr_capetian_k_1,,(Kingdom of France),1000,fr_capetian_k_1,T0
+Hamdanid Emirates,990,1009,399744.9229198675,POLITY,Hamdanid dynasty,Q837187,,,,1000,,unmatched
+Ganzhou Kingdom,990,1039,232973.6305772832,POLITY,Ganzhou Uyghur Kingdom,Q1000124,cn_ganzhou_k,,,1000,cn_ganzhou_k,id_not_in_polaris
+Kingdom of Vaspurakan,990,1027,40951.500275022794,POLITY,Kingdom of Vaspurakan,Q5228183,,,,1000,,unmatched
+Kingdom of the Iberians,1000,1009,61887.01934484961,POLITY,Kingdom of the Iberians,Q154816,,,,1000,,unmatched
+Kamarupa Kingdom,1000,1055,229159.7863023623,POLITY,Kamarupa,Q1194765,in_kamarupa_k,,,1000,in_kamarupa_k,T1
+First Bulgarian Empire,1000,1002,280783.06466607784,POLITY,First Bulgarian Empire,Q203817,bg_bulgaria_medieval,,,1000,bg_bulgaria_medieval,T1
+Kimek-Kipchak confederation,1000,1045,1457447.4221898527,POLITY,Kimek-Kipchak confederation,Q2477776,kz_kimek_conf,,,1000,kz_kimek_conf,id_not_in_polaris
+County of Barcelona,1000,1002,6188.319547713262,POLITY,County of Barcelona,Q1233672,,,,1000,,unmatched
+Scandinavian minor kingdoms,1000,1002,53968.98297664769,POLITY,Viking Age,Q213649,sv_scandinavian_minor_k,,,1000,sv_scandinavian_minor_k,id_not_in_polaris
+County of Rosellón,1000,1002,3795.8016555647864,POLITY,Roussillon,Q13522657,,,,1000,,unmatched
+County of Pallars,1000,1014,4779.383076227826,POLITY,County of Pallars,Q1541787,,,,1000,,unmatched
+Republic of Venice,1000,1168,6985.914584805528,POLITY,Republic of Venice,Q4948,,,,1000,,unmatched
+County of Ampuria,1000,1002,475.5407736277596,POLITY,County of Empúries,Q1541699,,,,1000,,unmatched
+Pala Empire,1000,1055,248770.3499758874,POLITY,Pala Empire,Q668412,in_pala_emp,,,1000,in_pala_emp,id_not_in_polaris
+County of Urgell,1000,1014,3236.1354660009474,POLITY,County of Urgell,Q1514510,,,,1000,,unmatched
+Chola Empire,1000,1009,216467.81598398762,POLITY,Chola Empire,Q6806806,in_chola_emp,,,1000,in_chola_emp,T1
+Western Chalukya Empire,1000,1009,753707.1322146499,POLITY,Western Chalukya Empire,Q14624218,in_kalyani_chalukya_emp,,,1000,in_kalyani_chalukya_emp,T1
+Seljuk Dynasty,1000,1033,292184.7976899745,POLITY,Seljuk dynasty,Q3708255,,,,1000,,unmatched
+County of Berga,1000,1002,4071.0535888451905,POLITY,Berga,Q15487,,,,1000,,unmatched
+Kingdom of Hungary,1000,1002,272285.37312059425,POLITY,Kingdom of Hungary,Q171150,hu_arpad_dyn,,,1000,hu_arpad_dyn,id_not_in_polaris
+Old Kingdom of Norway,1000,1002,294921.6691086944,POLITY,Norway,Q20,no_norway_k_1,,,1000,no_norway_k_1,id_not_in_polaris
+County of Osona,1000,1002,2265.630092235656,POLITY,County of Osona,Q1541779,,,,1000,,unmatched
+Kingdom of Croatia,1000,1017,90400.1790697481,POLITY,Kingdom of Croatia (925–1102),Q858841,hr_croatia_k,,,1000,hr_croatia_k,id_not_in_polaris
+Utpala Dynasty,1000,1002,174917.9321943118,POLITY,Utpala dynasty,Q1617123,in_utpala_dyn,,,1000,in_utpala_dyn,id_not_in_polaris
+Kingdom of Sweden,1000,1002,92045.4523244948,POLITY,History of Sweden (800–1521),Q2460755,sv_swedish_k_1,,,1000,sv_swedish_k_1,id_not_in_polaris
+Kara-Khanids,1000,1009,919872.7281618171,POLITY,Kara-Khanid Khanate,Q494354,kg_kara_khanid_dyn,,,1000,kg_kara_khanid_dyn,T0
+Chandra Dynasty,1000,1055,78107.03761274452,POLITY,Chandra dynasty,Q5032034,bd_chandra_dyn,,,1000,bd_chandra_dyn,T1
+Bagratid Armenia,1000,1009,52914.97307383771,POLITY,Bagratid Armenia,Q2622868,,,,1000,,unmatched
+Viking settlements,1000,1002,35023.04902554809,POLITY,Vikings,Q12567,no_viking_settlements,,,1000,no_viking_settlements,id_not_in_polaris
+Kingdom of Khotan,1000,1009,297132.3588101036,POLITY,Kingdom of Khotan,Q914898,cn_khotan_k,,,1000,cn_khotan_k,id_not_in_polaris
+Ghaznavid Empire,1000,1014,2127832.245486173,POLITY,Ghaznavid Empire,Q249578,af_ghaznavid_emp,,,1000,af_ghaznavid_emp,T1
+Byzantine Empire,1000,1002,865544.7340111914,POLITY,Byzantine Empire,Q12544,tr_byzantine_emp_2,,,1000,tr_byzantine_emp_2,T0
+Alodia,602,1506,123085.34507055681,POLITY,Alodia,Q449639,sd_alodia,,,1100,sd_alodia,id_not_in_polaris
+Classic Veracruz Culture,705,1110,18560.642273709225,POLITY,Classic Veracruz culture,Q2379418,,,,1100,,unmatched
+Makuria,850,1110,212102.5474111534,POLITY,Makuria,Q829356,sd_makuria_k_3,,,1100,sd_makuria_k_3,T1_date_mismatch
+Yenisei Kyrgyz,850,1205,424656.50029947626,POLITY,Yenisei Kyrgyz,Q83142,,,,1100,,unmatched
+Srivijaya,860,1138,537655.1221363033,POLITY,Srivijaya,Q234197,id_srivijaya_emp,,,1100,id_srivijaya_emp,id_not_in_polaris
+Toltec,900,1187,5824.679102494334,POLITY,Toltec,Q187897,mx_toltec,,,1100,mx_toltec,T1
+Chimor,911,1187,2545.9029954075504,POLITY,Chimor,Q581741,,,,1100,,unmatched
+Tamna,936,1278,2290.3086847122577,POLITY,Tamna,Q28057,,,,1100,,unmatched
+Icelandic Commonwealth,936,1271,112098.29109959542,POLITY,Icelandic Commonwealth,Q62389,is_icelandic_commonwealth,,,1100,is_icelandic_commonwealth,T0
+Goryeo,936,1215,142610.79693604473,POLITY,Goryeo,Q28208,kr_goryeo_k,,,1100,kr_goryeo_k,id_not_in_polaris
+Zagwe Dynasty,947,1138,14624.512822091765,POLITY,Zagwe kingdom,Q140446,,,,1100,,unmatched
+Later Mayan City-States,960,1259,134545.80574667396,POLITY,Maya civilization,Q28567,gt_tikal_early_postclassic,,,1100,gt_tikal_early_postclassic,id_not_in_polaris
+Chaulukya Dynasty,980,1110,200778.6529311968,POLITY,Chaulukya dynasty,Q18211496,in_chaulukya_dyn,,,1100,in_chaulukya_dyn,T1
+Republic of Venice,1000,1168,6985.914584805528,POLITY,Republic of Venice,Q4948,,,,1100,,unmatched
+County of Flanders,1010,1151,17524.65761742091,POLITY,County of Flanders,Q157070,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Jaemtland,1015,1187,25820.205221714186,POLITY,Jämtland,Q211661,,,,1100,,unmatched
+Giudicato of Gallura,1018,1209,4599.001521085053,POLITY,Judicate of Gallura,Q2723760,,,,1100,,unmatched
+Sunda Kingdom,1028,1474,62357.50509636405,POLITY,Sunda Kingdom,Q1469742,,,,1100,,unmatched
+Puebloans - Chaco Regional System,1040,1151,65019.770185306756,POLITY,Ancestral Puebloans,Q478805,us_chaco_2,,,1100,us_chaco_2,id_not_in_polaris
+County of Pallars Jussà,1040,1110,1596.4983830371114,POLITY,Pallars Jussà,Q12723,,,,1100,,unmatched
+County of Pallars Sobirà,1040,1191,3038.9248428231554,POLITY,Pallars Sobirà,Q12719,,,,1100,,unmatched
+Qocho Kingdom,1040,1125,652686.7348943477,POLITY,Qocho,Q2662180,cn_qocho_k,,,1100,cn_qocho_k,id_not_in_polaris
+County of Ampuria,1040,1125,809.0912579623983,POLITY,County of Empúries,Q1541699,,,,1100,,unmatched
+Kingdom of Janggala,1046,1138,34086.98794534387,POLITY,Janggala,Q13093931,,,,1100,,unmatched
+Early Balinese Kingdoms,1046,1235,7719.113189012279,POLITY,Bali Kingdom,Q12491027,,,,1100,,unmatched
+Western Xia,1046,1125,474205.4184785305,POLITY,Western Xia,Q7427,cn_xixia,,,1100,cn_xixia,T1
+Liao Dynasty,1046,1125,1923426.170951595,POLITY,Liao dynasty,Q4958,mn_khitan_1,,,1100,mn_khitan_1,T1
+Kingdom of Denmark,1056,1146,82758.57976571366,POLITY,Danish Realm,Q756617,dk_danish_k,,,1100,dk_danish_k,id_not_in_polaris
+Kediri Kingdom,1056,1138,39110.812426531455,POLITY,Kediri kingdom,Q756895,id_kediri_k,,,1100,id_kediri_k,T1
+Northern Song,1056,1138,2799864.430252925,POLITY,Song dynasty,Q7462,cn_northern_song_dyn,,,1100,cn_northern_song_dyn,T0
+Kashmir,1056,1151,83580.40116062327,POLITY,Kashmir,Q43100,,,,1100,,unmatched
+Khmer Empire,1056,1110,397725.7400880373,POLITY,Khmer Empire,Q201705,kh_angkor_1,,,1100,kh_angkor_1,T1
+Takrur,1056,1138,74244.50275215543,POLITY,Takrur,Q2272880,,,,1100,,unmatched
+Tibetans,1056,1138,1840874.7746220625,POLITY,Tibetan people,Q187985,,,,1100,,unmatched
+Chauhan Dynasty,1056,1176,149883.54380780002,POLITY,Chauhan dynasty,Q1068371,in_chauhana_dyn,,,1100,in_chauhana_dyn,T1
+County of Nevers,1056,1138,12581.268565428802,POLITY,County of Nevers,Q2070440,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Kingdom of Poland,1056,1125,200727.4948085038,POLITY,Kingdom of Poland,Q8890160,pl_piast_dyn_1,,(Kingdom of Poland),1100,pl_piast_dyn_1,id_not_in_polaris
+County of Osona,1056,1110,1573.31986437701,POLITY,County of Osona,Q1541779,,,,1100,,unmatched
+Kingdom of Dali,1056,1259,359754.6309120147,POLITY,Dali Kingdom,Q26472,cn_dali_k,,,1100,cn_dali_k,id_not_in_polaris
+Paramara Dynasty,1056,1110,202634.98226365543,POLITY,Paramara dynasty,Q7135130,in_paramara_dyn,,,1100,in_paramara_dyn,T1
+Kingdom of Sweden,1056,1187,145521.0148437265,POLITY,History of Sweden (800–1521),Q2460755,sv_swedish_k_1,,,1100,sv_swedish_k_1,id_not_in_polaris
+Principality of Smolensk,1056,1110,116087.47357143665,POLITY,Principality of Smolensk,Q1483495,,,,1100,,unmatched
+Sind-Habbari Dynasty,1056,1110,229474.81642858227,POLITY,Habbari dynasty,Q5636647,pk_sind_abbasid_fatimid,,,1100,pk_sind_abbasid_fatimid,T1
+Kingdom of Arles,1056,1151,18302.211921795824,POLITY,Kingdom of Arles,Q3271735,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Ghaznavid Empire,1066,1146,1240161.8657640112,POLITY,Ghaznavid Empire,Q249578,af_ghaznavid_emp,,,1100,af_ghaznavid_emp,T1_date_mismatch
+Duchy of Brittany,1066,1110,37070.5671234026,POLITY,Duchy of Brittany,Q71747,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+County of Toulouse,1066,1151,52911.400063637215,POLITY,County of Toulouse,Q1334322,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Lavo Kingdom,1066,1187,140787.69548450023,POLITY,Lavo Kingdom,Q1332305,th_lavo_k_2,,,1100,th_lavo_k_2,id_not_in_polaris
+Eastern Kara-Khanids,1066,1138,916923.8188595499,POLITY,Kara-Khanid Khanate,Q494354,,,,1100,,unmatched
+County of Maine,1066,1110,13643.238998693994,POLITY,Maine (province),Q732738,gb_england_norman,,(Kingdom of England),1100,gb_england_norman,T0
+Pagan Kingdom,1066,1187,439672.4085006647,POLITY,Pagan Kingdom,Q888574,mm_bagan,,,1100,mm_bagan,T1
+County of Rosellón,1066,1176,3795.814031943591,POLITY,Roussillon,Q13522657,,,,1100,,unmatched
+Zirid Dynasty,1066,1151,29570.537184273333,POLITY,Zirid dynasty,Q205718,tn_zirid_dyn,,,1100,tn_zirid_dyn,T1
+Lohara Dynasty,1066,1146,221711.49309826008,POLITY,Lohara dynasty,Q1315339,in_lohara_dyn,,,1100,in_lohara_dyn,id_not_in_polaris
+Haripuñjaya,1066,1187,141902.70449603008,POLITY,Haripuñjaya,Q255931,th_haribhunjaya_k,,,1100,th_haribhunjaya_k,id_not_in_polaris
+County of Anjou,1066,1110,13183.03892963291,POLITY,County of Anjou,Q2991084,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Uyunid Emirate,1072,1168,73988.90572421662,POLITY,Uyunid Emirate,Q12229205,,,,1100,,unmatched
+Kingdom of Polonnaruwa,1072,1235,73381.80950046486,POLITY,Kingdom of Polonnaruwa,Q3167772,sl_polonnaruva,,,1100,sl_polonnaruva,T1
+Giudicato of Arborea,1072,1374,3830.368669410566,POLITY,Judicate of Arborea,Q1241847,,,,1100,,unmatched
+Chámpa,1072,1187,123549.38382661788,POLITY,Champa,Q216786,,,,1100,,unmatched
+Principality of Pereyaslavl,1072,1240,95335.06512962541,POLITY,Principality of Pereyaslavl,Q1261908,,,,1100,,unmatched
+Hammadid Dynasty,1072,1138,32508.732092042635,POLITY,Hammadid dynasty,Q588672,,,,1100,,unmatched
+Volga Bulgaria,1072,1235,43615.83392219286,POLITY,Volga Bulgaria,Q185488,,,,1100,,unmatched
+Empire of Kanem,1072,1384,19798.010497745898,POLITY,Kanem-Bornu Empire,Q1139762,td_kanem,,,1100,td_kanem,id_not_in_polaris
+Norse Greenland,1072,1271,26164.532402679724,POLITY,Norse colonization of North America,Q582948,,,,1100,,unmatched
+Kamarupa Kingdom,1072,1138,185313.5443157051,POLITY,Kamarupa,Q1194765,in_kamarupa_k,,,1100,in_kamarupa_k,T1
+Giudicato of Logudoro,1072,1209,8271.027823533188,POLITY,Judicate of Logudoro,Q1761381,,,,1100,,unmatched
+Giudicato of Cagliari,1072,1187,10287.396035895668,POLITY,Judicate of Cagliari,Q2297073,,,,1100,,unmatched
+Đại Việt,1072,1187,140855.82376855874,POLITY,Đại Việt,Q430309,,,,1100,,unmatched
+Papal States,1085,1146,16113.659134105119,POLITY,Papal States,Q170174,it_st_peter_rep_2,,,1100,it_st_peter_rep_2,T0
+Gahadavala Dynasty,1085,1151,216765.3390033761,POLITY,Gahadavala dynasty,Q1147823,in_gahadavala_dyn,,,1100,in_gahadavala_dyn,T1
+Taifa of Dénia,1085,1125,6853.203745589836,POLITY,Taifa of Dénia,Q252323,es_taifas,,(Taifas of Iberia),1100,es_taifas,id_not_in_polaris
+Kingdom of France,1085,1138,22077.748934562915,POLITY,Kingdom of France,Q70972,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Ghana Empire,1085,1201,203612.47590530937,POLITY,Ghana Empire,Q206789,mr_wagadu_3,,,1100,mr_wagadu_3,T0
+Taifa of Alpuente,1085,1110,2805.687505212521,POLITY,Taifa of Alpuente,Q2670895,es_taifas,,(Taifas of Iberia),1100,es_taifas,id_not_in_polaris
+Principality of Polotsky,1085,1110,132614.7559278411,POLITY,Principality of Polotsk,Q517333,,,,1100,,unmatched
+Republic of Pisa,1085,1138,13409.063630614464,POLITY,Republic of Pisa,Q1365493,,,,1100,,unmatched
+Principality of Peremyshl,1085,1138,48580.2836521314,POLITY,Principality of Peremyshl,Q4350658,,,,1100,,unmatched
+Ziyadid Dynasty,1085,1138,8187.987683792041,POLITY,Ziyadid dynasty,Q207017,,,,1100,,unmatched
+Zurayid Dynasty,1085,1176,3338.4475901658775,POLITY,Zurayids,Q230385,,,,1100,,unmatched
+Old Kingdom of Norway,1085,1187,284171.2634176887,POLITY,Norway,Q20,no_norway_k_1,,,1100,no_norway_k_1,id_not_in_polaris
+Duchy of Naples,1085,1138,697.8254891300176,POLITY,Duchy of Naples,Q1051600,,,,1100,,unmatched
+Chandela Kingdom,1085,1151,73822.04230251208,POLITY,Chandelas of Jejakabhukti,Q2039087,in_chandela_k,,,1100,in_chandela_k,T1
+Taifa of Albarracín,1085,1110,8820.627080652665,POLITY,Taifa of Albarracín,Q2060937,es_taifas,,(Taifas of Iberia),1100,es_taifas,id_not_in_polaris
+Duchy of Aquitaine,1085,1125,141653.18489721123,POLITY,Duchy of Aquitaine,Q7703611,fr_aquitania_duc_2,,(Kingdom of France),1100,fr_aquitania_duc_2,id_not_in_polaris
+Pala Empire,1085,1110,91756.05393282935,POLITY,Pala Empire,Q668412,in_pala_emp,,,1100,in_pala_emp,id_not_in_polaris
+County of Vermandois,1085,1151,19332.123483255073,POLITY,Vermandois,Q26385,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Kievan Rus',1085,1110,379815.990442386,POLITY,Kievan Rus',Q1108445,ua_kievan_rus,,,1100,ua_kievan_rus,T1
+Principality of Kiev,1094,1110,147753.00500587697,POLITY,Principality of Kiev,Q1483430,,,,1100,,unmatched
+Principality of Volhynia,1094,1187,489560.3827928956,POLITY,Principality of Volhynia,Q680472,,,,1100,,unmatched
+Kimek-Kipchak confederation,1094,1138,3014310.3718193294,POLITY,Kimek-Kipchak confederation,Q2477776,kz_kimek_conf,,,1100,kz_kimek_conf,id_not_in_polaris
+Principality of Terebovlia,1094,1146,57358.2134497653,POLITY,Principality of Terebovlia,Q680530,,,,1100,,unmatched
+Taifa of Tortosa,1094,1110,5857.291877461335,POLITY,Taifa of Tortosa,Q605930,es_taifas,,(Taifas of Iberia),1100,es_taifas,id_not_in_polaris
+Principality of Chernigov,1094,1240,200686.84319316814,POLITY,Principality of Chernigov,Q1322662,,,,1100,,unmatched
+Principality of Rostov-Suzdal,1094,1125,169710.19857434861,POLITY,Vladimir-Suzdal,Q83546,,,,1100,,unmatched
+Kingdom of Duklja,1094,1138,8762.89814154342,POLITY,Duklja,Q1252942,,,,1100,,unmatched
+County of Blôis,1094,1110,7773.217887116102,POLITY,County of Blois,Q19336869,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Norman Italy,1094,1138,79266.20926123283,POLITY,County of Apulia and Calabria,Q3715874,it_sicily_k_1,,,1100,it_sicily_k_1,id_not_in_polaris
+Almoravid Dynasty,1094,1110,1871676.7220817397,POLITY,Almoravid dynasty,Q75613,ma_almoravid_dyn,,,1100,ma_almoravid_dyn,T0
+Khwarezmid Dynasty,1094,1146,614125.1136427596,POLITY,Anushtegin dynasty,Q486918,,,,1100,,unmatched
+Heian Japan,1094,1187,243896.87151643523,POLITY,Heian period,Q193292,jp_heian,,,1100,jp_heian,T0
+Northern Fujiwara,1094,1191,45077.91952143118,POLITY,Northern Fujiwara,Q1050942,,,,1100,,unmatched
+Grand Principality of Serbia,1094,1138,19934.78128020455,POLITY,Grand Principality of Serbia,Q1311990,rs_serbia_k,,,1100,rs_serbia_k,id_not_in_polaris
+County of Champagne,1094,1125,25073.779959550582,POLITY,County of Champagne,Q546266,fr_capetian_k_1,,(Kingdom of France),1100,fr_capetian_k_1,T0
+Kingdom of Castile,1099,1110,257564.9821021787,POLITY,Kingdom of Castile,Q179293,es_castile_k,,,1100,es_castile_k,T1
+County of Edessa,1099,1110,17151.12825913006,POLITY,County of Edessa,Q232806,,,,1100,,unmatched
+Kingdom of Gwynedd,1099,1168,5521.021421079706,POLITY,Kingdom of Gwynedd,Q816814,gb_brythonic_k,,(Brythonic Kingdoms),1100,gb_brythonic_k,id_not_in_polaris
+Taifa of Zaragoza,1099,1110,28514.326388024638,POLITY,Taifa of Zaragoza,Q33061,es_taifas,,(Taifas of Iberia),1100,es_taifas,id_not_in_polaris
+Sultanate of Rum,1099,1138,128968.58682740008,POLITY,Sultanate of Rum,Q975405,tr_rum_sultanate,,,1100,tr_rum_sultanate,T0
+Kingdom of Alba,1099,1235,58614.98161047539,POLITY,Kingdom of Alba,Q1991742,gb_alba_k,,,1100,gb_alba_k,id_not_in_polaris
+Danishmendids,1099,1110,71000.94489081587,POLITY,Danishmendids,Q846670,,,,1100,,unmatched
+Great Seljuk Empire,1099,1110,3044923.659281188,POLITY,Seljuk Empire,Q3708094,ir_seljuk_sultanate,,,1100,ir_seljuk_sultanate,T0
+Armenian Kingdom of Cilicia,1099,1110,20521.27203767559,POLITY,Armenian Kingdom of Cilicia,Q335088,,,,1100,,unmatched
+County of Barcelona,1099,1110,7340.816496090901,POLITY,County of Barcelona,Q1233672,,,,1100,,unmatched
+Republic of Genoa,1099,1201,4281.034587800753,POLITY,Republic of Genoa,Q174306,it_genoa_rep_1,,,1100,it_genoa_rep_1,id_not_in_polaris
+Kingdom of Hungary,1099,1138,342644.102015268,POLITY,Kingdom of Hungary,Q171150,hu_arpad_dyn,,,1100,hu_arpad_dyn,id_not_in_polaris
+Fatimid Caliphate,1099,1110,806468.0774668516,POLITY,Fatimid Caliphate,Q160307,tn_fatimid_cal,,,1100,tn_fatimid_cal,T0
+Norman England,1099,1146,186920.80620501802,POLITY,Kingdom of England,Q179876,gb_england_norman,,(Kingdom of England),1100,gb_england_norman,T0
+Kingdom of the Isles,1099,1168,11786.68059582678,POLITY,Kingdom of the Isles,Q459188,,,,1100,,unmatched
+County of Berga,1099,1110,4907.010402937207,POLITY,Berga,Q15487,,,,1100,,unmatched
+Kingdom of Aragon,1099,1110,21408.651677361286,POLITY,Kingdom of Aragon,Q199442,es_aragon_k,,,1100,es_aragon_k,id_not_in_polaris
+Western Chalukya Empire,1099,1110,602203.1581506857,POLITY,Western Chalukya Empire,Q14624218,in_kalyani_chalukya_emp,,,1100,in_kalyani_chalukya_emp,T1
+Kingdom of Jerusalem,1099,1110,14319.737647638003,POLITY,Kingdom of Jerusalem,Q55502,il_jerusalem_k_1,,,1100,il_jerusalem_k_1,id_not_in_polaris
+Holy Roman Empire,1099,1125,883210.1564427511,POLITY,Holy Roman Empire,Q12548,de_empire_1,,(Holy Roman Empire),1100,de_empire_1,T0
+Kingdom of Powys,1099,1168,4458.051080068217,POLITY,Kingdom of Powys,Q769782,gb_brythonic_k,,(Brythonic Kingdoms),1100,gb_brythonic_k,id_not_in_polaris
+County of Urgell,1099,1110,4312.2254020607315,POLITY,County of Urgell,Q1514510,,,,1100,,unmatched
+Kingdom of Georgia,1099,1110,61555.7621706024,POLITY,Kingdom of Georgia,Q154667,ge_georgia_k_2,,,1100,ge_georgia_k_2,T1
+Brythons,1099,1215,7717.798264704133,POLITY,Celtic Britons,Q849967,gb_brythonic_k,,(Brythonic Kingdoms),1100,gb_brythonic_k,id_not_in_polaris
+Chola Empire,1099,1110,435976.88604697934,POLITY,Chola Empire,Q6806806,in_chola_emp,,,1100,in_chola_emp,T1
+Byzantine Empire,1099,1110,703233.5456399911,POLITY,Byzantine Empire,Q12544,tr_byzantine_emp_3,,,1100,tr_byzantine_emp_3,T0
+Viking settlements,1099,1168,6856.788851215401,POLITY,Vikings,Q12567,,,,1100,,unmatched
+Najahid Dynasty,1099,1138,204645.98707786057,POLITY,Najahid dynasty,Q1411866,,,,1100,,unmatched
+Principality of Ryazan,1099,1226,65253.5951481392,POLITY,Principality of Ryazan,Q269109,ru_ryazan_principality,,,1100,ru_ryazan_principality,id_not_in_polaris
+Sena Dynasty,1099,1110,257488.42666925324,POLITY,Sena dynasty,Q2428714,bd_sena_dyn,,,1100,bd_sena_dyn,T1
+Principality of Antioch,1099,1110,7612.3873253553575,POLITY,Principality of Antioch,Q235030,,,,1100,,unmatched
+Eastern Ganga Kingdom,1099,1125,163683.20949542284,POLITY,Eastern Ganga dynasty,Q250515,in_ganga_k,,,1100,in_ganga_k,id_not_in_polaris
+Alodia,602,1506,123085.34507055681,POLITY,Alodia,Q449639,sd_alodia,,,1200,sd_alodia,id_not_in_polaris
+Yenisei Kyrgyz,850,1205,424656.50029947626,POLITY,Yenisei Kyrgyz,Q83142,,,,1200,,unmatched
+Tamna,936,1278,2290.3086847122577,POLITY,Tamna,Q28057,,,,1200,,unmatched
+Icelandic Commonwealth,936,1271,112098.29109959542,POLITY,Icelandic Commonwealth,Q62389,is_icelandic_commonwealth,,,1200,is_icelandic_commonwealth,T0
+Goryeo,936,1215,142610.79693604473,POLITY,Goryeo,Q28208,kr_goryeo_k,,,1200,kr_goryeo_k,id_not_in_polaris
+Later Mayan City-States,960,1259,134545.80574667396,POLITY,Maya civilization,Q28567,gt_tikal_early_postclassic,,,1200,gt_tikal_early_postclassic,id_not_in_polaris
+Giudicato of Gallura,1018,1209,4599.001521085053,POLITY,Judicate of Gallura,Q2723760,,,,1200,,unmatched
+Sunda Kingdom,1028,1474,62357.50509636405,POLITY,Sunda Kingdom,Q1469742,,,,1200,,unmatched
+Early Balinese Kingdoms,1046,1235,7719.113189012279,POLITY,Bali Kingdom,Q12491027,,,,1200,,unmatched
+Kingdom of Dali,1056,1259,359754.6309120147,POLITY,Dali Kingdom,Q26472,cn_dali_k,,,1200,cn_dali_k,id_not_in_polaris
+Kingdom of Polonnaruwa,1072,1235,73381.80950046486,POLITY,Kingdom of Polonnaruwa,Q3167772,sl_polonnaruva,,,1200,sl_polonnaruva,T1
+Giudicato of Arborea,1072,1374,3830.368669410566,POLITY,Judicate of Arborea,Q1241847,,,,1200,,unmatched
+Principality of Pereyaslavl,1072,1240,95335.06512962541,POLITY,Principality of Pereyaslavl,Q1261908,,,,1200,,unmatched
+Volga Bulgaria,1072,1235,43615.83392219286,POLITY,Volga Bulgaria,Q185488,,,,1200,,unmatched
+Empire of Kanem,1072,1384,19798.010497745898,POLITY,Kanem-Bornu Empire,Q1139762,td_kanem,,,1200,td_kanem,id_not_in_polaris
+Norse Greenland,1072,1271,26164.532402679724,POLITY,Norse colonization of North America,Q582948,,,,1200,,unmatched
+Giudicato of Logudoro,1072,1209,8271.027823533188,POLITY,Judicate of Logudoro,Q1761381,,,,1200,,unmatched
+Ghana Empire,1085,1201,203612.47590530937,POLITY,Ghana Empire,Q206789,mr_wagadu_3,,,1200,mr_wagadu_3,T0
+Principality of Chernigov,1094,1240,200686.84319316814,POLITY,Principality of Chernigov,Q1322662,,,,1200,,unmatched
+Kingdom of Alba,1099,1235,58614.98161047539,POLITY,Kingdom of Alba,Q1991742,gb_alba_k,,,1200,gb_alba_k,id_not_in_polaris
+Republic of Genoa,1099,1201,4281.034587800753,POLITY,Republic of Genoa,Q174306,it_genoa_rep_1,,,1200,it_genoa_rep_1,id_not_in_polaris
+Brythons,1099,1215,7717.798264704133,POLITY,Celtic Britons,Q849967,gb_brythonic_k,,(Brythonic Kingdoms),1200,gb_brythonic_k,id_not_in_polaris
+Principality of Ryazan,1099,1226,65253.5951481392,POLITY,Principality of Ryazan,Q269109,ru_ryazan_principality,,,1200,ru_ryazan_principality,id_not_in_polaris
+Principality of Koknese,1111,1209,2225.6622398416625,POLITY,Principality of Koknese,Q2502248,,,,1200,,unmatched
+Principality of Jersika,1111,1205,23256.87067787967,POLITY,Principality of Jersika,Q1687929,,,,1200,,unmatched
+Classic Veracruz Culture,1111,1235,5324.7169750447565,POLITY,Classic Veracruz culture,Q2379418,,,,1200,,unmatched
+Makuria,1111,1278,212102.5474111534,POLITY,Makuria,Q829356,,,,1200,,unmatched
+Principality of Rostov-Suzdal,1126,1226,245856.90260882996,POLITY,Vladimir-Suzdal,Q83546,,,,1200,,unmatched
+Southern Song,1139,1240,2057419.1246265953,POLITY,Song dynasty,Q7462,cn_southern_song_dyn,,,1200,cn_southern_song_dyn,T1
+Western Xia,1139,1205,474705.5663403941,POLITY,Western Xia,Q7427,cn_xixia,,,1200,cn_xixia,T1
+Kingdom of Navarre,1139,1201,22186.798781869944,POLITY,Kingdom of Navarre,Q200262,,,,1200,,unmatched
+Srivijaya,1139,1201,456793.4907733018,POLITY,Srivijaya,Q234197,id_srivijaya_emp,,,1200,id_srivijaya_emp,id_not_in_polaris
+Great Jin,1139,1205,2117677.8543013325,POLITY,Jin Dynasty (1115-1234),Q5066,cn_later_great_jin,,,1200,cn_later_great_jin,T1
+Shirvan,1139,1226,42084.781615740394,POLITY,Shirvan,Q638064,,,,1200,,unmatched
+Tibetans,1139,1235,1864708.1059276876,POLITY,Tibetan people,Q187985,,,,1200,,unmatched
+Takrur,1139,1235,74188.66515255644,POLITY,Takrur,Q2272880,,,,1200,,unmatched
+Kievan Rus',1139,1240,1044.6421273564058,POLITY,Kievan Rus',Q1108445,ua_kievan_rus,,,1200,ua_kievan_rus,T1
+Zagwe Dynasty,1139,1271,14624.512822091765,POLITY,Zagwe kingdom,Q140446,et_zagwe,,,1200,et_zagwe,T1
+Sultanate of Kedah,1139,1293,13310.804560704946,POLITY,Kedah Sultanate,Q1317579,,,,1200,,unmatched
+Kediri Kingdom,1139,1226,73226.91844548243,POLITY,Kediri kingdom,Q756895,id_kediri_k,,,1200,id_kediri_k,T1
+Kingdom of Sicily,1147,1201,91505.81741406344,POLITY,Kingdom of Sicily,Q188586,it_sicily_k_1,,,1200,it_sicily_k_1,id_not_in_polaris
+Kimek-Kipchak confederation,1147,1209,2923652.1818293226,POLITY,Kimek-Kipchak confederation,Q2477776,kz_kimek_conf,,,1200,kz_kimek_conf,id_not_in_polaris
+Papal States,1147,1201,15970.44078650052,POLITY,Papal States,Q170174,it_st_peter_rep_2,,,1200,it_st_peter_rep_2,T0_date_mismatch
+County of Blôis,1152,1205,7908.987393487471,POLITY,County of Blois,Q19336869,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Chandela Kingdom,1152,1201,74887.18483105375,POLITY,Chandelas of Jejakabhukti,Q2039087,in_chandela_k,,,1200,in_chandela_k,T1
+Almoravid Dynasty,1152,1205,6853.203745589836,POLITY,Almoravid dynasty,Q75613,,,,1200,,unmatched
+County of Nevers,1152,1205,12581.268565428802,POLITY,County of Nevers,Q2070440,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Kara-Khitans,1152,1201,2512707.643078539,POLITY,Qara Khitai,Q862304,tm_kara_khitai_khanate,,,1200,tm_kara_khitai_khanate,id_not_in_polaris
+County of Champagne,1152,1215,25073.779959550582,POLITY,County of Champagne,Q546266,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Puebloans - Aztec Regional System,1152,1304,8997.082364525979,POLITY,Ancestral Puebloans,Q478805,us_aztec_puebloan,,,1200,us_aztec_puebloan,id_not_in_polaris
+Gahadavala Dynasty,1169,1201,217415.0473091218,POLITY,Gahadavala dynasty,Q1147823,in_gahadavala_dyn,,,1200,in_gahadavala_dyn,T1_date_mismatch
+Uyunid Emirate,1169,1235,73666.07928202643,POLITY,Uyunid Emirate,Q12229205,,,,1200,,unmatched
+Sena Dynasty,1169,1201,253820.78020498974,POLITY,Sena dynasty,Q2428714,bd_sena_dyn,,,1200,bd_sena_dyn,T1
+Nabhani Dynasty,1169,1235,84595.70762241764,POLITY,Nabhani dynasty,Q11938308,,,,1200,,unmatched
+County of Ampuria,1169,1235,809.0912579623983,POLITY,County of Empúries,Q1541699,,,,1200,,unmatched
+Kingdom of Gwynedd,1169,1209,5499.213809678576,POLITY,Kingdom of Gwynedd,Q816814,gb_brythonic_k,,(Brythonic Kingdoms),1200,gb_brythonic_k,id_not_in_polaris
+Kingdom of Powys Wenwynwyn,1169,1209,3121.4510670925597,POLITY,Powys Wenwynwyn,Q2670639,gb_brythonic_k,,(Brythonic Kingdoms),1200,gb_brythonic_k,id_not_in_polaris
+Kingdom of Powys Fadog,1169,1209,1336.7987856030727,POLITY,Powys Fadog,Q2564694,gb_brythonic_k,,(Brythonic Kingdoms),1200,gb_brythonic_k,id_not_in_polaris
+Chola Empire,1177,1215,176015.6519577548,POLITY,Chola Empire,Q6806806,in_chola_emp,,,1200,in_chola_emp,T1
+Duchy of Opole,1177,1201,6581.220381513649,POLITY,Duchy of Opole,Q661980,pl_piast_dyn_2,,(Duchies of Poland),1200,pl_piast_dyn_2,id_not_in_polaris
+Kingdom of Mann,1177,1271,6092.886894598713,POLITY,Kingdom of the Isles,Q459188,,,,1200,,unmatched
+Eastern Ganga Kingdom,1177,1235,150953.87513412797,POLITY,Eastern Ganga dynasty,Q250515,in_ganga_k,,,1200,in_ganga_k,id_not_in_polaris
+Lohara Dynasty,1177,1201,226339.8121738794,POLITY,Lohara dynasty,Q1315339,in_lohara_dyn,,,1200,in_lohara_dyn,id_not_in_polaris
+Duchy of Wrocław,1177,1201,5883.71806600106,POLITY,Duchy of Wrocław,Q325725,pl_piast_dyn_2,,(Duchies of Poland),1200,pl_piast_dyn_2,id_not_in_polaris
+Republic of Venice,1188,1205,6985.914584805528,POLITY,Republic of Venice,Q4948,,,,1200,,unmatched
+Pagan Kingdom,1188,1240,439755.8848562622,POLITY,Pagan Kingdom,Q888574,mm_bagan,,,1200,mm_bagan,T1
+Kingdom of Portugal,1188,1201,61738.9012742234,POLITY,Kingdom of Portugal,Q45670,pt_portugal_k,,,1200,pt_portugal_k,id_not_in_polaris
+Khmer Empire,1188,1205,830310.7951058632,POLITY,Khmer Empire,Q201705,kh_angkor_2,,,1200,kh_angkor_2,T0
+Shunten Dynasty,1188,1313,2181.727221560096,POLITY,Shunten dynasty,Q6151113,,,,1200,,unmatched
+Principality of Kiev,1188,1201,78085.91776289989,POLITY,Principality of Kiev,Q1483430,,,,1200,,unmatched
+Principality of Minsk,1188,1201,52616.795595446594,POLITY,Principality of Minsk,Q2662372,,,,1200,,unmatched
+Banate of Bosnia,1188,1201,29161.120562846114,POLITY,Banate of Bosnia,Q3627069,ba_bosnia_banate,,,1200,ba_bosnia_banate,id_not_in_polaris
+Principality of Turov and Pinsk,1188,1201,69400.36424353284,POLITY,Principality of Turov,Q671362,,,,1200,,unmatched
+Duchy of Greater Poland,1188,1201,34038.27601331843,POLITY,Duchy of Greater Poland,Q1515009,pl_piast_dyn_2,,(Duchies of Poland),1200,pl_piast_dyn_2,id_not_in_polaris
+County of Tripoli,1188,1271,2925.234414299357,POLITY,County of Tripoli,Q272033,,,,1200,,unmatched
+Kingdom of Castile,1188,1201,106154.6288989453,POLITY,Kingdom of Castile,Q179293,es_castile_k,,,1200,es_castile_k,T1
+Chaulukya Dynasty,1188,1201,232907.79510757452,POLITY,Chaulukya dynasty,Q18211496,in_chaulukya_dyn,,,1200,in_chaulukya_dyn,T1
+Đại Việt,1188,1205,140583.3017682229,POLITY,Đại Việt,Q430309,,,,1200,,unmatched
+Haripuñjaya,1188,1293,54869.592725452996,POLITY,Haripuñjaya,Q255931,th_haribhunjaya_k,,,1200,th_haribhunjaya_k,id_not_in_polaris
+County of Flanders,1188,1259,9253.371200708136,POLITY,County of Flanders,Q157070,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Principality of Drutsk,1188,1201,20045.50547551205,POLITY,Principality of Drutsk,Q2596884,,,,1200,,unmatched
+Hoysala Kingdom,1188,1240,111101.09842025444,POLITY,Hoysala Kingdom,Q466581,in_hoysala_k,,,1200,in_hoysala_k,T1
+County of Vermandois,1188,1215,19509.55976866183,POLITY,Vermandois,Q26385,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Almohad Caliphate,1188,1201,925487.9016706615,POLITY,Almohad Caliphate,Q199688,ma_almohad_emp,,,1200,ma_almohad_emp,id_not_in_polaris
+Kingdom of Denmark,1188,1201,138261.753582592,POLITY,Danish Realm,Q756617,dk_danish_k,,,1200,dk_danish_k,id_not_in_polaris
+Novgorod Republic,1188,1201,542407.8843703078,POLITY,Novgorod Republic,Q151536,ru_novgorod_rep,,,1200,ru_novgorod_rep,id_not_in_polaris
+Viking settlements,1188,1271,6012.071763948298,POLITY,Vikings,Q12567,,,,1200,,unmatched
+Kingdom of Arles,1188,1205,20738.769129029784,POLITY,Kingdom of Arles,Q3271735,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Republic of Pisa,1188,1201,23696.459666510123,POLITY,Republic of Pisa,Q1365493,,,,1200,,unmatched
+Duchy of Silesia,1188,1201,28965.581518389903,POLITY,Duchy of Silesia,Q568638,pl_piast_dyn_2,,(Duchies of Poland),1200,pl_piast_dyn_2,id_not_in_polaris
+Yadava Dynasty,1188,1235,447286.20374259644,POLITY,Yadava Dynasty,Q5790,in_yadava_dyn,,,1200,in_yadava_dyn,T1
+Paramara Dynasty,1188,1201,166081.36973238364,POLITY,Paramara dynasty,Q7135130,in_paramara_dyn,,,1200,in_paramara_dyn,T1
+Kingdom of Sweden,1188,1219,145777.32205336957,POLITY,History of Sweden (800–1521),Q2460755,sv_swedish_k_1,,,1200,sv_swedish_k_1,id_not_in_polaris
+Principality of Smolensk,1188,1201,150537.84505004008,POLITY,Principality of Smolensk,Q1483495,,,,1200,,unmatched
+Duchy of Kuyavia,1188,1201,6594.298711707192,POLITY,Duchy of Kuyavia,Q11750543,pl_piast_dyn_2,,(Duchies of Poland),1200,pl_piast_dyn_2,id_not_in_polaris
+Chimu Empire,1188,1201,2545.9029954075504,POLITY,Chimor,Q581741,,,,1200,,unmatched
+Kakatiya Dynasty,1188,1259,253879.7604614712,POLITY,Kakatiya dynasty,Q2086556,in_kakatiya_dyn,,,1200,in_kakatiya_dyn,T1
+Principality of Antioch,1188,1259,5484.529463674718,POLITY,Principality of Antioch,Q235030,,,,1200,,unmatched
+Kingdom of France,1188,1205,37160.89414156026,POLITY,Kingdom of France,Q70972,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+County of Toulouse,1188,1205,52768.48964209136,POLITY,County of Toulouse,Q1334322,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+County of Berga,1188,1209,8701.135493767359,POLITY,Berga,Q15487,,,,1200,,unmatched
+Chámpa,1188,1205,123353.54708376135,POLITY,Champa,Q216786,,,,1200,,unmatched
+Kingdom of León,1188,1201,127223.31337387985,POLITY,Kingdom of León,Q175276,,,,1200,,unmatched
+Khwarezmid Dynasty,1188,1201,492467.8583023716,POLITY,Anushtegin dynasty,Q486918,tm_khwarezmid_emp,,,1200,tm_khwarezmid_emp,T1
+County of Boulogne,1188,1235,683.9483313357819,POLITY,County of Boulogne,Q1431527,fr_capetian_k_2,,(Kingdom of France),1200,fr_capetian_k_2,T0
+Old Kingdom of Norway,1188,1271,311075.51703076187,POLITY,Norway,Q20,no_norway_k_1,,,1200,no_norway_k_1,id_not_in_polaris
+Holy Roman Empire,1188,1201,879414.9283489956,POLITY,Holy Roman Empire,Q12548,de_empire_2,,(Holy Roman Empire),1200,de_empire_2,T1
+Kingdom of Hungary,1192,1201,334946.71983926016,POLITY,Kingdom of Hungary,Q171150,hu_arpad_dyn,,,1200,hu_arpad_dyn,id_not_in_polaris
+Kingdom of Jerusalem,1192,1235,8988.393744951878,POLITY,Kingdom of Jerusalem,Q55502,il_jerusalem_k_2,,,1200,il_jerusalem_k_2,id_not_in_polaris
+County of Urgell,1192,1201,4432.179086317096,POLITY,County of Urgell,Q1514510,,,,1200,,unmatched
+Principality of Halych,1192,1201,106206.65274864848,POLITY,Principality of Galicia,Q3403551,,,,1200,,unmatched
+Kingdom of Georgia,1192,1201,144920.22615400117,POLITY,Kingdom of Georgia,Q154667,ge_georgia_k_2,,,1200,ge_georgia_k_2,T1
+Byzantine Empire,1192,1201,432412.8962787614,POLITY,Byzantine Empire,Q12544,tr_byzantine_emp_3,,,1200,tr_byzantine_emp_3,T0
+Kingdom of Cyprus,1192,1362,11438.112692242308,POLITY,Kingdom of Cyprus,Q213638,cy_cyprus_k,,,1200,cy_cyprus_k,id_not_in_polaris
+Grand Principality of Serbia,1192,1201,44389.31904289918,POLITY,Grand Principality of Serbia,Q1311990,rs_serbia_k,,,1200,rs_serbia_k,id_not_in_polaris
+Sind-Habbari Dynasty,1192,1201,225064.87238657312,POLITY,Habbari dynasty,Q5636647,pk_sind_abbasid_fatimid,,,1200,pk_sind_abbasid_fatimid,T1_date_mismatch
+Ayyubid Sultanate,1192,1201,2034183.6269456777,POLITY,Ayyubid dynasty,Q180114,eg_ayyubid_sultanate,,,1200,eg_ayyubid_sultanate,T0
+Ghurid Dynasty,1192,1201,2117191.554056425,POLITY,Ghurid dynasty,Q199443,af_ghur_principality,,,1200,af_ghur_principality,T1
+Zengid Dynasty,1192,1201,78044.89393167334,POLITY,Zengid dynasty,Q189545,,,,1200,,unmatched
+Principality of Volhynia,1192,1201,82372.54719082433,POLITY,Principality of Volhynia,Q680472,,,,1200,,unmatched
+Duchy of Sandomierz,1192,1201,142442.5402069441,POLITY,Duchy of Sandomierz,Q16933165,pl_piast_dyn_2,,(Duchies of Poland),1200,pl_piast_dyn_2,id_not_in_polaris
+Kashmir,1192,1201,140344.63438593902,POLITY,Kashmir,Q43100,,,,1200,,unmatched
+County of Pallars Sobirà,1192,1201,3110.533881797059,POLITY,Pallars Sobirà,Q12719,,,,1200,,unmatched
+Crown of Aragon,1192,1201,65135.61962045867,POLITY,Crown of Aragon,Q204920,es_aragon_crown,,,1200,es_aragon_crown,id_not_in_polaris
+Halych-Volhynia occupation,1192,1205,407140.5920739987,POLITY,Kingdom of Galicia-Volhynia,Q239502,,,,1200,,unmatched
+Kamakura Shogunate,1192,1332,320606.9477798313,POLITY,Kamakura shogunate,Q736839,jp_kamakura,,,1200,jp_kamakura,T0
+Sultanate of Rum,1192,1201,258075.3346785558,POLITY,Sultanate of Rum,Q975405,tr_rum_sultanate,,,1200,tr_rum_sultanate,T0
+Second Bulgarian Empire,1192,1201,138316.30246987345,POLITY,Second Bulgarian Empire,Q420759,,,,1200,,unmatched
+Angevin Empire,1192,1201,423027.74764642346,POLITY,Angevin Empire,Q538677,gb_england_plantagenet,,(Kingdom of England),1200,gb_england_plantagenet,T0
+Great Seljuk Empire,1192,1201,989312.297921948,POLITY,Seljuk Empire,Q3708094,,,,1200,,unmatched
+Chauhan Dynasty,1192,1201,149883.54380780002,POLITY,Chauhan dynasty,Q1068371,in_chauhana_dyn,,,1200,in_chauhana_dyn,T1_date_mismatch
+Armenian Kingdom of Cilicia,1192,1201,59778.222605485826,POLITY,Armenian Kingdom of Cilicia,Q335088,,,,1200,,unmatched
+Alodia,602,1506,123085.34507055681,POLITY,Alodia,Q449639,sd_alodia,,,1300,sd_alodia,id_not_in_polaris
+Sunda Kingdom,1028,1474,62357.50509636405,POLITY,Sunda Kingdom,Q1469742,,,,1300,,unmatched
+Giudicato of Arborea,1072,1374,3830.368669410566,POLITY,Judicate of Arborea,Q1241847,,,,1300,,unmatched
+Empire of Kanem,1072,1384,19798.010497745898,POLITY,Kanem-Bornu Empire,Q1139762,td_kanem,,,1300,td_kanem,id_not_in_polaris
+Puebloans - Aztec Regional System,1152,1304,8997.082364525979,POLITY,Ancestral Puebloans,Q478805,us_aztec_puebloan,,,1300,us_aztec_puebloan,id_not_in_polaris
+Shunten Dynasty,1188,1313,2181.727221560096,POLITY,Shunten dynasty,Q6151113,,,,1300,,unmatched
+Kingdom of Cyprus,1192,1362,11438.112692242308,POLITY,Kingdom of Cyprus,Q213638,cy_cyprus_k,,,1300,cy_cyprus_k,id_not_in_polaris
+Kamakura Shogunate,1192,1332,320606.9477798313,POLITY,Kamakura shogunate,Q736839,jp_kamakura,,,1300,jp_kamakura,T0
+Kathmandu,1202,1587,661.0835259451471,POLITY,Kathmandu,Q3037,,,,1300,,unmatched
+Texcoco,1202,1325,2547.9635189494184,POLITY,Tetzcoco (altepetl),Q2047652,,,,1300,,unmatched
+Chimu Empire,1202,1343,6868.69836930045,POLITY,Chimor,Q581741,,,,1300,,unmatched
+Namayan,1202,1374,1296.2201559835257,POLITY,Namayan,Q4401026,,,,1300,,unmatched
+Chámpa,1220,1313,123353.54708376135,POLITY,Champa,Q216786,,,,1300,,unmatched
+Rasulid Dynasty,1236,1458,377695.5990926123,POLITY,Rasulid dynasty,Q2132267,ye_rasulid_dyn,,,1300,ye_rasulid_dyn,T1
+Mali Empire,1241,1414,973369.9076211156,POLITY,Mali Empire,Q184536,ml_mali_emp,,,1300,ml_mali_emp,T0
+Khmer Empire,1241,1313,515727.3431072627,POLITY,Khmer Empire,Q201705,kh_angkor_3,,,1300,kh_angkor_3,T0
+Lavo Kingdom,1241,1351,42751.49834437055,POLITY,Lavo Kingdom,Q1332305,th_lavo_k_2,,,1300,th_lavo_k_2,id_not_in_polaris
+Empire of Trebizond,1250,1304,14326.54209700873,POLITY,Empire of Trebizond,Q178913,tr_trebizond_emp,,,1300,tr_trebizond_emp,id_not_in_polaris
+Duchy of Aquitaine,1250,1304,9628.226491467023,POLITY,Duchy of Aquitaine,Q7703611,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Kingdom of Portugal,1250,1414,91840.42800583348,POLITY,Kingdom of Portugal,Q45670,pt_portugal_k,,,1300,pt_portugal_k,id_not_in_polaris
+County of Holland,1260,1304,8638.461814767994,POLITY,County of Holland,Q762943,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Pandya Empire,1260,1325,218223.76033460913,POLITY,Pandya Empire,Q844910,in_pandya_emp_3,,,1300,in_pandya_emp_3,T1
+Usfurids,1260,1313,73692.34223298315,POLITY,Usfurids,Q3818611,,,,1300,,unmatched
+County of Savoy,1260,1384,14871.472481344608,POLITY,County of Savoy,Q1232887,,,,1300,,unmatched
+County of Artois,1260,1304,7588.029905110731,POLITY,County of Artois,Q778266,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Later Mayan City-States,1260,1428,134545.80574667396,POLITY,Maya civilization,Q28567,,,,1300,,unmatched
+Nabhani Dynasty,1260,1313,84595.70762241764,POLITY,Nabhani dynasty,Q11938308,,,,1300,,unmatched
+Kakatiya Dynasty,1260,1325,297186.99789711146,POLITY,Kakatiya dynasty,Q2086556,in_kakatiya_dyn,,,1300,in_kakatiya_dyn,T1
+County of Touraine,1272,1304,10047.733602767334,POLITY,Touraine,Q605051,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Duchy of Styria,1272,1421,299.63731219652254,POLITY,Duchy of Styria,Q580447,,,,1300,,unmatched
+Margraviate of Brandenburg,1272,1304,41650.12014207178,POLITY,Margraviate of Brandenburg,Q148499,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Thessaly,1272,1325,14306.5846564284,POLITY,Thessaly,Q166919,,,,1300,,unmatched
+Teutonic Order,1272,1304,112205.0851346108,POLITY,Teutonic Order,Q48189,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Samudera Pasai Sultanate,1272,1351,9077.057724611113,POLITY,Samudera Pasai Sultanate,Q3284315,,,,1300,,unmatched
+Dauphiné,1272,1313,9291.055687487831,POLITY,Dauphin of Viennois,Q19955992,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Armenian Kingdom of Cilicia,1272,1304,43714.00888296358,POLITY,Armenian Kingdom of Cilicia,Q335088,,,,1300,,unmatched
+County of Auvergne,1272,1304,19475.883292407423,POLITY,History of Auvergne,Q3136880,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Old Kingdom of Norway,1272,1313,439536.66610376345,POLITY,Norway,Q20,no_norway_k_2,,,1300,no_norway_k_2,T0
+Duchy of Athens,1272,1313,7922.0739391210955,POLITY,Duchy of Athens,Q334714,,,,1300,,unmatched
+Principality of Orange,1272,1351,234.2288064351154,POLITY,Principality of Orange,Q2281221,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Comtat Venaissin,1272,1351,2249.5502941492846,POLITY,Comtat Venaissin,Q1122980,,,,1300,,unmatched
+House of Ascania,1272,1325,28854.795414733275,POLITY,House of Ascania,Q168352,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+County of Périgord,1272,1332,8593.271187495584,POLITY,County of Périgord,Q1947408,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Duchy of the Archipelago,1279,1304,985.9961363075421,POLITY,Duchy of the Archipelago,Q777981,,,,1300,,unmatched
+Republic of Florence,1279,1401,10178.249315275445,POLITY,Republic of Florence,Q148540,it_florence_rep,,(Holy Roman Empire),1300,it_florence_rep,id_not_in_polaris
+Duchy of Greater Poland,1279,1304,25675.899937524766,POLITY,Duchy of Greater Poland,Q1515009,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Duchy of Głogów,1279,1304,2953.9345442615904,POLITY,Duchy of Głogów,Q684501,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Duchy of Masovia,1279,1304,31333.879309591935,POLITY,Duchy of Masovia,Q2361927,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Duchies of Poland,1279,1304,55425.16982540706,POLITY,Testament of Bolesław III Wrymouth,Q2984183,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+County of Ampuria,1279,1343,809.0912579623983,POLITY,County of Empúries,Q1541699,,,,1300,,unmatched
+County of Urgell,1279,1343,379.9037447634675,POLITY,County of Urgell,Q1514510,,,,1300,,unmatched
+Duchy of Jawor,1279,1304,1099.0418363958472,POLITY,Duchy of Jawor,Q561204,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Duchy of Legnica,1279,1304,2368.0196772276063,POLITY,Duchy of Legnica,Q570740,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Duchy of Silesia,1279,1304,19258.091366099838,POLITY,Duchy of Silesia,Q568638,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Hoysala Kingdom,1285,1325,54705.15549032479,POLITY,Hoysala Kingdom,Q466581,in_hoysala_k,,,1300,in_hoysala_k,T1
+Marinid Sultanate,1285,1343,388675.1345328383,POLITY,Marinid Sultanate,Q582861,ma_marinid_dyn,,,1300,ma_marinid_dyn,id_not_in_polaris
+County of Flanders,1285,1304,16716.279497169515,POLITY,County of Flanders,Q157070,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Kampili Kingdom,1285,1325,5545.588501010162,POLITY,Kampili kingdom,Q1446192,in_kampili_k,,,1300,in_kampili_k,T1
+Pskov Republic,1285,1421,22453.73306240687,POLITY,Pskov Republic,Q317078,,,,1300,,unmatched
+Kingdom of Denmark,1285,1325,101433.51038708145,POLITY,Danish Realm,Q756617,dk_danish_k,,,1300,dk_danish_k,id_not_in_polaris
+Banate of Bosnia,1285,1325,19110.108046066354,POLITY,Banate of Bosnia,Q3627069,ba_bosnia_banate,,,1300,ba_bosnia_banate,id_not_in_polaris
+Republic of Genoa,1285,1304,25587.10950987355,POLITY,Republic of Genoa,Q174306,it_genoa_rep_2,,,1300,it_genoa_rep_2,id_not_in_polaris
+Republic of Venice,1285,1304,19125.332496386196,POLITY,Republic of Venice,Q4948,it_venetian_rep_3,,,1300,it_venetian_rep_3,T1
+Ethiopian Empire,1285,1332,208687.97853446662,POLITY,Ethiopian Empire,Q207521,et_ethiopian_k,,,1300,et_ethiopian_k,id_not_in_polaris
+Ifat Sultanate,1285,1332,120538.94968222392,POLITY,Sultanate of Ifat,Q157727,so_ifat_sultanate,,,1300,so_ifat_sultanate,T1
+County of Nevers,1285,1325,13493.604107234725,POLITY,County of Nevers,Q2070440,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Zayyanid Dynasty,1285,1343,126045.63941212448,POLITY,Zayyanid dynasty,Q307697,dz_zayyanid_dyn;dz_tlemcen,,,1300,dz_tlemcen,T0
+Duchy of Opole,1285,1304,6439.658812789317,POLITY,Duchy of Opole,Q661980,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Early Balinese Kingdoms,1285,1343,7719.113189012279,POLITY,Bali Kingdom,Q12491027,,,,1300,,unmatched
+Duchy of Racibórz,1285,1304,3383.5781047788096,POLITY,Duchy of Racibórz,Q700117,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Papal States,1285,1313,39335.20408160608,POLITY,Papal States,Q170174,it_papal_state_1,,,1300,it_papal_state_1,T0
+Kingdom of Arles,1285,1332,20762.204424331736,POLITY,Kingdom of Arles,Q3271735,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Viking settlements,1285,1325,318.27806272022923,POLITY,Vikings,Q12567,,,,1300,,unmatched
+Kingdom of Naples,1285,1449,68904.0561081728,POLITY,Kingdom of Naples,Q173065,it_naples_k,,,1300,it_naples_k,id_not_in_polaris
+Duchy of Bytom,1285,1304,2084.56616950871,POLITY,Duchy of Bytom,Q682001,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+Republic of Pisa,1285,1325,17410.328696106953,POLITY,Republic of Pisa,Q1365493,,,,1300,,unmatched
+Patriarchate of Aquileia,1294,1313,8171.721587023025,POLITY,Patriarchate of Aquileia,Q836894,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Cuzco,1294,1401,8867.806868261621,POLITY,Kingdom of Cusco,Q2314963,pe_cuzco_6,,,1300,pe_cuzco_6,T1
+Holy Roman Empire Minor States,1294,1304,554950.5674365675,POLITY,Holy Roman Empire,Q12548,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Novgorod Republic,1294,1313,496234.6688963418,POLITY,Novgorod Republic,Q151536,ru_novgorod_rep,,,1300,ru_novgorod_rep,id_not_in_polaris
+Capetian House of Anjou,1294,1325,26564.185503763307,POLITY,Capetian House of Anjou,Q939200,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Duchy of Brittany,1294,1332,37160.772856212796,POLITY,Duchy of Brittany,Q71747,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Despotate of Epirus,1294,1325,20576.18086545862,POLITY,Despotate of Epirus,Q187684,gr_epirus_despot,,,1300,gr_epirus_despot,id_not_in_polaris
+Malaya,1294,1304,143078.05106682156,POLITY,Langkasuka,Q2320075,,,,1300,,unmatched
+Nizhny Novgorod,1294,1394,5457.6680635297835,POLITY,Nizhny Novgorod,Q891,,,,1300,,unmatched
+Duchy of Bavaria,1294,1304,35367.47728760054,POLITY,Duchy of Bavaria,Q47261,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+County of Armagnac,1294,1332,6937.497064336168,POLITY,County of Armagnac,Q1411349,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Kingdom of Bohemia,1294,1304,107383.66286275361,POLITY,Kingdom of Bohemia,Q42585,cz_bohemian_k_1,,(Holy Roman Empire);(Kingdom of Bohemia),1300,cz_bohemian_k_1,id_not_in_polaris
+Byzantine Empire,1294,1304,251691.381237391,POLITY,Byzantine Empire,Q12544,,,,1300,,unmatched
+Kingdom of Galicia-Volhynia,1294,1304,132246.98491871406,POLITY,Kingdom of Galicia-Volhynia,Q239502,ua_galicia_volhynia_principality,,,1300,ua_galicia_volhynia_principality,id_not_in_polaris
+Kingdom of Sweden,1294,1313,199006.37022627846,POLITY,History of Sweden (800–1521),Q2460755,sv_swedish_k_1,,,1300,sv_swedish_k_1,id_not_in_polaris
+Principality of Smolensk,1294,1304,151054.4621886217,POLITY,Principality of Smolensk,Q1483495,,,,1300,,unmatched
+Yadava Dynasty,1294,1313,484268.24526469683,POLITY,Yadava Dynasty,Q5790,in_yadava_dyn,,,1300,in_yadava_dyn,T1
+Eastern Ganga Kingdom,1294,1313,205885.24775274054,POLITY,Eastern Ganga dynasty,Q250515,in_ganga_k,,,1300,in_ganga_k,id_not_in_polaris
+Grand Duchy of Lithuania,1294,1313,91135.68015064833,POLITY,Grand Duchy of Lithuania,Q49683,lt_lithuania_grand_duc,,,1300,lt_lithuania_grand_duc,id_not_in_polaris
+Emirate of Granada,1294,1332,31106.385197626056,POLITY,Emirate of Granada,Q238445,,,,1300,,unmatched
+Yuan Dynasty,1294,1351,14250054.036263349,POLITY,Yuan dynasty,Q7313,cn_yuan_dyn,,,1300,cn_yuan_dyn,T0
+Kingdom of England,1294,1304,225104.79986313457,POLITY,Kingdom of England,Q179876,gb_england_plantagenet,,(Kingdom of England),1300,gb_england_plantagenet,T0
+Kingdom of France,1294,1304,242413.98781787776,POLITY,Kingdom of France,Q70972,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Khalji Dynasty,1294,1304,839845.5324120898,POLITY,Khalji dynasty,Q919071,in_delhi_sultanate,,(Delhi Sultanate),1300,in_delhi_sultanate,T1
+Principality of Achaea,1294,1313,14716.199814614774,POLITY,Principality of Achaea,Q332005,gr_achaea_principality,,,1300,gr_achaea_principality,id_not_in_polaris
+Grand Principality of Moscow,1294,1304,10226.025450420944,POLITY,Principality of Moscow,Q170770,ru_moskva_mongolian_period,,,1300,ru_moskva_mongolian_period,id_not_in_polaris
+Crown of Castile,1294,1304,353765.72967558657,POLITY,Crown of Castile,Q217196,es_castile_crown,,,1300,es_castile_crown,T1
+Kingdom of Scotland,1294,1304,86061.39287145803,POLITY,Kingdom of Scotland,Q230791,gb_scotland_k,,,1300,gb_scotland_k,id_not_in_polaris
+Kingdom of Hungary,1294,1304,334513.60477751103,POLITY,Kingdom of Hungary,Q171150,hu_arpad_dyn,,,1300,hu_arpad_dyn,id_not_in_polaris
+Principality of Pinsk,1294,1313,34430.46717408812,POLITY,Principality of Turov,Q671362,,,,1300,,unmatched
+Sukhothai Kingdom,1294,1343,395445.9909524513,POLITY,Sukhothai Kingdom,Q863279,th_sukhotai,,,1300,th_sukhotai,T1
+Majapahit,1294,1343,406663.6798931605,POLITY,Majapahit,Q49326,id_majapahit_k,,,1300,id_majapahit_k,T0
+Principality of Vladimir-Suzdal,1294,1304,215793.92285289735,POLITY,Vladimir-Suzdal,Q83546,ru_vladimir_suzdal,,,1300,ru_vladimir_suzdal,id_not_in_polaris
+Makuria,1294,1414,212102.5474111534,POLITY,Makuria,Q829356,,,,1300,,unmatched
+Shan States,1294,1325,293036.7829868761,POLITY,Shan States,Q4765854,,,,1300,,unmatched
+Ilkhanate,1294,1304,3942097.477826709,POLITY,Ilkhanate,Q178084,ir_il_khanate,,,1300,ir_il_khanate,T0
+House of Habsburg,1294,1304,59468.46904810037,POLITY,House of Habsburg,Q65968,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Ceylon kingdoms,1294,1313,73472.33866957748,POLITY,Transitional period of Sri Lanka,Q6806847,,,,1300,,unmatched
+Hafsid Dynasty,1294,1343,224299.76736081336,POLITY,Hafsid dynasty,Q752662,tn_hafsid_dyn,,,1300,tn_hafsid_dyn,id_not_in_polaris
+County of Brabant,1294,1304,13273.615247276772,POLITY,Duchy of Brabant,Q159856,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+House of Wittelsbach,1294,1325,17799.69444508011,POLITY,House of Wittelsbach,Q131621,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Hanthawaddy Kingdom,1294,1374,78796.39380512254,POLITY,Hanthawaddy kingdom,Q1572529,,,,1300,,unmatched
+Swiss Confederation,1294,1325,2948.200414356372,POLITY,Old Swiss Confederacy,Q435583,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Kingdom of Serbia,1294,1304,79522.0000164426,POLITY,Kingdom of Serbia (1217–1346),Q2415003,rs_serbia_k,,,1300,rs_serbia_k,id_not_in_polaris
+Phayao Kingdom,1294,1343,5231.227320360683,POLITY,Phayao Kingdom,Q4202088,,,,1300,,unmatched
+Principality of Tver,1294,1304,6998.017891366043,POLITY,Principality of Tver,Q163268,,,,1300,,unmatched
+County of Blôis,1294,1332,3680.5829994164824,POLITY,County of Blois,Q19336869,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Myinsaing Kingdom,1294,1313,193924.44260913986,POLITY,Myinsaing Kingdom,Q3446205,,,,1300,,unmatched
+Second Bulgarian Empire,1294,1304,100623.27440433338,POLITY,Second Bulgarian Empire,Q420759,,,,1300,,unmatched
+Chandela Kingdom,1294,1313,80296.21396301239,POLITY,Chandelas of Jejakabhukti,Q2039087,in_chandela_k,,,1300,in_chandela_k,T1
+Lan Na Kingdom,1294,1343,73682.40735736876,POLITY,Lan Na,Q1059707,,,,1300,,unmatched
+Principality of Beloozero,1294,1343,9890.635383615947,POLITY,Principality of Beloozero,Q1967380,,,,1300,,unmatched
+Kingdom of Syrmia,1294,1325,23989.369555247613,POLITY,Realm of Stefan Dragutin,Q6412664,,,,1300,,unmatched
+Principality of Minsk,1294,1313,98909.14903585435,POLITY,Principality of Minsk,Q2662372,,,,1300,,unmatched
+Kingdom of Majorca,1294,1304,6362.638780138546,POLITY,Kingdom of Majorca,Q836676,,,,1300,,unmatched
+Duchy of Sandomierz,1294,1304,25648.04286109434,POLITY,Duchy of Sandomierz,Q16933165,pl_piast_dyn_2,,(Duchies of Poland),1300,pl_piast_dyn_2,id_not_in_polaris
+County of Foix,1294,1332,8884.186119725002,POLITY,County of Foix,Q1481436,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Kashmir,1294,1325,201709.18615094188,POLITY,Kashmir,Q43100,,,,1300,,unmatched
+Sultanate of Kedah,1294,1374,18670.556553110306,POLITY,Kedah Sultanate,Q1317579,,,,1300,,unmatched
+Chagatai Khanate,1294,1325,2460789.8809825685,POLITY,Chagatai Khanate,Q487829,uz_chagatai_khanate,,,1300,uz_chagatai_khanate,T1
+House of Luxembourg,1294,1362,5804.961548275063,POLITY,House of Luxembourg,Q122293,de_empire_3,,(Holy Roman Empire),1300,de_empire_3,no_sc_data
+Crown of Aragon,1294,1304,121587.82207851512,POLITY,Crown of Aragon,Q204920,es_aragon_crown,,,1300,es_aragon_crown,id_not_in_polaris
+Golden Horde,1294,1304,4933878.416051484,POLITY,Golden Horde,Q79965,ru_golden_horde,,,1300,ru_golden_horde,T0
+Đại Việt,1294,1313,140279.90834965336,POLITY,Đại Việt,Q430309,,,,1300,,unmatched
+County of Anjou,1294,1332,25019.347487335905,POLITY,County of Anjou,Q2991084,fr_capetian_k_2,,(Kingdom of France),1300,fr_capetian_k_2,T0
+Principality of Turov,1294,1313,28972.292091403735,POLITY,Principality of Turov,Q671362,,,,1300,,unmatched
+Mamluk Sultanate,1294,1343,1467991.2723200799,POLITY,Mamluk Sultanate,Q282428,eg_mamluk_sultanate_1,,,1300,eg_mamluk_sultanate_1,T0
+House of Anjou-Sicily,1294,1304,773.4945923434283,POLITY,Capetian House of Anjou,Q939200,,,,1300,,unmatched
+Alodia,602,1506,123085.34507055681,POLITY,Alodia,Q449639,sd_alodia,,,1400,sd_alodia,id_not_in_polaris
+Sunda Kingdom,1028,1474,62357.50509636405,POLITY,Sunda Kingdom,Q1469742,,,,1400,,unmatched
+Kathmandu,1202,1587,661.0835259451471,POLITY,Kathmandu,Q3037,,,,1400,,unmatched
+Rasulid Dynasty,1236,1458,377695.5990926123,POLITY,Rasulid dynasty,Q2132267,ye_rasulid_dyn,,,1400,ye_rasulid_dyn,T1
+Mali Empire,1241,1414,973369.9076211156,POLITY,Mali Empire,Q184536,ml_mali_emp,,,1400,ml_mali_emp,T0
+Kingdom of Portugal,1250,1414,91840.42800583348,POLITY,Kingdom of Portugal,Q45670,pt_portugal_k,,,1400,pt_portugal_k,id_not_in_polaris
+Later Mayan City-States,1260,1428,134545.80574667396,POLITY,Maya civilization,Q28567,,,,1400,,unmatched
+Duchy of Styria,1272,1421,299.63731219652254,POLITY,Duchy of Styria,Q580447,,,,1400,,unmatched
+Republic of Florence,1279,1401,10178.249315275445,POLITY,Republic of Florence,Q148540,it_florence_rep,,(Holy Roman Empire),1400,it_florence_rep,id_not_in_polaris
+Pskov Republic,1285,1421,22453.73306240687,POLITY,Pskov Republic,Q317078,,,,1400,,unmatched
+Kingdom of Naples,1285,1449,68904.0561081728,POLITY,Kingdom of Naples,Q173065,it_naples_k,,,1400,it_naples_k,id_not_in_polaris
+Cuzco,1294,1401,8867.806868261621,POLITY,Kingdom of Cusco,Q2314963,pe_cuzco_6,,,1400,pe_cuzco_6,T1
+Makuria,1294,1414,212102.5474111534,POLITY,Makuria,Q829356,,,,1400,,unmatched
+Kingdom of Singapura,1305,1401,691.0043416709026,POLITY,Kingdom of Singapura,Q27842,,,,1400,,unmatched
+Michoacán,1305,1428,5523.192020427431,POLITY,Tarascan State,Q2605410,,,,1400,,unmatched
+Beylik of Menteshe,1305,1414,5984.334009907887,POLITY,Menteshe,Q1400572,,,,1400,,unmatched
+Nanzan,1314,1401,373.9599472892192,POLITY,Nanzan,Q55522,,,,1400,,unmatched
+Chüzan,1314,1401,640.2547464570611,POLITY,Chūzan,Q55521,,,,1400,,unmatched
+Jarwanid Dynasty,1314,1421,73692.34223298315,POLITY,Jarwanid dynasty,Q13639109,,,,1400,,unmatched
+Hokuzan,1314,1421,1121.2254718490658,POLITY,Hokuzan,Q55523,,,,1400,,unmatched
+Papal States,1314,1449,39335.20408160608,POLITY,Papal States,Q170174,it_papal_state_2,,,1400,it_papal_state_2,T0
+Nabhani Dynasty,1314,1474,84868.80354666019,POLITY,Nabhani dynasty,Q11938308,,,,1400,,unmatched
+Texcoco,1326,1428,1995.097598940071,POLITY,Tetzcoco (altepetl),Q2047652,,,,1400,,unmatched
+Tenochtitlan,1326,1428,2325.4745905937325,POLITY,Tenochtitlan,Q13695,mx_basin_of_mexico_10,,,1400,mx_basin_of_mexico_10,T1
+Beylik of Aydin,1326,1428,7835.000584568819,POLITY,Aydinids,Q717112,,,,1400,,unmatched
+Republic of Pisa,1326,1401,2619.4310301752594,POLITY,Republic of Pisa,Q1365493,,,,1400,,unmatched
+Ethiopian Empire,1333,1414,391497.3929193509,POLITY,Ethiopian Empire,Q207521,et_ethiopian_k,,,1400,et_ethiopian_k,id_not_in_polaris
+Electorate of Trier,1333,1421,17044.605274066176,POLITY,Electorate of Trier,Q1794352,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Beylik of Saruhan,1344,1414,14578.661773827933,POLITY,Sarukhanids,Q1968654,,,,1400,,unmatched
+Principality of Tver,1344,1414,7121.7374508678495,POLITY,Principality of Tver,Q163268,,,,1400,,unmatched
+Isle of Man,1344,1401,958.5949169247825,POLITY,Isle of Man,Q9676,,,,1400,,unmatched
+Ashikaga Shogunate,1344,1458,320606.9477798313,POLITY,Ashikaga shogunate,Q1154406,jp_ashikaga,,,1400,jp_ashikaga,T0
+County of Urgell,1344,1414,308.80268121337184,POLITY,County of Urgell,Q1514510,,,,1400,,unmatched
+Kingdom of Scotland,1344,1474,85102.79795453323,POLITY,Kingdom of Scotland,Q230791,gb_scotland_k,,,1400,gb_scotland_k,id_not_in_polaris
+Eastern Ganga Kingdom,1352,1439,205980.60184926423,POLITY,Eastern Ganga dynasty,Q250515,in_ganga_k,,,1400,in_ganga_k,id_not_in_polaris
+Principality of Orange,1352,1458,163.98957856370015,POLITY,Principality of Orange,Q2281221,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Jaffna kingdom,1352,1594,11409.816693213681,POLITY,Jaffna kingdom,Q1311219,sl_jaffa_k,,,1400,sl_jaffa_k,T1
+Kingdom of Gampola,1352,1414,61795.348453034785,POLITY,Kingdom of Gampola,Q6412581,,,,1400,,unmatched
+Teutonic Order,1352,1401,144295.75585434772,POLITY,Teutonic Order,Q48189,pl_teutonic_order,,(Holy Roman Empire),1400,pl_teutonic_order,id_not_in_polaris
+Zayyanid Dynasty,1363,1506,126045.63941212448,POLITY,Zayyanid dynasty,Q307697,dz_zayyanid_dyn;dz_tlemcen,,,1400,dz_tlemcen,T0
+County of Brabant,1363,1401,13074.807739370453,POLITY,Duchy of Brabant,Q159856,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Hafsid Dynasty,1363,1452,224299.76736081336,POLITY,Hafsid dynasty,Q752662,tn_hafsid_dyn,,,1400,tn_hafsid_dyn,id_not_in_polaris
+Sultanate of Brunei,1363,1491,4855.900492730525,POLITY,Bruneian Sultanate (1368-1888),Q887803,,,,1400,,unmatched
+County of Blôis,1363,1401,3680.5829994164824,POLITY,County of Blois,Q19336869,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Lan Na Kingdom,1363,1452,52548.45603344485,POLITY,Lan Na,Q1059707,,,,1400,,unmatched
+Beylik of Isfendiyar,1363,1401,48962.26290546052,POLITY,Candar dynasty,Q2096678,tr_candar_bey,,,1400,tr_candar_bey,id_not_in_polaris
+Marinid Sultanate,1363,1414,388675.1345328383,POLITY,Marinid Sultanate,Q582861,ma_marinid_dyn,,,1400,ma_marinid_dyn,id_not_in_polaris
+Samudera Pasai Sultanate,1363,1458,8387.51378069633,POLITY,Samudera Pasai Sultanate,Q3284315,,,,1400,,unmatched
+House of Ascania,1363,1421,28767.240500359832,POLITY,House of Ascania,Q168352,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Duchy of Brittany,1363,1401,30088.47615570651,POLITY,Duchy of Brittany,Q71747,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Chámpa,1363,1428,110978.62171794997,POLITY,Champa,Q216786,,,,1400,,unmatched
+Majapahit,1363,1401,1000318.6098776044,POLITY,Majapahit,Q49326,id_majapahit_k,,,1400,id_majapahit_k,T0
+Kingdom of Cyprus,1375,1449,11786.03180705122,POLITY,Kingdom of Cyprus,Q213638,cy_cyprus_k,,,1400,cy_cyprus_k,id_not_in_polaris
+Tondo,1375,1496,4839.788177189643,POLITY,Tondo (historical polity),Q1642472,,,,1400,,unmatched
+Ava Kingdom,1375,1428,193924.44260913986,POLITY,Kingdom of Ava,Q2500952,mm_ava_k,,,1400,mm_ava_k,id_not_in_polaris
+Principality of Smolensk,1375,1401,75618.52359559502,POLITY,Principality of Smolensk,Q1483495,,,,1400,,unmatched
+Emirate of Granada,1375,1401,28061.51968611771,POLITY,Emirate of Granada,Q238445,,,,1400,,unmatched
+Northern Yuan,1375,1401,3438722.4292301834,POLITY,Northern Yuan,Q8959,mn_mongol_late,,,1400,mn_mongol_late,T1
+Kingdom of Navarre,1375,1428,9791.759755394198,POLITY,Kingdom of Navarre,Q200262,,,,1400,,unmatched
+Despotate of Vidin,1375,1401,16577.327854331415,POLITY,Tsardom of Vidin,Q927154,,,,1400,,unmatched
+Chimu Empire,1375,1474,97400.88057947712,POLITY,Chimor,Q581741,,,,1400,,unmatched
+Giudicato of Arborea,1375,1421,26089.638967823517,POLITY,Judicate of Arborea,Q1241847,,,,1400,,unmatched
+Crown of Castile,1375,1401,356620.4084982425,POLITY,Crown of Castile,Q217196,es_castile_crown,,,1400,es_castile_crown,T1
+Sukhothai Kingdom,1375,1421,63164.67569081069,POLITY,Sukhothai Kingdom,Q863279,th_sukhotai,,,1400,th_sukhotai,T1
+Namayan,1375,1496,1183.662847976701,POLITY,Namayan,Q4401026,,,,1400,,unmatched
+Vijayanagara Empire,1375,1449,395119.4276342056,POLITY,Vijayanagara Empire,Q167639,in_vijayanagara_emp,,,1400,in_vijayanagara_emp,T0
+Beylik of Teke,1375,1428,30475.93984869152,POLITY,Beylik of Teke,Q373988,,,,1400,,unmatched
+Hanthawaddy Kingdom,1375,1428,78768.89109378906,POLITY,Hanthawaddy kingdom,Q1572529,,,,1400,,unmatched
+Republic of Ragusa,1375,1401,497.06337119519577,POLITY,Republic of Ragusa,Q208169,,,,1400,,unmatched
+Duchy of Aquitaine,1375,1401,9628.226491467023,POLITY,Duchy of Aquitaine,Q7703611,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Kashmiri Sultanate,1375,1401,151717.0383428325,POLITY,Kashmir Sultanate,Q123027565,in_kashmiri_sultanate,,,1400,in_kashmiri_sultanate,id_not_in_polaris
+Khmer Empire,1375,1439,240730.0752985719,POLITY,Khmer Empire,Q201705,kh_angkor_3,,,1400,kh_angkor_3,T0
+House of Tocco,1375,1414,2234.6950806801833,POLITY,County Palatine of Cephalonia and Zakynthos,Q149846,,,,1400,,unmatched
+Sultanate of Kedah,1375,1458,18383.920692847678,POLITY,Kedah Sultanate,Q1317579,,,,1400,,unmatched
+Principality of Theodoro,1375,1474,653.5292481485367,POLITY,Principality of Theodoro,Q874954,,,,1400,,unmatched
+Bahmani Sultanate,1375,1439,438641.8946454012,POLITY,Bahmani Sultanate,Q374521,in_bahmani_sultanate,,,1400,in_bahmani_sultanate,id_not_in_polaris
+County of Auvergne,1385,1401,19588.2668439946,POLITY,History of Auvergne,Q3136880,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Beylik of Dulkadir,1385,1401,30368.209889638085,POLITY,Beylik of Dulkadir,Q1264808,,,,1400,,unmatched
+County of Béarn,1385,1406,3806.0653952694634,POLITY,Béarn,Q213763,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Lan Xang,1385,1406,375784.6279640382,POLITY,Lan Xang,Q853477,la_lan_xang_k,,,1400,la_lan_xang_k,id_not_in_polaris
+Shan States,1385,1428,273809.07482800283,POLITY,Shan States,Q4765854,,,,1400,,unmatched
+Blue Horde,1385,1449,18503.031052462884,POLITY,Blue Horde,Q644979,,,,1400,,unmatched
+Duchy of Bavaria,1385,1421,47902.70739012579,POLITY,Duchy of Bavaria,Q47261,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Ming Dynasty,1385,1401,4940871.286493942,POLITY,Ming dynasty,Q9903,cn_ming_dyn,,,1400,cn_ming_dyn,T0
+Kingdom of Bohemia,1385,1414,106137.19975520654,POLITY,Kingdom of Bohemia,Q42585,cz_bohemian_k_2,,(Holy Roman Empire);(Kingdom of Bohemia),1400,cz_bohemian_k_2,T0
+County of Armagnac,1385,1406,16068.489484308713,POLITY,County of Armagnac,Q1411349,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Margraviate of Moravia,1385,1414,22848.168404660813,POLITY,Margraviate of Moravia,Q2670751,cz_bohemian_k_2,,(Holy Roman Empire);(Kingdom of Bohemia),1400,cz_bohemian_k_2,T0
+Sind-Samma Dynasty,1385,1506,123296.06485454146,POLITY,Samma dynasty,Q27260,pk_samma_dyn,,,1400,pk_samma_dyn,T1
+Despotate of Epirus,1385,1414,12010.765904196776,POLITY,Despotate of Epirus,Q187684,gr_epirus_despot,,,1400,gr_epirus_despot,id_not_in_polaris
+Patriarchate of Aquileia,1385,1406,8148.228576530501,POLITY,Patriarchate of Aquileia,Q836894,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Tibet,1385,1401,1545386.2350270636,POLITY,History of Tibet,Q521263,,,,1400,,unmatched
+Germiyanids,1385,1401,119160.29309899258,POLITY,Germiyanids,Q1324889,,,,1400,,unmatched
+Comtat Venaissin,1385,1481,2390.1977200758924,POLITY,Comtat Venaissin,Q1122980,,,,1400,,unmatched
+County of Périgord,1385,1401,8593.271187495584,POLITY,County of Périgord,Q1947408,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+County of Touraine,1385,1421,10254.20410456163,POLITY,Touraine,Q605051,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+County of Foix,1385,1406,8836.69813657892,POLITY,County of Foix,Q1481436,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Bornu Empire,1385,1481,13877.650891249326,POLITY,Kanem-Bornu Empire,Q1139762,ni_bornu_emp,,,1400,ni_bornu_emp,T1
+Mamluk Sultanate,1385,1401,1479585.154657998,POLITY,Mamluk Sultanate,Q282428,eg_mamluk_sultanate_2,,,1400,eg_mamluk_sultanate_2,T0
+Đại Việt,1385,1406,133418.72025842743,POLITY,Đại Việt,Q430309,,,,1400,,unmatched
+Ifat Sultanate,1385,1414,120339.09510378324,POLITY,Sultanate of Ifat,Q157727,,,,1400,,unmatched
+Beylik of Karaman,1385,1401,100287.73802959058,POLITY,Karamanids,Q1469100,tr_karaman_bey,,,1400,tr_karaman_bey,id_not_in_polaris
+Principality of Moldavia,1385,1401,101939.5181704905,POLITY,Moldavia,Q10957559,md_moldavia_principality_1,,,1400,md_moldavia_principality_1,id_not_in_polaris
+Ramadanid Emirate,1385,1401,23905.46345214794,POLITY,Ramadanid Emirate,Q2261321,,,,1400,,unmatched
+Electorate of Saxony,1385,1428,5436.220927607468,POLITY,Electorate of Saxony,Q156199,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Kingdom of Denmark,1395,1401,96050.43490684583,POLITY,Danish Realm,Q756617,dk_danish_k,,,1400,dk_danish_k,id_not_in_polaris
+Earldom of Desmond,1395,1421,20232.93307088656,POLITY,Earl of Desmond,Q2991012,gb_england_plantagenet,,(Kingdom of England),1400,gb_england_plantagenet,T0
+Sultanate of Bengal,1395,1439,272846.9133782358,POLITY,Bengal Sultanate,Q4083686,bd_bengal_sultanate,,,1400,bd_bengal_sultanate,T1
+Golden Horde,1395,1401,4293627.805328736,POLITY,Golden Horde,Q79965,ru_golden_horde,,,1400,ru_golden_horde,T0
+Crown of Aragon,1395,1401,130126.17371946402,POLITY,Crown of Aragon,Q204920,es_aragon_crown,,,1400,es_aragon_crown,id_not_in_polaris
+House of Luxembourg,1395,1414,10145.110756244088,POLITY,House of Luxembourg,Q122293,,,,1400,,unmatched
+Chagatai Khanate,1395,1401,1763373.9379932503,POLITY,Chagatai Khanate,Q487829,uz_chagatai_khanate,,,1400,uz_chagatai_khanate,T1
+Kingdom of Bosnia,1395,1401,51919.9634281137,POLITY,Kingdom of Bosnia,Q2980623,ba_bosnia_k,,,1400,ba_bosnia_k,id_not_in_polaris
+Margraviate of Brandenburg,1395,1401,41814.9550675007,POLITY,Margraviate of Brandenburg,Q148499,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Ottoman Empire,1395,1401,403161.522018282,POLITY,Ottoman Empire,Q12560,tr_ottoman_emirate,,,1400,tr_ottoman_emirate,T0
+Moravian Serbia,1395,1401,77772.43627427546,POLITY,Moravian Serbia,Q2273304,,,,1400,,unmatched
+County of Savoy,1395,1401,25435.052930841877,POLITY,County of Savoy,Q1232887,,,,1400,,unmatched
+Joseon,1395,1414,207662.3436693164,POLITY,Joseon,Q28179,kr_joseon,,,1400,kr_joseon,id_not_in_polaris
+Principality of Wallachia,1395,1401,74679.74441704727,POLITY,Wallachia,Q389004,ro_wallachia_principality_1,,,1400,ro_wallachia_principality_1,id_not_in_polaris
+House of Valois-Anjou,1395,1401,46235.32651447705,POLITY,House of Valois-Anjou,Q1716871,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Republic of Genoa,1395,1401,25011.118842543543,POLITY,Republic of Genoa,Q174306,it_genoa_rep_2,,,1400,it_genoa_rep_2,id_not_in_polaris
+Jaunpur Sultanate,1395,1406,159589.30906369613,POLITY,Jaunpur Sultanate,Q167134,in_sharqi_dyn,,,1400,in_sharqi_dyn,T1
+Duchy of Burgundy,1395,1401,69898.59948738346,POLITY,Duchy of Burgundy,Q4712,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Kingdom of Poland,1395,1401,233778.58187919672,POLITY,Kingdom of Poland,Q8890160,pl_jagiellonian_dyn,,(Polish-Lithuania Kingdom);(Kingdom of Poland),1400,pl_jagiellonian_dyn,id_not_in_polaris
+Swiss Confederation,1395,1401,11857.941575381272,POLITY,Old Swiss Confederacy,Q435583,ch_swiss_conf_1,,(Holy Roman Empire),1400,ch_swiss_conf_1,id_not_in_polaris
+Tughlaq Dynasty,1395,1401,431486.10706289153,POLITY,Tughlaq dynasty,Q1124402,in_delhi_sultanate,,(Delhi Sultanate),1400,in_delhi_sultanate,T1
+Republic of Venice,1395,1401,24116.045555607507,POLITY,Republic of Venice,Q4948,it_venetian_rep_3,,,1400,it_venetian_rep_3,T1
+Albanian Principalities,1395,1401,13566.763569556158,POLITY,Albanian principalities,Q2658979,,,,1400,,unmatched
+House of Habsburg,1395,1401,99853.62357767811,POLITY,House of Habsburg,Q65968,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Empire of Trebizond,1395,1401,26583.592406532658,POLITY,Empire of Trebizond,Q178913,tr_trebizond_emp,,,1400,tr_trebizond_emp,id_not_in_polaris
+Kingdom of Georgia,1395,1401,42111.93394017268,POLITY,Kingdom of Georgia,Q154667,ge_georgia_k_3,,,1400,ge_georgia_k_3,id_not_in_polaris
+Ayutthaya Kingdom,1395,1449,320799.79479678,POLITY,Ayutthaya Kingdom,Q841364,,,,1400,,unmatched
+Despotate of Arta,1395,1401,11111.72027175214,POLITY,Despotate of Arta,Q2331954,,,,1400,,unmatched
+Old Kingdom of Norway,1395,1401,519925.3297402819,POLITY,Norway,Q20,no_norway_k_2,,,1400,no_norway_k_2,T0_date_mismatch
+Kingdom of Hungary,1395,1401,338720.29993334913,POLITY,Kingdom of Hungary (1301–1526),Q16056854,hu_later_dyn,,,1400,hu_later_dyn,id_not_in_polaris
+Jalayirid Sultanate,1395,1401,238355.97382871414,POLITY,Jalayirid Sultanate,Q866716,,,,1400,,unmatched
+Grand Principality of Moscow,1395,1401,340217.4723111102,POLITY,Principality of Moscow,Q170770,ru_moskva_mongolian_period,,,1400,ru_moskva_mongolian_period,id_not_in_polaris
+Qara Qoyunlu,1395,1401,151743.41528266345,POLITY,Qara Qoyunlu,Q324470,tr_qara_qoyunlu,,,1400,tr_qara_qoyunlu,id_not_in_polaris
+Principality of Achaea,1395,1401,13749.037857488729,POLITY,Principality of Achaea,Q332005,gr_achaea_principality,,,1400,gr_achaea_principality,id_not_in_polaris
+Timurid Empire,1395,1401,3964442.361998545,POLITY,Timurid Empire,Q484195,uz_timurid_emp,,,1400,uz_timurid_emp,T0
+Kingdom of France,1395,1401,221706.49923856303,POLITY,Kingdom of France,Q70972,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Kingdom of England,1395,1401,193472.77299648704,POLITY,Kingdom of England,Q179876,gb_england_plantagenet,,(Kingdom of England),1400,gb_england_plantagenet,T0
+Principality of Valona and Kanina,1395,1421,6060.365962412496,POLITY,Principality of Valona,Q7245121,,,,1400,,unmatched
+Grand Duchy of Lithuania,1395,1401,806658.0158716931,POLITY,Grand Duchy of Lithuania,Q49683,pl_jagiellonian_dyn,,(Polish-Lithuania Kingdom),1400,pl_jagiellonian_dyn,id_not_in_polaris
+Kingdom of Sweden,1395,1401,338312.17189664464,POLITY,History of Sweden (800–1521),Q2460755,sv_swedish_k_1,,,1400,sv_swedish_k_1,id_not_in_polaris
+House of Bourbon,1395,1406,14358.307436618,POLITY,House of Bourbon,Q58389,fr_valois_k_1,,(Kingdom of France),1400,fr_valois_k_1,T0
+Byzantine Empire,1395,1401,11678.290840386138,POLITY,Byzantine Empire,Q12544,,,,1400,,unmatched
+Novgorod Republic,1395,1414,1490121.8638224937,POLITY,Novgorod Republic,Q151536,ru_novgorod_rep,,,1400,ru_novgorod_rep,id_not_in_polaris
+Holy Roman Empire Minor States,1395,1401,458704.0901695638,POLITY,Holy Roman Empire,Q12548,de_empire_3,,(Holy Roman Empire),1400,de_empire_3,no_sc_data
+Alodia,602,1506,123085.34507055681,POLITY,Alodia,Q449639,sd_alodia,,,1500,sd_alodia,id_not_in_polaris
+Kathmandu,1202,1587,661.0835259451471,POLITY,Kathmandu,Q3037,,,,1500,,unmatched
+Jaffna kingdom,1352,1594,11409.816693213681,POLITY,Jaffna kingdom,Q1311219,sl_jaffa_k,,,1500,sl_jaffa_k,T1
+Zayyanid Dynasty,1363,1506,126045.63941212448,POLITY,Zayyanid dynasty,Q307697,dz_zayyanid_dyn;dz_tlemcen,,,1500,dz_tlemcen,T0
+Sind-Samma Dynasty,1385,1506,123296.06485454146,POLITY,Samma dynasty,Q27260,pk_samma_dyn,,,1500,pk_samma_dyn,T1
+Beylik of Dulkadir,1407,1515,30368.209889638085,POLITY,Beylik of Dulkadir,Q1264808,,,,1500,,unmatched
+Kingdom of Kotte,1415,1506,61795.348453034785,POLITY,Kingdom of Kotte,Q1589163,,,,1500,,unmatched
+Ethiopian Empire,1415,1501,391823.6659603654,POLITY,Ethiopian Empire,Q207521,et_ethiopian_k,,,1500,et_ethiopian_k,id_not_in_polaris
+Adal Sultanate,1415,1528,148631.66820162002,POLITY,Adal Sultanate,Q2365048,so_adal_sultanate,,,1500,so_adal_sultanate,T1
+Makuria Kingdom,1415,1506,212102.5474111534,POLITY,Makuria,Q829356,,,,1500,,unmatched
+Principality of Andorra,1415,1518,308.80268121337184,POLITY,Andorra,Q228,,,,1500,,unmatched
+Principality of Wallachia,1422,1528,74280.00536400995,POLITY,Wallachia,Q389004,ro_wallachia_principality_2,,,1500,ro_wallachia_principality_2,id_not_in_polaris
+Pskov Republic,1422,1511,21569.51556379603,POLITY,Pskov Republic,Q317078,,,,1500,,unmatched
+Livonian Conference,1422,1511,116661.10963600223,POLITY,Livonian language,Q33698,,,,1500,,unmatched
+Republic of Ragusa,1429,1808,1397.0441785931732,POLITY,Republic of Ragusa,Q208169,,,,1500,,unmatched
+Joseon,1440,1515,232932.4107595612,POLITY,Joseon,Q28179,kr_joseon,,,1500,kr_joseon,id_not_in_polaris
+Later Mayan City-States,1450,1518,187805.31885635472,POLITY,Maya civilization,Q28567,,,,1500,,unmatched
+Nogai Horde,1450,1501,704574.5716961123,POLITY,Nogai Horde,Q631210,,,,1500,,unmatched
+Haudenosaunee,1450,1571,72383.44044475374,POLITY,Iroquois,Q68518,us_proto_haudenosaunee,,,1500,us_proto_haudenosaunee,T1
+Hafsid Dynasty,1453,1511,224299.76736081336,POLITY,Hafsid dynasty,Q752662,,,,1500,,unmatched
+Ryazan,1453,1501,17068.31873181359,POLITY,Principality of Ryazan,Q269109,,,,1500,,unmatched
+Qasim Khanate,1453,1501,23781.16610957499,POLITY,Qasim Khanate,Q836169,,,,1500,,unmatched
+County of Auvergne,1453,1501,706.0893844206335,POLITY,History of Auvergne,Q3136880,fr_valois_k_2,,(Kingdom of France),1500,fr_valois_k_2,T0
+Samudera Pasai Sultanate,1459,1515,9077.057724611113,POLITY,Samudera Pasai Sultanate,Q3284315,,,,1500,,unmatched
+Republic of Florence,1459,1506,12111.557027797211,POLITY,Republic of Florence,Q148540,it_florence_rep,,,1500,it_florence_rep,id_not_in_polaris
+Sultanate of Kedah,1459,1511,12968.721030267054,POLITY,Kedah Sultanate,Q1317579,,,,1500,,unmatched
+Lan Na Kingdom,1459,1506,52548.45603344485,POLITY,Lan Na,Q1059707,,,,1500,,unmatched
+Sultanate of Sulu,1459,1506,1691.7499380694494,POLITY,Sultanate of Sulu,Q422065,,,,1500,,unmatched
+Ayutthaya Kingdom,1459,1506,393417.70495877345,POLITY,Ayutthaya Kingdom,Q841364,,,,1500,,unmatched
+Tahirid Sultanate,1459,1515,377695.5990926123,POLITY,Tahirid Sultanate,Q2342941,ye_tahirid_dyn,,,1500,ye_tahirid_dyn,T1
+Sultanate of Palembang,1459,1555,75963.70367708444,POLITY,Palembang Sultanate,Q3503555,,,,1500,,unmatched
+Sultanate of Malacca,1459,1511,267742.15873736434,POLITY,Malacca Sultanate,Q46652,my_malacca_sultanate,,,1500,my_malacca_sultanate,T1
+Kingdom of Naples,1459,1501,68904.0561081728,POLITY,Kingdom of Naples,Q173065,,,,1500,,unmatched
+Electorate of Trier,1459,1555,17065.995207580145,POLITY,Electorate of Trier,Q1794352,,,,1500,,unmatched
+Principality of Orange,1459,1571,163.98957856370015,POLITY,Principality of Orange,Q2281221,,,,1500,,unmatched
+Duchy of Bavaria,1459,1506,36165.93149849491,POLITY,Duchy of Bavaria,Q47261,,,,1500,,unmatched
+Electorate of Brandenburg,1463,1571,42292.48818342589,POLITY,Margraviate of Brandenburg,Q148499,de_hohenzollern_1,,,1500,de_hohenzollern_1,id_not_in_polaris
+Kingdom of Imereti,1468,1578,11513.331546910002,POLITY,Kingdom of Imereti,Q1069959,,,,1500,,unmatched
+Principality of Abkhazia,1468,1571,6089.582667087619,POLITY,Principality of Abkhazia,Q1760473,,,,1500,,unmatched
+Samtskhe-Saatabago,1468,1501,42482.104318055965,POLITY,Samtskhe-Saatabago,Q2029317,,,,1500,,unmatched
+Shan States,1468,1501,273114.71864362614,POLITY,Shan States,Q4765854,,,,1500,,unmatched
+Ashikaga Shogunate,1468,1539,879.4399421619848,POLITY,Ashikaga shogunate,Q1154406,,,,1500,,unmatched
+Kingdom of Kartli,1468,1506,27759.084826457914,POLITY,Kingdom of Kartli,Q195972,,,,1500,,unmatched
+Tibet,1468,1539,1546163.5190151937,POLITY,History of Tibet,Q521263,,,,1500,,unmatched
+Ming Dynasty,1468,1515,4336620.764960577,POLITY,Ming dynasty,Q9903,cn_ming_dyn,,,1500,cn_ming_dyn,T0
+Principality of Mingrelia,1468,1571,13274.390553052708,POLITY,Principality of Mingrelia,Q2907860,,,,1500,,unmatched
+Mamluk Sultanate,1468,1511,1480212.2863896145,POLITY,Mamluk Sultanate,Q282428,eg_mamluk_sultanate_3,,,1500,eg_mamluk_sultanate_3,T0
+Ramadanid Emirate,1468,1515,24254.445455234632,POLITY,Ramadanid Emirate,Q2261321,tr_ramadanid_emirate,,,1500,tr_ramadanid_emirate,id_not_in_polaris
+Kingdom of Kakheti,1468,1506,23633.260729635487,POLITY,Kingdom of Kakheti,Q1209822,,,,1500,,unmatched
+Shirvan,1468,1539,47519.71693092091,POLITY,Shirvan,Q638064,,,,1500,,unmatched
+Principality of Guria,1468,1506,4037.1191062712933,POLITY,Principality of Guria,Q2195101,,,,1500,,unmatched
+Golden Horde,1475,1501,550548.7970079522,POLITY,Golden Horde,Q79965,,,,1500,,unmatched
+Mali Empire,1475,1563,345428.5426745818,POLITY,Mali Empire,Q184536,,,,1500,,unmatched
+Kashmiri Sultanate,1475,1525,151639.54908306015,POLITY,Kashmir Sultanate,Q123027565,in_kashmiri_sultanate,,,1500,in_kashmiri_sultanate,id_not_in_polaris
+Demak Sultanate,1475,1518,7251.07110343511,POLITY,Demak Sultanate,Q49322,,,,1500,,unmatched
+Lê Dynasty,1475,1528,190519.45672463512,POLITY,Lê dynasty,Q10800789,,,,1500,,unmatched
+Astrakhan Khanate,1475,1501,161543.293199193,POLITY,Astrakhan Khanate,Q210163,ru_astrakhan_khanate,,,1500,ru_astrakhan_khanate,id_not_in_polaris
+Lan Xang,1475,1528,375476.64216103294,POLITY,Lan Xang,Q853477,la_lan_xang_k,,,1500,la_lan_xang_k,id_not_in_polaris
+Nabhani Dynasty,1475,1506,4531.492096636048,POLITY,Nabhani dynasty,Q11938308,,,,1500,,unmatched
+Kingdom of Scotland,1475,1551,88686.55680185667,POLITY,Kingdom of Scotland,Q230791,gb_scotland_k,,,1500,gb_scotland_k,id_not_in_polaris
+Kapisa,1475,1506,117306.55753638867,POLITY,Kingdom of Kapisa,Q6412614,,,,1500,,unmatched
+Chámpa,1475,1539,7944.101946783202,POLITY,Champa,Q216786,,,,1500,,unmatched
+Cambodia,1475,1539,286981.6837518259,POLITY,Post-Angkor period,Q4919413,kh_khmer_k,,,1500,kh_khmer_k,T1
+Jabrids,1475,1520,70213.17579197716,POLITY,Jabrids,Q4116181,,,,1500,,unmatched
+Aq Qoyunlu,1475,1501,1701628.245080371,POLITY,Aq Qoyunlu,Q555994,ir_ak_koyunlu,,,1500,ir_ak_koyunlu,T1
+Kingdom of Mrauk U,1482,1528,84257.23563020483,POLITY,Kingdom of Mrauk U,Q10791211,,,,1500,,unmatched
+Sunda Kingdom,1482,1528,54619.09596931333,POLITY,Sunda Kingdom,Q1469742,,,,1500,,unmatched
+Majapahit,1482,1518,86425.69401002499,POLITY,Majapahit,Q49326,id_majapahit_k,,,1500,id_majapahit_k,T0
+Comtat Venaissin,1482,1571,2273.2084507443324,POLITY,Comtat Venaissin,Q1122980,,,,1500,,unmatched
+Kalmar Union,1482,1501,1286355.901637628,POLITY,Kalmar Union,Q62623,sv_kalmar_union,,(Kalmar Union),1500,sv_kalmar_union,id_not_in_polaris
+Sultanate of Cirebon,1482,1578,7508.719357063861,POLITY,Sultanate of Cirebon,Q2077648,,,,1500,,unmatched
+Northern Yuan,1482,1515,4550547.48174321,POLITY,Northern Yuan,Q8959,mn_mongol_late,,,1500,mn_mongol_late,T1
+Papal States,1487,1506,39476.00692918109,POLITY,Papal States,Q170174,it_papal_state_2,,,1500,it_papal_state_2,T0
+Kingdom of England,1487,1539,166713.9387002835,POLITY,Kingdom of England,Q179876,gb_tudor_stuart,,(Kingdom of England),1500,gb_tudor_stuart,T0
+Ava Kingdom,1487,1501,173908.60560434873,POLITY,Kingdom of Ava,Q2500952,mm_ava_k,,,1500,mm_ava_k,id_not_in_polaris
+Crimean Khanate,1487,1501,136081.752971916,POLITY,Crimean Khanate,Q160440,ru_crimean_khanate,,,1500,ru_crimean_khanate,T1
+Prome Kingdom,1487,1501,18974.70808454184,POLITY,Prome kingdom,Q13576027,,,,1500,,unmatched
+Principality of Moldavia,1487,1506,82069.12705600937,POLITY,Moldavia,Q10957559,md_moldavia_principality_1,,,1500,md_moldavia_principality_1,id_not_in_polaris
+Hanthawaddy Kingdom,1487,1539,78182.9963029201,POLITY,Hanthawaddy kingdom,Q1572529,,,,1500,,unmatched
+Bornu Empire,1487,1578,200453.85183141794,POLITY,Kanem-Bornu Empire,Q1139762,ni_bornu_emp,,,1500,ni_bornu_emp,T1
+Ahmadnagar Sultanate,1492,1539,73911.34949552348,POLITY,Ahmadnagar Sultanate,Q400998,in_ahmadnagar_sultanate,,,1500,in_ahmadnagar_sultanate,id_not_in_polaris
+House of Habsburg,1492,1501,100336.2066483788,POLITY,House of Habsburg,Q65968,at_habsburg_1,,(Habsburg Monarchy),1500,at_habsburg_1,T0
+Vijayanagara Empire,1492,1501,528974.7973077106,POLITY,Vijayanagara Empire,Q167639,in_vijayanagara_emp,,,1500,in_vijayanagara_emp,T0
+Moghulistan,1492,1501,1383224.2353487213,POLITY,Moghulistan,Q1191125,,,,1500,,unmatched
+Kingdom of Hungary,1492,1520,337523.4250880797,POLITY,Kingdom of Hungary (1301–1526),Q16056854,hu_later_dyn,,,1500,hu_later_dyn,id_not_in_polaris
+Kingdom of Kongo,1492,1578,131581.34278209278,POLITY,Kingdom of Kongo,Q796583,ao_kongo_2,,,1500,ao_kongo_2,T1
+Berar Sultanate,1492,1518,79810.36679997758,POLITY,Berar Sultanate,Q818666,,,,1500,,unmatched
+Kingdom of Bohemia,1492,1528,128549.23112078184,POLITY,Kingdom of Bohemia,Q42585,cz_bohemian_k_2,,(Kingdom of Bohemia),1500,cz_bohemian_k_2,T0
+Khanate of Kazan,1492,1501,170234.55199828368,POLITY,Khanate of Kazan,Q186537,ru_kazan_khanate,,,1500,ru_kazan_khanate,T1
+Bijapur Sultanate,1492,1511,118673.17472909536,POLITY,Adil Shahi Dynasty,Q83821,in_bijapur_sultanate,,,1500,in_bijapur_sultanate,id_not_in_polaris
+Duchy of Styria,1492,1501,2003.6618093862824,POLITY,Duchy of Styria,Q580447,,,,1500,,unmatched
+Electorate of Saxony,1492,1546,34556.13193359727,POLITY,Electorate of Saxony,Q156199,,,,1500,,unmatched
+Republic of Genoa,1492,1525,12283.715746687412,POLITY,Republic of Genoa,Q174306,it_genoa_rep_2,,,1500,it_genoa_rep_2,id_not_in_polaris
+Ottoman Empire,1492,1501,930615.0637087335,POLITY,Ottoman Empire,Q12560,tr_ottoman_emp_1,,,1500,tr_ottoman_emp_1,T0
+Republic of Venice,1492,1501,64230.81810753128,POLITY,Republic of Venice,Q4948,it_venetian_rep_3,,,1500,it_venetian_rep_3,T1
+Bidar Sultanate,1492,1518,63693.186224966565,POLITY,Bidar Sultanate,Q669317,,,,1500,,unmatched
+County of Nevers,1492,1520,12443.948991601212,POLITY,County of Nevers,Q2070440,fr_valois_k_2,,(Kingdom of France),1500,fr_valois_k_2,T0
+Lodi Dynasty,1497,1518,441200.41338871926,POLITY,Lodi dynasty,Q11709,in_delhi_sultanate,,(Delhi Sultanate),1500,in_delhi_sultanate,T1
+Swiss Confederation,1497,1501,22792.166836371776,POLITY,Switzerland,Q39,ch_swiss_conf_1,,,1500,ch_swiss_conf_1,id_not_in_polaris
+Sultanate of Brunei,1497,1501,50301.2756674141,POLITY,Bruneian Sultanate (1368-1888),Q887803,,,,1500,,unmatched
+Inca Empire,1497,1533,2094664.0280746894,POLITY,Inca Empire,Q28573,pe_inca_emp,,,1500,pe_inca_emp,T0
+Wattasid Dynasty,1497,1501,384183.35969208303,POLITY,Wattasid dynasty,Q970799,ma_wattasid_dyn,,,1500,ma_wattasid_dyn,T1
+Kingdom of Portugal,1497,1501,113106.48935496583,POLITY,Kingdom of Portugal,Q45670,pt_portuguese_emp_1,,,1500,pt_portuguese_emp_1,T1
+Habsburg Monarchy,1497,1506,70617.13137547737,POLITY,Archduchy of Austria,Q699964,at_habsburg_1,,(Habsburg Monarchy),1500,at_habsburg_1,T0
+Duchy of Milan,1497,1501,33694.934250194514,POLITY,Duchy of Milan,Q153529,it_milan_duc_1,,,1500,it_milan_duc_1,id_not_in_polaris
+County of Foix,1497,1501,45238.36916947401,POLITY,County of Foix,Q1481436,fr_valois_k_2,,(Kingdom of France),1500,fr_valois_k_2,T0
+House of Jagiellon,1497,1501,1021545.2281031741,POLITY,Jagiellonian dynasty,Q194355,pl_jagiellonian_dyn,,,1500,pl_jagiellonian_dyn,id_not_in_polaris
+Crown of Aragon,1497,1501,155661.4858648508,POLITY,Crown of Aragon,Q204920,es_aragon_crown,,,1500,es_aragon_crown,id_not_in_polaris
+Shaybanids,1497,1501,395867.17119004595,POLITY,Shaybanids,Q856361,,,,1500,,unmatched
+Teutonic Order,1497,1525,38476.15669550056,POLITY,Teutonic Order,Q48189,,,,1500,,unmatched
+Sultanate of Bengal,1497,1501,331985.19127405336,POLITY,Bengal Sultanate,Q4083686,bd_bengal_sultanate,,,1500,bd_bengal_sultanate,T1
+Michoacán,1497,1520,73873.98669953489,POLITY,Tarascan State,Q2605410,,,,1500,,unmatched
+Ryukyu Kingdom,1497,1520,2585.4672053161185,POLITY,Ryukyu Kingdom,Q28025,,,,1500,,unmatched
+Tondo,1497,1571,4839.766546257284,POLITY,Tondo (historical polity),Q1642472,,,,1500,,unmatched
+Holy Roman Empire Minor States,1497,1501,343574.80160304386,POLITY,Holy Roman Empire,Q12548,de_empire_minor_1,,(Holy Roman Empire),1500,de_empire_minor_1,id_not_in_polaris
+Rajahnate of Cebu,1497,1571,6610.885328668076,POLITY,Cebu (historical polity),Q4401071,,,,1500,,unmatched
+Kazakh Khanate,1497,1501,1864138.0621148853,POLITY,Kazakh Khanate,Q1433867,kz_kazakh_khanate_1,,,1500,kz_kazakh_khanate_1,id_not_in_polaris
+Duchy of Lorraine,1497,1518,17231.759599711393,POLITY,Duchy of Lorraine,Q155019,,,,1500,,unmatched
+House of Bourbon,1497,1518,43380.12873186341,POLITY,House of Bourbon,Q58389,fr_valois_k_2,,(Kingdom of France),1500,fr_valois_k_2,T0
+Warring States Japan,1497,1506,322111.0009802806,POLITY,Sengoku period,Q204023,jp_sengoku_jidai,,,1500,jp_sengoku_jidai,T1
+Khanate of Sibir,1497,1520,2824979.146382108,POLITY,Khanate of Sibir,Q190513,ru_sibir_khanate,,,1500,ru_sibir_khanate,id_not_in_polaris
+Kingdom of France,1497,1501,366191.2213716389,POLITY,Kingdom of France,Q70972,fr_valois_k_2,,(Kingdom of France),1500,fr_valois_k_2,T0
+Songhai Empire,1497,1563,629653.9290039162,POLITY,Songhai Empire,Q202687,ml_songhai_2,,,1500,ml_songhai_2,T0
+Timurid Empire,1497,1501,1947055.6422221428,POLITY,Timurid Empire,Q484195,uz_timurid_emp,,,1500,uz_timurid_emp,T0
+Crown of Castile,1497,1501,413358.2635974381,POLITY,Crown of Castile,Q217196,es_castile_crown,,,1500,es_castile_crown,T1
+Grand Principality of Moscow,1497,1501,2139343.5952383145,POLITY,Principality of Moscow,Q170770,ru_moskva_rurik_dyn,,,1500,ru_moskva_rurik_dyn,T0
+Aztec Triple Alliance,1497,1501,176397.2733698287,POLITY,Aztec Empire,Q2608489,mx_aztec_emp,,,1500,mx_aztec_emp,T1
+Namayan,1497,1571,1071.0330269431179,POLITY,Namayan,Q4401026,,,,1500,,unmatched
+Duchy of Savoy,1497,1501,35802.35768674565,POLITY,Duchy of Savoy,Q426025,de_empire_minor_1,,(Holy Roman Empire),1500,de_empire_minor_1,id_not_in_polaris
+Republic of Ragusa,1429,1808,1397.0441785931732,POLITY,Republic of Ragusa,Q208169,,,,1600,,unmatched
+Duchy of Bavaria,1507,1618,34777.30888236482,POLITY,Duchy of Bavaria,Q47261,,,,1600,,unmatched
+Sultanate of Gowa,1512,1669,3072.864230056352,POLITY,Sultanate of Gowa,Q1408641,,,,1600,,unmatched
+Sultanate of Bone,1512,1669,2012.4417207472754,POLITY,Bone Sultanate,Q892292,,,,1600,,unmatched
+Blambangan Kingdom,1519,1618,27502.152332986934,POLITY,Blambangan Kingdom,Q287996,,,,1600,,unmatched
+Balinese Kingdom,1519,1608,7719.113189012279,POLITY,Bali Kingdom,Q12491027,,,,1600,,unmatched
+Sultanate of Maguindanao,1521,1608,106674.45944170206,POLITY,Sultanate of Maguindanao,Q248572,,,,1600,,unmatched
+Sultanate of Banjar,1526,1859,38775.7765199267,POLITY,Sultanate of Banjar,Q1660566,,,,1600,,unmatched
+Duchy of Prussia,1526,1618,38497.71212485422,POLITY,Duchy of Prussia,Q153091,,,,1600,,unmatched
+Sultanate of Sulu,1529,1672,3844.8961183862584,POLITY,Sultanate of Sulu,Q422065,,,,1600,,unmatched
+Sultanate of Perak,1529,1799,23560.498446277357,POLITY,Sultan of Perak,Q2649311,,,,1600,,unmatched
+Khanate of Khiva,1529,1720,125257.46203184815,POLITY,Khanate of Khiva,Q491106,,,,1600,,unmatched
+Chámpa,1540,1652,7884.376653868534,POLITY,Champa,Q216786,,,,1600,,unmatched
+Funj Sultanate,1540,1608,629945.1683107779,POLITY,Funj Sultanate,Q1475713,et_funj_sultanate,,,1600,et_funj_sultanate,T1
+Principality of Andorra,1556,1808,308.80268121337184,POLITY,Andorra,Q228,,,,1600,,unmatched
+Sultanate of Palembang,1556,1811,75387.18920583367,POLITY,Palembang Sultanate,Q3503555,,,,1600,,unmatched
+Electorate of Trier,1556,1618,17111.07596910992,POLITY,Electorate of Trier,Q1794352,,,,1600,,unmatched
+Duchy of Lorraine,1556,1631,17209.042189181368,POLITY,Duchy of Lorraine,Q155019,,,,1600,,unmatched
+Itza Mayans,1564,1669,32808.93826458962,POLITY,Itza people,Q606377,,,,1600,,unmatched
+Nayaks of Madurai,1572,1712,47753.222054873,POLITY,Madurai Nayak dynasty,Q1530838,in_madurai_nayaks,,,1600,in_madurai_nayaks,T1
+Kingdom of Mysore,1572,1652,18526.079510785024,POLITY,Kingdom of Mysore,Q266923,in_mysore_k,,,1600,in_mysore_k,id_not_in_polaris
+Bijapur Sultanate,1572,1618,246771.95891954127,POLITY,Adil Shahi Dynasty,Q83821,in_bijapur_sultanate,,,1600,in_bijapur_sultanate,id_not_in_polaris
+Sultanate of Aceh,1572,1608,60161.46294623646,POLITY,Aceh Sultanate,Q1061057,,,,1600,,unmatched
+Sultanate of Banten,1572,1618,84857.52535326034,POLITY,Banten Sultanate,Q734867,,,,1600,,unmatched
+Golconda Sultanate,1572,1611,114369.12199896101,POLITY,Golconda Sultanate,Q19805959,,,,1600,,unmatched
+Republic of Genoa,1572,1631,14417.916595110619,POLITY,Republic of Genoa,Q174306,it_genoa_rep_3,,,1600,it_genoa_rep_3,id_not_in_polaris
+Haudenosaunee,1572,1639,72383.44044475374,POLITY,Iroquois,Q68518,us_haudenosaunee_1,,,1600,us_haudenosaunee_1,T0
+Swiss Confederation,1572,1601,43746.79286336904,POLITY,Switzerland,Q39,ch_swiss_conf_2,,,1600,ch_swiss_conf_2,id_not_in_polaris
+Electorate of Brandenburg,1572,1618,44220.656073120466,POLITY,Margraviate of Brandenburg,Q148499,de_hohenzollern_1,,,1600,de_hohenzollern_1,id_not_in_polaris
+Sultanate of Johor,1572,1608,228385.1984219136,POLITY,Johor Sultanate,Q1150344,,,,1600,,unmatched
+Nayaks of Thanjavur,1572,1676,14488.171574563243,POLITY,Thanjavur Nayak kingdom,Q1588434,in_thanjavur_nayaks,,,1600,in_thanjavur_nayaks,T1
+Comtat Venaissin,1579,1672,2273.2084507443324,POLITY,Comtat Venaissin,Q1122980,,,,1600,,unmatched
+Sultanate of Cirebon,1579,1676,30341.65079190134,POLITY,Sultanate of Cirebon,Q2077648,,,,1600,,unmatched
+Kingdom of Kongo,1579,1669,131182.2924807216,POLITY,Kingdom of Kongo,Q796583,ao_kongo_2,,,1600,ao_kongo_2,T1_date_mismatch
+Ethiopian Empire,1579,1635,524041.9550300998,POLITY,Ethiopian Empire,Q207521,,,,1600,,unmatched
+Bornu Empire,1579,1635,338810.7509132588,POLITY,Kanem-Bornu Empire,Q1139762,ni_bornu_emp,,,1600,ni_bornu_emp,T1
+Oirat Confederation,1582,1618,291359.1228772322,POLITY,Oirat Confederation,Q4332415,kz_oirat,,,1600,kz_oirat,T1
+Mataram Sultanate,1588,1618,45438.32567982527,POLITY,Mataram Sultanate,Q402145,id_mataram_k,,,1600,id_mataram_k,T1
+Eastern Moghulistan,1588,1608,936197.7977337138,POLITY,Turpan Khanate,Q15953263,,,,1600,,unmatched
+Nguyễn lords,1588,1652,89832.27096152166,POLITY,Nguyễn lords,Q2301908,,,,1600,,unmatched
+Kathmandu,1588,1747,687.3562171638827,POLITY,Kathmandu,Q3037,,,,1600,,unmatched
+Sultanate of Brunei,1588,1618,120747.9625919544,POLITY,Bruneian Sultanate (1368-1888),Q887803,,,,1600,,unmatched
+Electorate of Saxony,1588,1625,25944.66699768454,POLITY,Electorate of Saxony,Q156199,,,,1600,,unmatched
+Gorkha Kingdom,1588,1717,148019.78044475117,POLITY,Gorkha kingdom,Q3332217,,,,1600,,unmatched
+Kingdom of Mrauk U,1588,1669,76833.96876408957,POLITY,Kingdom of Mrauk U,Q10791211,,,,1600,,unmatched
+Sultanate of Kedah,1588,1690,12909.604195653677,POLITY,Kedah Sultanate,Q1317579,,,,1600,,unmatched
+Patani Kingdom,1588,1608,11330.774978959276,POLITY,Patani Kingdom,Q584435,,,,1600,,unmatched
+Mạc Dynasty,1595,1652,10026.081231576247,POLITY,Mạc dynasty,Q1317991,,,,1600,,unmatched
+Jesuit Reducciones,1595,1628,215551.47089385518,POLITY,Jesuit missions among the Guaraní,Q465960,,,,1600,,unmatched
+House of Savoy,1595,1601,44318.85978689441,POLITY,House of Savoy,Q200229,,,,1600,,unmatched
+Mali Empire,1595,1611,128453.22895535316,POLITY,Mali Empire,Q184536,,,,1600,,unmatched
+Denmark-Norway,1595,1611,620892.2905720026,POLITY,Denmark-Norway,Q62651,dk_denmark_norway,,,1600,dk_denmark_norway,id_not_in_polaris
+Nogai Horde,1595,1635,82594.05399829042,POLITY,Nogai Horde,Q631210,,,,1600,,unmatched
+Kingdom of France,1595,1601,461448.2236334126,POLITY,Kingdom of France,Q70972,fr_bourbon_k_1,,(Kingdom of France),1600,fr_bourbon_k_1,T0
+Kingdom of Sweden,1595,1611,716683.1676515966,POLITY,History of Sweden (1523–1611),Q3290518,sv_swedish_k_2,,,1600,sv_swedish_k_2,id_not_in_polaris
+Cambodia,1595,1652,274504.5172772601,POLITY,Post-Angkor period,Q4919413,,,,1600,,unmatched
+Western Moghulistan,1595,1608,140967.8593001782,POLITY,Yarkent Khanate,Q1188459,,,,1600,,unmatched
+Don Cossacks,1595,1635,64544.294834504035,POLITY,Don Cossacks,Q1057292,,,,1600,,unmatched
+Crimean Khanate,1595,1647,58705.398069957046,POLITY,Crimean Khanate,Q160440,ru_crimean_khanate,,,1600,ru_crimean_khanate,T1
+Kingdom of Scotland,1595,1608,92183.61561913826,POLITY,Kingdom of Scotland,Q230791,gb_scotland_k,,,1600,gb_scotland_k,id_not_in_polaris
+Trịnh lords,1595,1647,103193.74453776803,POLITY,Trịnh lords,Q2267508,,,,1600,,unmatched
+Mughal Empire,1600,1611,2825882.4447888695,POLITY,Mughal Empire,Q33296,in_mughal_emp,,,1600,in_mughal_emp,T0
+Habsburg Monarchy,1600,1618,351737.09876346344,POLITY,Habsburg monarchy,Q153136,at_habsburg_1,,(Habsburg Monarchy),1600,at_habsburg_1,T0
+Tokugawa Shogunate,1600,1601,164558.75842635313,POLITY,Tokugawa shogunate,Q205662,,,,1600,,unmatched
+Ottoman Empire,1600,1601,4255665.053959755,POLITY,Ottoman Empire,Q12560,tr_ottoman_emp_2,,,1600,tr_ottoman_emp_2,T0
+Joseon,1600,1621,235621.29643597314,POLITY,Joseon,Q28179,,,,1600,,unmatched
+Tsardom of Russia,1600,1601,4825620.045241195,POLITY,Tsardom of Russia,Q186096,ru_moskva_rurik_dyn,,,1600,ru_moskva_rurik_dyn,T0
+Republic of Venice,1600,1644,49719.79789668685,POLITY,Republic of Venice,Q4948,it_venetian_rep_4,,,1600,it_venetian_rep_4,T1
+Principality of Moldavia,1600,1601,256523.937260364,POLITY,Moldavia,Q10957559,md_moldavia_principality_2,,,1600,md_moldavia_principality_2,id_not_in_polaris
+Toungoo Dynasty,1600,1618,400269.7605612298,POLITY,Toungoo dynasty,Q519718,,,,1600,,unmatched
+Portuguese Ceylon,1600,1618,54834.58248195463,POLITY,Portuguese Ceylon,Q1709007,,,(Portuguese Empire),1600,,unmatched
+Grand Duchy of Tuscany,1600,1737,19683.352560662563,POLITY,Grand Duchy of Tuscany,Q154849,it_tuscany_grand_duc,,,1600,it_tuscany_grand_duc,id_not_in_polaris
+Bidar Sultanate,1600,1618,31897.331472749032,POLITY,Bidar Sultanate,Q669317,,,,1600,,unmatched
+Portuguese Colonies,1600,1635,995.9777025733218,POLITY,Portuguese Empire,Q200464,,,(Portuguese Empire),1600,,unmatched
+Khanate of Bukhara,1600,1608,337137.4542518957,POLITY,Khanate of Bukhara,Q577668,uz_janid_dyn,,,1600,uz_janid_dyn,T1
+Dutch Republic,1600,1608,35771.56984506219,POLITY,Dutch Republic,Q170072,,,(Dutch Republic),1600,,unmatched
+Polish-Lithuanian Commonwealth,1600,1601,844160.3331078759,POLITY,Polish-Lithuanian Commonwealth,Q172107,pl_poland_lithuania_commonwealth,,,1600,pl_poland_lithuania_commonwealth,id_not_in_polaris
+Papal States,1600,1652,41694.55920145499,POLITY,Papal States,Q170174,it_papal_state_3,,,1600,it_papal_state_3,T0
+Warring States Japan,1600,1601,164673.14030475134,POLITY,Azuchi-Momoyama period,Q319531,jp_azuchi_momoyama,,,1600,jp_azuchi_momoyama,T0
+Saadi Sultanate,1600,1608,578201.2014508154,POLITY,Saadi Sultanate,Q1136188,ma_saadi_sultanate,,,1600,ma_saadi_sultanate,T0
+Kingdom of England,1600,1601,215673.1250228366,POLITY,Kingdom of England,Q179876,gb_tudor_stuart,,(Kingdom of England),1600,gb_tudor_stuart,T0
+Northern Yuan,1600,1608,4376920.142981941,POLITY,Northern Yuan,Q8959,mn_mongol_late,,,1600,mn_mongol_late,T1
+Safavid Dynasty,1600,1608,2166852.243083904,POLITY,Safavid dynasty,Q161205,ir_safavid_emp,,,1600,ir_safavid_emp,T0
+Lan Na,1600,1618,52465.66820414842,POLITY,Lan Na,Q1059707,,,,1600,,unmatched
+Kazakh Khanate,1600,1608,2652385.937731336,POLITY,Kazakh Khanate,Q1433867,kz_kazakh_khanate_1,,,1600,kz_kazakh_khanate_1,id_not_in_polaris
+Holy Roman Empire Minor States,1600,1608,293107.4658783998,POLITY,Holy Roman Empire,Q12548,de_empire_minor_1,,(Holy Roman Empire),1600,de_empire_minor_1,id_not_in_polaris
+Tümed,1600,1608,414125.0148809434,POLITY,Tumed,Q3402317,,,,1600,,unmatched
+Tibet,1600,1635,1546433.4548524865,POLITY,History of Tibet,Q521263,,,,1600,,unmatched
+Ming Dynasty,1600,1618,3846159.1685509104,POLITY,Ming dynasty,Q9903,cn_ming_dyn,,,1600,cn_ming_dyn,T0
+Ahmadnagar Sultanate,1600,1618,56365.09162631621,POLITY,Ahmadnagar Sultanate,Q400998,in_ahmadnagar_sultanate,,,1600,in_ahmadnagar_sultanate,id_not_in_polaris
+Ayutthaya Kingdom,1600,1618,450684.92690665636,POLITY,Ayutthaya Kingdom,Q841364,th_ayutthaya,,,1600,th_ayutthaya,T1
+Dutch East India Company,1600,1608,876.5526343449953,POLITY,Dutch East India Company,Q159766,,,(Dutch Republic),1600,,unmatched
+Spanish Empire,1600,1608,6382932.170325432,POLITY,Spanish Empire,Q80702,es_spanish_emp_1,,(Spanish Empire),1600,es_spanish_emp_1,T0
+Lan Xang,1600,1647,375426.02250222693,POLITY,Lan Xang,Q853477,la_lan_xang_k,,,1600,la_lan_xang_k,id_not_in_polaris
+Songhai Empire,1600,1608,140.23452563500268,POLITY,Songhai Empire,Q202687,,,,1600,,unmatched
+Iberian Union,1600,1601,798353.2117031207,POLITY,Iberian Union,Q377350,es_spanish_emp_1,,(Spanish Empire),1600,es_spanish_emp_1,T0
+Republic of Ragusa,1429,1808,1397.0441785931732,POLITY,Republic of Ragusa,Q208169,,,,1700,,unmatched
+Sultanate of Banjar,1526,1859,38775.7765199267,POLITY,Sultanate of Banjar,Q1660566,,,,1700,,unmatched
+Sultanate of Perak,1529,1799,23560.498446277357,POLITY,Sultan of Perak,Q2649311,,,,1700,,unmatched
+Khanate of Khiva,1529,1720,125257.46203184815,POLITY,Khanate of Khiva,Q491106,,,,1700,,unmatched
+Principality of Andorra,1556,1808,308.80268121337184,POLITY,Andorra,Q228,,,,1700,,unmatched
+Sultanate of Palembang,1556,1811,75387.18920583367,POLITY,Palembang Sultanate,Q3503555,,,,1700,,unmatched
+Nayaks of Madurai,1572,1712,47753.222054873,POLITY,Madurai Nayak dynasty,Q1530838,in_madurai_nayaks,,,1700,in_madurai_nayaks,T1
+Kathmandu,1588,1747,687.3562171638827,POLITY,Kathmandu,Q3037,,,,1700,,unmatched
+Gorkha Kingdom,1588,1717,148019.78044475117,POLITY,Gorkha kingdom,Q3332217,,,,1700,,unmatched
+Grand Duchy of Tuscany,1600,1737,19683.352560662563,POLITY,Grand Duchy of Tuscany,Q154849,it_tuscany_grand_duc,,,1700,it_tuscany_grand_duc,id_not_in_polaris
+Tokugawa Shogunate,1609,1798,328759.26485913334,POLITY,Tokugawa shogunate,Q205662,jp_tokugawa_shogunate,,,1700,jp_tokugawa_shogunate,T0
+Principality of Guria,1612,1726,4515.890013050944,POLITY,Principality of Guria,Q2195101,,,,1700,,unmatched
+Sultanate of Maguindanao,1612,1852,401.16227624671535,POLITY,Sultanate of Maguindanao,Q248572,,,,1700,,unmatched
+Kingdom of Kartli,1612,1705,14931.866943561923,POLITY,Kingdom of Kartli,Q195972,,,,1700,,unmatched
+Kingdom of Imereti,1612,1720,11561.184950525007,POLITY,Kingdom of Imereti,Q1069959,,,,1700,,unmatched
+Sultanate of Sukadana,1619,1833,11761.142903951195,POLITY,Tanjungpura Kingdom,Q3446232,,,,1700,,unmatched
+Sultanate of Sambas,1619,1821,5901.559126311232,POLITY,Sultanate of Sambas,Q3109927,,,,1700,,unmatched
+Sultanate of Mempawah,1619,1827,2879.448746124298,POLITY,Mempawah Kingdom,Q19746028,,,,1700,,unmatched
+Blambangan Kingdom,1626,1743,13355.78346823004,POLITY,Blambangan Kingdom,Q287996,,,,1700,,unmatched
+Kalmyk Khanate,1636,1737,163106.6824008091,POLITY,Kalmyk Khanate,Q4210248,,,,1700,,unmatched
+Duchy of Bavaria,1636,1701,46480.563677298174,POLITY,Duchy of Bavaria,Q47261,de_bavaria_1,,,1700,de_bavaria_1,id_not_in_polaris
+Wadai Empire,1636,1894,279004.44407289516,POLITY,Wadai Empire,Q1132786,,,,1700,,unmatched
+Funj Sultanate,1636,1768,625517.8876354566,POLITY,Funj Sultanate,Q1475713,et_funj_sultanate,,,1700,et_funj_sultanate,T1
+Bornu Empire,1636,1804,338615.96078000317,POLITY,Kanem-Bornu Empire,Q1139762,ni_bornu_emp,,,1700,ni_bornu_emp,T1
+Sultanate of Darfur,1636,1821,294934.3667082092,POLITY,Sultanate of Darfur,Q1474791,,,,1700,,unmatched
+Ethiopian Empire,1636,1768,587835.8344974159,POLITY,Ethiopian Empire,Q207521,,,,1700,,unmatched
+Sultanate of Aceh,1640,1861,41951.293253036354,POLITY,Aceh Sultanate,Q1061057,,,,1700,,unmatched
+Joseon,1640,1859,232086.79970374051,POLITY,Joseon,Q28179,,,,1700,,unmatched
+Jesuit Reducciones,1640,1737,241752.07018166422,POLITY,Jesuit missions among the Guaraní,Q465960,,,,1700,,unmatched
+Bani Khalid Emirate,1640,1756,100442.11453531176,POLITY,Bani Khalid Emirate,Q56376885,,,,1700,,unmatched
+Principality of Monaco,1645,1793,234.950929201611,POLITY,Monaco,Q235,,,,1700,,unmatched
+Republic of Genoa,1645,1708,14042.378786401347,POLITY,Republic of Genoa,Q174306,it_genoa_rep_3,,,1700,it_genoa_rep_3,id_not_in_polaris
+Safavid Dynasty,1648,1705,2617927.128127825,POLITY,Safavid dynasty,Q161205,ir_safavid_emp,,,1700,ir_safavid_emp,T0
+Kutai Kingdom,1648,1733,6592.729847184807,POLITY,Kutai,Q1794655,,,,1700,,unmatched
+Balinese Kingdom,1653,1848,7719.113189012279,POLITY,Bali Kingdom,Q12491027,,,,1700,,unmatched
+Papal States,1653,1712,41694.55920145499,POLITY,Papal States,Q170174,it_papal_state_4,,,1700,it_papal_state_4,T0
+Kingdom of Portugal,1653,1705,96442.44826891078,POLITY,Kingdom of Portugal,Q45670,pt_portuguese_emp_2,,(Portuguese Empire),1700,pt_portuguese_emp_2,T1
+Lan Xang,1659,1708,375371.4836586572,POLITY,Lan Xang,Q853477,la_lan_xang_k,,,1700,la_lan_xang_k,id_not_in_polaris
+Danish Gold Coast,1662,1733,516.6816933812484,POLITY,Danish Gold Coast,Q770833,,,,1700,,unmatched
+Sultanate of Bima,1662,1865,7888.572089328709,POLITY,Bima Sultanate,Q2817348,,,,1700,,unmatched
+Sloboda Ukraine,1670,1720,98766.75832847449,POLITY,Sloboda Ukraine,Q598570,,,,1700,,unmatched
+Denmark-Norway,1670,1708,521072.6416070179,POLITY,Denmark-Norway,Q62651,dk_denmark_norway,,,1700,dk_denmark_norway,id_not_in_polaris
+Kingdom of Mrauk U,1670,1740,59462.034458436414,POLITY,Kingdom of Mrauk U,Q10791211,,,,1700,,unmatched
+Sultanate of Bone,1670,1858,1897.0243603305598,POLITY,Bone Sultanate,Q892292,,,,1700,,unmatched
+Sultanate of Jambi,1670,1894,27466.536878060575,POLITY,Jambi Sultanate,Q1679856,,,,1700,,unmatched
+Sultanate of Sulu,1673,1747,47632.94039475885,POLITY,Sultanate of Sulu,Q422065,,,,1700,,unmatched
+Sultanate of Brunei,1673,1751,68955.2352366282,POLITY,Bruneian Sultanate (1368-1888),Q887803,,,,1700,,unmatched
+Đại Việt,1677,1802,3659.265216360917,POLITY,Đại Việt,Q430309,,,,1700,,unmatched
+Comtat Venaissin,1677,1701,2273.2084507443324,POLITY,Comtat Venaissin,Q1122980,,,,1700,,unmatched
+Trịnh lords,1677,1708,113217.30040332233,POLITY,Trịnh lords,Q2267508,,,,1700,,unmatched
+Sultanate of Banten,1677,1808,63622.934317475476,POLITY,Banten Sultanate,Q734867,,,,1700,,unmatched
+Dutch Cape Colony,1677,1720,25645.5131236673,POLITY,Dutch Cape Colony,Q4807130,nl_dutch_emp_1,,(Dutch Republic),1700,nl_dutch_emp_1,T1
+Qasimids,1683,1733,165428.4677240541,POLITY,Rassid dynasty,Q5261548,ye_qasimid_dyn,,,1700,ye_qasimid_dyn,T1
+Oyo Empire,1683,1733,43675.84777878287,POLITY,Oyo Empire,Q849623,ni_oyo_emp_2,,,1700,ni_oyo_emp_2,T1
+Mataram Sultanate,1683,1705,55078.99895183205,POLITY,Mataram Sultanate,Q402145,id_mataram_k,,,1700,id_mataram_k,T1
+Kingdom of Bhutan,1683,1787,40426.138012412775,POLITY,Bhutan,Q917,,,,1700,,unmatched
+Swedish Empire,1683,1701,919083.476113627,POLITY,Swedish Empire,Q215443,sv_swedish_emp,,,1700,sv_swedish_emp,id_not_in_polaris
+Zaporozhian Cossacks,1683,1751,120479.03338815553,POLITY,Zaporozhian Cossacks,Q1076173,,,,1700,,unmatched
+Portuguese Colonies,1687,1705,27054.04137486504,POLITY,Portuguese Empire,Q200464,pt_portuguese_emp_2,,(Portuguese Empire),1700,pt_portuguese_emp_2,T1
+Khanate of Bukhara,1687,1708,427339.41652729944,POLITY,Khanate of Bukhara,Q577668,uz_janid_dyn,,,1700,uz_janid_dyn,T1
+Sharifian Empire,1687,1740,385835.4885150519,POLITY,Alawi Sultanate,Q12183875,,,,1700,,unmatched
+Dutch Ceylon,1687,1768,44235.406109238706,POLITY,Dutch Ceylon,Q1841483,nl_dutch_emp_1,,(Dutch Republic),1700,nl_dutch_emp_1,T1
+Kazakh Khanate,1687,1717,2213663.7825917015,POLITY,Kazakh Khanate,Q1433867,kz_kazakh_khanate_1,,,1700,kz_kazakh_khanate_1,id_not_in_polaris
+Crimean Khanate,1691,1737,58912.67045713301,POLITY,Crimean Khanate,Q160440,ru_crimean_khanate,,,1700,ru_crimean_khanate,T1
+Kingdom of England,1691,1705,341820.03960450075,POLITY,Kingdom of England,Q179876,,,(Kingdom of England),1700,,unmatched
+Kingdom of Mysore,1691,1708,90910.74147391347,POLITY,Kingdom of Mysore,Q266923,in_mysore_k,,,1700,in_mysore_k,id_not_in_polaris
+Sultanate of Johor,1691,1726,239009.8036613987,POLITY,Johor Sultanate,Q1150344,,,,1700,,unmatched
+Nogai Horde,1691,1737,206945.7336312576,POLITY,Nogai Horde,Q631210,,,,1700,,unmatched
+Sultanate of Kedah,1691,1799,12967.080129943068,POLITY,Kedah Sultanate,Q1317579,,,,1700,,unmatched
+Principality of Moldavia,1696,1712,81703.97291386413,POLITY,Moldavia,Q10957559,md_moldavia_principality_2,,,1700,md_moldavia_principality_2,id_not_in_polaris
+Toungoo Dynasty,1696,1733,632973.8991768425,POLITY,Toungoo dynasty,Q519718,,,,1700,,unmatched
+Haudenosaunee,1696,1701,533578.5752613386,POLITY,Iroquois,Q68518,us_haudenosaunee_1,,,1700,us_haudenosaunee_1,T0
+Tsardom of Russia,1696,1701,13703357.747480838,POLITY,Tsardom of Russia,Q186096,ru_romanov_dyn_1,,,1700,ru_romanov_dyn_1,T1
+Swiss Confederation,1696,1733,43837.26966738149,POLITY,Switzerland,Q39,ch_swiss_conf_2,,,1700,ch_swiss_conf_2,id_not_in_polaris
+Principality of Wallachia,1696,1717,74188.20641452263,POLITY,Wallachia,Q389004,ro_wallachia_principality_2,,,1700,ro_wallachia_principality_2,id_not_in_polaris
+French India,1696,1720,7359.184294900613,POLITY,French India,Q646374,fr_bourbon_k_2,,(Kingdom of France),1700,fr_bourbon_k_2,T0
+House of Savoy,1696,1701,41478.320691995694,POLITY,House of Savoy,Q200229,,,,1700,,unmatched
+Cambodia,1700,1701,270592.6341221336,POLITY,Post-Angkor period,Q4919413,,,,1700,,unmatched
+Duchy of Lorraine,1700,1701,17410.333326368072,POLITY,Duchy of Lorraine,Q155019,,,,1700,,unmatched
+Portuguese Empire,1700,1705,1135491.2739690593,POLITY,Portuguese Empire,Q200464,pt_portuguese_emp_2,,(Portuguese Empire),1700,pt_portuguese_emp_2,T1
+Holy Roman Empire Minor States,1700,1701,237984.04558796916,POLITY,Holy Roman Empire,Q12548,de_empire_minor_2,,(Holy Roman Empire),1700,de_empire_minor_2,id_not_in_polaris
+Yarubid Dynasty,1700,1717,120971.3653411792,POLITY,Ya'rubids,Q1752110,,,,1700,,unmatched
+Tibet,1700,1701,1604860.8163292806,POLITY,History of Tibet,Q521263,,,,1700,,unmatched
+New France,1700,1701,140646.0244956607,POLITY,New France,Q170604,fr_bourbon_k_2,,(Kingdom of France),1700,fr_bourbon_k_2,T0
+Kingdom of France,1700,1701,533023.9409692175,POLITY,Kingdom of France,Q70972,fr_bourbon_k_2,,(Kingdom of France),1700,fr_bourbon_k_2,T0
+Principality of Mingrelia,1700,1720,8350.97223093536,POLITY,Principality of Mingrelia,Q2907860,,,,1700,,unmatched
+Qing Dynasty,1700,1701,8885848.123647576,POLITY,Qing dynasty,Q8733,cn_qing_dyn_1,,,1700,cn_qing_dyn_1,T0
+Principality of Abkhazia,1700,1720,10372.362960463588,POLITY,Principality of Abkhazia,Q1760473,,,,1700,,unmatched
+Thanjavur Maratha Kingdom,1700,1712,14201.222049893038,POLITY,Thanjavur Maratha kingdom,Q3530610,in_thanjavur_maratha_k,,,1700,in_thanjavur_maratha_k,T1
+Dutch Gold Coast,1700,1720,4594.936480295559,POLITY,Dutch Gold Coast,Q770776,nl_dutch_emp_1,,(Dutch Republic),1700,nl_dutch_emp_1,T1
+Spanish Empire,1700,1701,6906975.934143498,POLITY,Spanish Empire,Q80702,es_spanish_emp_1,,(Spanish Empire),1700,es_spanish_emp_1,T0
+Ayutthaya Kingdom,1700,1701,393631.15650143346,POLITY,Ayutthaya Kingdom,Q841364,th_ayutthaya,,,1700,th_ayutthaya,T1
+Dutch East India Company,1700,1712,226794.07680388945,POLITY,Dutch East India Company,Q159766,nl_dutch_emp_1,,(Dutch Republic),1700,nl_dutch_emp_1,T1
+Nguyễn lords,1700,1708,97502.47902743882,POLITY,Nguyễn lords,Q2301908,,,,1700,,unmatched
+Republic of Venice,1700,1701,64774.60354877866,POLITY,Republic of Venice,Q4948,it_venetian_rep_4,,,1700,it_venetian_rep_4,T1
+Ottoman Empire,1700,1705,3438235.3140699654,POLITY,Ottoman Empire,Q12560,tr_ottoman_emp_3,,,1700,tr_ottoman_emp_3,T0
+Brandenburg-Prussia,1700,1701,124898.77126279581,POLITY,Brandenburg-Prussia,Q157367,de_hohenzollern_2,,,1700,de_hohenzollern_2,id_not_in_polaris
+English Colonial Empire,1700,1701,221724.15742469503,POLITY,English overseas possessions,Q617219,,,(Kingdom of England),1700,,unmatched
+Mughal Empire,1700,1705,3760825.167209469,POLITY,Mughal Empire,Q33296,in_mughal_emp,,,1700,in_mughal_emp,T0
+Habsburg Monarchy,1700,1701,527520.4747208398,POLITY,Habsburg monarchy,Q153136,at_habsburg_2,,(Habsburg Monarchy),1700,at_habsburg_2,T0
+Polish-Lithuanian Commonwealth,1700,1701,791119.8279161031,POLITY,Polish-Lithuanian Commonwealth,Q172107,pl_poland_lithuania_commonwealth,,,1700,pl_poland_lithuania_commonwealth,id_not_in_polaris
+Dzungar Khanate,1700,1708,2050976.2444931413,POLITY,Dzungar Khanate,Q1923401,mn_zungharian_emp,,,1700,mn_zungharian_emp,T1
+Kingdom of Spain,1700,1701,657542.3872378648,POLITY,Spain,Q29,es_spanish_emp_1,,(Spanish Empire),1700,es_spanish_emp_1,T0
+Dutch Republic,1700,1701,80522.6670484207,POLITY,Dutch Republic,Q170072,nl_dutch_emp_1,,(Dutch Republic),1700,nl_dutch_emp_1,T1
+Republic of Ragusa,1429,1808,1397.0441785931732,POLITY,Republic of Ragusa,Q208169,,,,1800,,unmatched
+Sultanate of Banjar,1526,1859,38775.7765199267,POLITY,Sultanate of Banjar,Q1660566,,,,1800,,unmatched
+Principality of Andorra,1556,1808,308.80268121337184,POLITY,Andorra,Q228,,,,1800,,unmatched
+Sultanate of Palembang,1556,1811,75387.18920583367,POLITY,Palembang Sultanate,Q3503555,,,,1800,,unmatched
+Sultanate of Maguindanao,1612,1852,401.16227624671535,POLITY,Sultanate of Maguindanao,Q248572,,,,1800,,unmatched
+Sultanate of Sukadana,1619,1833,11761.142903951195,POLITY,Tanjungpura Kingdom,Q3446232,,,,1800,,unmatched
+Sultanate of Sambas,1619,1821,5901.559126311232,POLITY,Sultanate of Sambas,Q3109927,,,,1800,,unmatched
+Sultanate of Mempawah,1619,1827,2879.448746124298,POLITY,Mempawah Kingdom,Q19746028,,,,1800,,unmatched
+Wadai Empire,1636,1894,279004.44407289516,POLITY,Wadai Empire,Q1132786,,,,1800,,unmatched
+Bornu Empire,1636,1804,338615.96078000317,POLITY,Kanem-Bornu Empire,Q1139762,ni_bornu_emp,,,1800,ni_bornu_emp,T1
+Sultanate of Darfur,1636,1821,294934.3667082092,POLITY,Sultanate of Darfur,Q1474791,,,,1800,,unmatched
+Sultanate of Aceh,1640,1861,41951.293253036354,POLITY,Aceh Sultanate,Q1061057,,,,1800,,unmatched
+Joseon,1640,1859,232086.79970374051,POLITY,Joseon,Q28179,,,,1800,,unmatched
+Balinese Kingdom,1653,1848,7719.113189012279,POLITY,Bali Kingdom,Q12491027,,,,1800,,unmatched
+Sultanate of Bima,1662,1865,7888.572089328709,POLITY,Bima Sultanate,Q2817348,,,,1800,,unmatched
+Sultanate of Bone,1670,1858,1897.0243603305598,POLITY,Bone Sultanate,Q892292,,,,1800,,unmatched
+Sultanate of Jambi,1670,1894,27466.536878060575,POLITY,Jambi Sultanate,Q1679856,,,,1800,,unmatched
+Đại Việt,1677,1802,3659.265216360917,POLITY,Đại Việt,Q430309,,,,1800,,unmatched
+Sultanate of Banten,1677,1808,63622.934317475476,POLITY,Banten Sultanate,Q734867,,,,1800,,unmatched
+Kingdom of Portugal,1709,1808,96442.44826891078,POLITY,Kingdom of Portugal,Q45670,pt_portuguese_emp_2,,(Portuguese Empire),1800,pt_portuguese_emp_2,T1
+Kingdom of Lunda,1709,1855,112286.84089204163,POLITY,Kingdom of Lunda,Q1796223,cg_lunda_k,,,1800,cg_lunda_k,id_not_in_polaris
+Principality of Liechtenstein,1721,1814,136.86725867748672,POLITY,Liechtenstein,Q347,,,,1800,,unmatched
+Sultanate of Terengganu,1727,1904,14766.084679695545,POLITY,Sultan of Terengganu,Q5769444,,,,1800,,unmatched
+Principality of Guria,1727,1810,3727.9036154708024,POLITY,Principality of Guria,Q2195101,,,,1800,,unmatched
+Sultanate of Kutai Kartanegara,1734,1845,6592.729847184807,POLITY,Kutai,Q1794655,,,,1800,,unmatched
+Sultanate of Selangor,1744,1872,11680.002023516716,POLITY,Sultan of Selangor,Q7636765,,,,1800,,unmatched
+Sultan of Yogyakarta,1744,1829,4148.701033769157,POLITY,Yogyakarta Sultanate,Q2114397,,,,1800,,unmatched
+Surakarta Sunanate,1744,1829,3722.4839610771437,POLITY,Surakarta Sunanate,Q2122499,,,,1800,,unmatched
+Danish Gold Coast,1744,1852,803.6817817170308,POLITY,Danish Gold Coast,Q770833,,,,1800,,unmatched
+Sultanate of Sulu,1748,1829,67909.42871808498,POLITY,Sultanate of Sulu,Q422065,,,,1800,,unmatched
+Sultanate of Brunei,1752,1841,59596.87326728355,POLITY,Bruneian Sultanate (1368-1888),Q887803,,,,1800,,unmatched
+Emirate of Kuwait,1757,1804,5342.553473568884,POLITY,Emirate of Kuwait,Q3480281,,,,1800,,unmatched
+Kelantan,1762,1904,8325.573053832752,POLITY,Kelantan,Q185944,,,,1800,,unmatched
+Ashanti Empire,1769,1835,153305.15615204032,POLITY,Ashanti Empire,Q722071,gh_ashanti_emp,,,1800,gh_ashanti_emp,T0
+Oyo Empire,1769,1804,88206.94735283958,POLITY,Oyo Empire,Q849623,ni_oyo_emp_2,,,1800,ni_oyo_emp_2,T1
+Funj Sultanate,1769,1821,626513.582038306,POLITY,Funj Sultanate,Q1475713,et_funj_sultanate,,,1800,et_funj_sultanate,T1
+Sharifian Empire,1769,1841,388599.4502708777,POLITY,Alawi Sultanate,Q12183875,,,,1800,,unmatched
+Ethiopian Empire,1769,1889,239906.5403706837,POLITY,Ethiopian Empire,Q207521,,,,1800,,unmatched
+Pontianak Kadriyah Sultanate,1772,1827,4289.830481634631,POLITY,Pontianak Sultanate,Q3048747,,,,1800,,unmatched
+Principality of Svaneti,1775,1810,2507.4930058856744,POLITY,Principality of Svaneti,Q2919545,,,,1800,,unmatched
+Denmark-Norway,1775,1805,526114.1288634785,POLITY,Denmark-Norway,Q62651,dk_denmark_norway,,,1800,dk_denmark_norway,id_not_in_polaris
+Sultanate of Johor,1775,1819,205104.73309253104,POLITY,Johor Sultanate,Q1150344,,,,1800,,unmatched
+Negeri Sembilan,1775,1872,5784.633372047858,POLITY,Negeri Sembilan,Q213893,,,,1800,,unmatched
+Electorate of Hanover,1775,1802,31872.867101676875,POLITY,Electorate of Hanover,Q706018,,,,1800,,unmatched
+Kingdom of Imereti,1775,1802,11277.082452573433,POLITY,Kingdom of Imereti,Q1069959,,,,1800,,unmatched
+Nakhon Chiang Mai,1783,1852,64917.4017157753,POLITY,Nakhon Chiang Mai (1775–1899),Q4202331,,,,1800,,unmatched
+Kingdom of Sweden,1783,1805,790017.5718104312,POLITY,Gustavian era,Q3300409,sv_swedish_emp,,,1800,sv_swedish_emp,id_not_in_polaris
+Principality of Abkhazia,1788,1810,10396.00498879412,POLITY,Principality of Abkhazia,Q1760473,,,,1800,,unmatched
+Khanate of Kokand,1788,1802,85825.39628953121,POLITY,Khanate of Kokand,Q696241,,,,1800,,unmatched
+Greenland,1788,1804,102321.07977791232,POLITY,Greenland,Q223,,,,1800,,unmatched
+Principality of Mingrelia,1788,1810,5082.825197255282,POLITY,Principality of Mingrelia,Q2907860,,,,1800,,unmatched
+Kingdom of Luang Phrabang,1791,1827,148068.907228704,POLITY,Kingdom of Luang Phrabang,Q338248,,,,1800,,unmatched
+Electorate of Saxony,1791,1802,33396.21221589216,POLITY,Electorate of Saxony,Q156199,,,,1800,,unmatched
+Kazakh Khanate,1791,1802,1906064.0125709716,POLITY,Kazakh Khanate,Q1433867,kz_kazakh_khanate_2,,,1800,kz_kazakh_khanate_2,id_not_in_polaris
+Saint-Domingue,1792,1802,31153.238950085793,POLITY,Saint-Domingue,Q861551,,,,1800,,unmatched
+Principality of Moldavia,1792,1806,70619.50735319994,POLITY,Moldavia,Q10957559,md_moldavia_principality_3,,,1800,md_moldavia_principality_3,id_not_in_polaris
+Regency of Algiers,1792,1829,212050.2757165838,POLITY,Regency of Algiers,Q3045696,,,,1800,,unmatched
+Principality of Wallachia,1792,1804,74280.00536400995,POLITY,Wallachia,Q389004,ro_wallachia_principality_3,,,1800,ro_wallachia_principality_3,id_not_in_polaris
+Karamanli Dynasty,1794,1835,76586.78811150676,POLITY,Karamanli dynasty,Q1929987,,,,1800,,unmatched
+Kingdom of Bhutan,1794,1813,40589.4648622355,POLITY,Bhutan,Q917,,,,1800,,unmatched
+Nawab of Awadh,1794,1802,116065.64157343506,POLITY,Nawab of Awadh,Q2614237,,,,1800,,unmatched
+Konbaung Dynasty,1794,1819,675940.8916894159,POLITY,Konbaung dynasty,Q1062422,,,,1800,,unmatched
+Beylik of Tunis,1794,1884,87754.6929242128,POLITY,Beylik of Tunis,Q4899891,,,,1800,,unmatched
+Kingdom of Nepal,1794,1802,179850.3188370868,POLITY,Kingdom of Nepal,Q1078602,,,,1800,,unmatched
+Merina Kingdom,1796,1802,85512.21242619182,POLITY,Merina Kingdom,Q1071439,,,,1800,,unmatched
+Kingdom of Hawaï'i,1796,1810,20586.061219732987,POLITY,Hawaiian Kingdom,Q156418,us_kamehameha_k,,,1800,us_kamehameha_k,T1
+Kingdom of Champasak,1796,1827,42070.594789800016,POLITY,Kingdom of Champasak,Q1062415,,,,1800,,unmatched
+British Ceylon,1796,1814,28708.255923564047,POLITY,British Ceylon,Q918153,gb_british_emp_1,,(British Empire),1800,gb_british_emp_1,T0
+Kingdom of Vientiane,1796,1827,172240.97692819455,POLITY,Kingdom of Vientiane,Q1141632,,,,1800,,unmatched
+Rattanakosin Kingdom,1796,1821,430060.3103922006,POLITY,Rattanakosin Kingdom (1782–1932),Q1155700,th_rattanakosin,,,1800,th_rattanakosin,T0
+Cambodia,1796,1802,196449.75729994607,POLITY,Post-Angkor period,Q4919413,,,,1800,,unmatched
+Dutch Gold Coast,1796,1852,8961.2407136431,POLITY,Dutch Gold Coast,Q770776,,,,1800,,unmatched
+Qasimids,1796,1802,153154.5947527228,POLITY,Rassid dynasty,Q5261548,ye_qasimid_dyn,,,1800,ye_qasimid_dyn,T1
+British Cape Colony,1797,1802,282038.4706439969,POLITY,Cape Colony,Q370736,gb_british_emp_1,,(British Empire),1800,gb_british_emp_1,T0
+Qing Dynasty,1797,1804,12518083.802441394,POLITY,Qing dynasty,Q8733,cn_qing_dyn_2,,,1800,cn_qing_dyn_2,T0
+Kingdom of Kartli-Kakheti,1797,1802,54826.28908240587,POLITY,Kingdom of Kartli-Kakheti,Q282475,,,,1800,,unmatched
+Duchy of Bavaria,1797,1802,44745.51936934751,POLITY,Duchy of Bavaria,Q47261,de_bavaria_1,,,1800,de_bavaria_1,id_not_in_polaris
+Portuguese Empire,1799,1804,7831944.685331137,POLITY,Portuguese Empire,Q200464,pt_portuguese_emp_2,,(Portuguese Empire),1800,pt_portuguese_emp_2,T1
+Kingdom of Prussia,1799,1802,311958.19238109095,POLITY,Kingdom of Prussia,Q27306,,,,1800,,unmatched
+Tokugawa Shogunate,1799,1821,363080.6658121944,POLITY,Tokugawa shogunate,Q205662,jp_tokugawa_shogunate,,,1800,jp_tokugawa_shogunate,T0
+Portuguese Colonies,1799,1802,26764.838194108455,POLITY,Portuguese Empire,Q200464,pt_portuguese_emp_2,,(Portuguese Empire),1800,pt_portuguese_emp_2,T1
+Batavian Republic,1799,1802,36343.08700922975,POLITY,Batavian Republic,Q188553,,,(Batavian Republic),1800,,unmatched
+Russian Empire,1799,1802,16789699.42323964,POLITY,Russian Empire,Q34266,ru_romanov_dyn_2,,,1800,ru_romanov_dyn_2,T0
+Maratha Empire,1800,1802,1164303.5318966738,POLITY,Maratha Empire,Q83618,in_maratha_emp,,,1800,in_maratha_emp,id_not_in_polaris
+Emirate of Bukhara,1800,1802,368673.3111081472,POLITY,Emirate of Bukhara,Q746558,,,,1800,,unmatched
+Emirate of Diriyah,1800,1802,830629.9317517363,POLITY,Emirate of Diriyah,Q146871,,,,1800,,unmatched
+North West Company,1800,1802,17473.774616000668,POLITY,North West Company,Q1142049,gb_british_emp_1,,(British Empire),1800,gb_british_emp_1,T0
+Qajar Dynasty,1800,1804,1743335.9542808617,POLITY,Qajar dynasty,Q189326,ir_qajar_dyn,,,1800,ir_qajar_dyn,T0
+Cispadane Republic,1800,1802,6979.436896403652,POLITY,Cispadane Republic,Q463289,,,,1800,,unmatched
+Kingdom of Sardinia,1800,1802,62299.454829279086,POLITY,Kingdom of Sardinia (1720-1861),Q2577303,,,,1800,,unmatched
+Spanish Empire,1800,1802,11243357.76335565,POLITY,Spanish Empire,Q80702,es_spanish_emp_2,,(Spanish Empire),1800,es_spanish_emp_2,T0
+British Colonial Empire,1800,1802,770374.011947833,POLITY,British Empire,Q8680,gb_british_emp_1,,(British Empire),1800,gb_british_emp_1,T0
+Kingdom of Naples,1800,1805,90792.30507733473,POLITY,Kingdom of Naples,Q173065,,,,1800,,unmatched
+Helvetic Republic,1800,1802,39308.359427755306,POLITY,Helvetic Republic,Q206696,,,,1800,,unmatched
+Holy Roman Empire Minor States,1800,1802,144295.10002079525,POLITY,Holy Roman Empire,Q12548,de_empire_minor_2,,(Holy Roman Empire),1800,de_empire_minor_2,id_not_in_polaris
+United States of America,1800,1802,1185063.3459103825,POLITY,United States,Q30,us_antebellum,,,1800,us_antebellum,T0
+Sultanate of Oman,1800,1802,105885.00627872163,POLITY,Oman,Q842,om_busaidi_imamate_1,,,1800,om_busaidi_imamate_1,T1
+Papal States,1800,1802,38826.49978898228,POLITY,Papal States,Q170174,it_papal_state_4,,,1800,it_papal_state_4,T0
+Nguyễn Dynasty,1800,1802,33786.77577474956,POLITY,Nguyễn dynasty,Q6500483,,,,1800,,unmatched
+Kingdom of Spain,1800,1802,502766.58937810635,POLITY,Spain,Q29,es_spanish_emp_2,,(Spanish Empire),1800,es_spanish_emp_2,T0
+Septinsular Republic,1800,1819,3000.7214621713206,POLITY,Septinsular Republic,Q1077630,,,,1800,,unmatched
+Sultanate of Kedah,1800,1821,11363.100441685234,POLITY,Kedah Sultanate,Q1317579,,,,1800,,unmatched
+Khanate of Khiva,1800,1808,738398.002893415,POLITY,Khanate of Khiva,Q491106,,,,1800,,unmatched
+Sikh Empire,1800,1802,56850.784802823684,POLITY,Sikh Empire,Q83572,,,,1800,,unmatched
+Sultanate of Perak,1800,1821,23819.44628711495,POLITY,Sultan of Perak,Q2649311,,,,1800,,unmatched
+Durrani Empire,1800,1806,1575938.89346687,POLITY,Durrani Empire,Q467627,af_durrani_emp,,,1800,af_durrani_emp,T1
+Carnatic Sultanate,1800,1802,137875.82824514466,POLITY,Carnatic Sultanate,Q3277580,in_carnatic_sul,,,1800,in_carnatic_sul,T1
+French India,1800,1804,3374.7977548351582,POLITY,French India,Q646374,fr_bourbon_k_2,,(French Consulate),1800,fr_bourbon_k_2,T0
+Dutch East Indies,1800,1802,224146.4126576632,POLITY,Dutch East Indies,Q188161,,,(Batavian Republic),1800,,unmatched
+Danish India,1800,1802,321.99222042626207,POLITY,Danish India,Q912382,,,,1800,,unmatched
+French Louisiana,1800,1802,53959.49004341944,POLITY,Louisiana (New France),Q658054,,,,1800,,unmatched
+Bamana Empire,1800,1802,34725.3768614062,POLITY,Bamana Empire,Q762084,ml_bamana_k,,,1800,ml_bamana_k,T1
+British East India Company,1800,1802,961797.0275672324,POLITY,East India Company,Q83164,in_east_india_co,,(British Empire),1800,in_east_india_co,T1
+Grand Duchy of Tuscany,1800,1813,1031.9707722525477,POLITY,Grand Duchy of Tuscany,Q154849,it_tuscany_grand_duc,,,1800,it_tuscany_grand_duc,id_not_in_polaris
+French Consulate,1800,1802,671595.5111150256,POLITY,French Consulate,Q877619,fr_bourbon_k_2,,(French Consulate),1800,fr_bourbon_k_2,T0
+Kingdom of Great Britain,1800,1802,343512.2447823066,POLITY,Kingdom of Great Britain,Q161885,gb_british_emp_1,,(British Empire),1800,gb_british_emp_1,T0
+Mughal Empire,1800,1804,350005.7066934658,POLITY,Mughal Empire,Q33296,in_mughal_emp,,,1800,in_mughal_emp,T0
+Habsburg Monarchy,1800,1802,738338.9573991909,POLITY,Habsburg monarchy,Q153136,at_habsburg_2,,(Habsburg Monarchy),1800,at_habsburg_2,T0
+Ottoman Empire,1800,1802,2661915.7983942837,POLITY,Ottoman Empire,Q12560,tr_ottoman_emp_3,,,1800,tr_ottoman_emp_3,T0
+Sikh Confederacy,1800,1802,5966.906908525513,POLITY,Misl,Q2578028,,,,1800,,unmatched
+Tây Sơn Dynasty,1800,1802,180905.14895521005,POLITY,Tây Sơn dynasty,Q1034173,,,,1800,,unmatched
+Sultanate of Terengganu,1727,1904,14766.084679695545,POLITY,Sultan of Terengganu,Q5769444,,,,1900,,unmatched
+Kelantan,1762,1904,8325.573053832752,POLITY,Kelantan,Q185944,,,,1900,,unmatched
+United Kingdoms of Sweden and Norway,1820,1904,804462.2980082274,POLITY,Union between Sweden and Norway,Q62589,sv_united_k_sweden_and_norway,,,1900,sv_united_k_sweden_and_norway,id_not_in_polaris
+Principality of Andorra,1840,1935,308.80268121337184,POLITY,Andorra,Q228,,,,1900,,unmatched
+Republic of Costa Rica,1840,2024,56086.00869252007,POLITY,Costa Rica,Q800,cr_costa_rica_rep,,,1900,cr_costa_rica_rep,id_not_in_polaris
+Republic of El Salvador,1840,1978,21707.778475223808,POLITY,El Salvador,Q792,,,,1900,,unmatched
+Guatemala,1842,1912,109083.8498801599,POLITY,Guatemala,Q774,,,,1900,,unmatched
+Kedah-Perlis District,1842,1910,2064.891831545783,POLITY,Perlis,Q213467,,,,1900,,unmatched
+Kingdom of Monaco,1848,1935,94.1092938415935,POLITY,Monaco,Q235,,,,1900,,unmatched
+Balinese Kingdom,1849,1907,3687.54694703705,POLITY,Bali Kingdom,Q12491027,,,,1900,,unmatched
+United Kingdom,1853,1917,341820.03960450075,POLITY,United Kingdom of Great Britain and Ireland,Q174193,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+Portuguese Colonies,1859,1910,24049.093531878225,POLITY,Portuguese Empire,Q200464,,,(Portuguese Empire),1900,,unmatched
+Denmark,1864,1917,160204.72717118534,POLITY,Denmark,Q35,,,,1900,,unmatched
+Republic of Haiti,1865,1915,31180.342660124832,POLITY,Republic of Haiti (1859–1957),Q5864743,,,,1900,,unmatched
+Dominican Republic,1865,1915,52667.7897094607,POLITY,Dominican Republic,Q786,,,,1900,,unmatched
+Republic of Ecuador,1866,1931,263089.4152341155,POLITY,Ecuador,Q736,ec_shuar_2,,,1900,ec_shuar_2,T1
+Republic of Colombia,1866,1904,1223290.313771673,POLITY,Colombia,Q739,,,,1900,,unmatched
+Oriental Republic of Uruguay,1866,2024,180732.5051396606,POLITY,Uruguay,Q77,,,,1900,,unmatched
+Netherlands Antilles,1871,1939,149095.23167979182,POLITY,Netherlands Antilles,Q25227,,,,1900,,unmatched
+Swiss Confederation,1871,1914,41154.73422147672,POLITY,Switzerland,Q39,ch_swiss_conf_4,,,1900,ch_swiss_conf_4,id_not_in_polaris
+Qatar Dynasty,1873,1904,5496.7795805671985,POLITY,Qatar,Q846,,,,1900,,unmatched
+Trucial States,1873,1904,73145.93517718115,POLITY,Trucial States,Q1852345,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+Sultanate of Aceh,1873,1913,42181.45641318794,POLITY,Aceh Sultanate,Q1061057,,,,1900,,unmatched
+French Third Republic,1873,1914,628479.9847087787,POLITY,French Third Republic,Q70802,fr_france_modern_1,,(French Third Republic),1900,fr_france_modern_1,id_not_in_polaris
+Paraguay,1877,1931,158603.23559617222,POLITY,Paraguay,Q733,,,,1900,,unmatched
+Kingdom of Serbia,1880,1910,49836.098228337,POLITY,Kingdom of Serbia,Q241748,,,,1900,,unmatched
+Republic of Chile,1885,1904,732309.3992982593,POLITY,Chile,Q298,ch_chile_rep_1,,,1900,ch_chile_rep_1,id_not_in_polaris
+Bolivia,1885,1904,1575927.5338923188,POLITY,Bolivia,Q750,bo_bolivia_rep,,,1900,bo_bolivia_rep,id_not_in_polaris
+Principality of Montenegro,1885,1910,8793.596401035209,POLITY,Principality of Montenegro,Q779011,,,,1900,,unmatched
+Argentine Republic,1885,1904,2792641.6801386853,POLITY,Argentina,Q414,ar_argentina_rep_1,,,1900,ar_argentina_rep_1,id_not_in_polaris
+Kingdom of Greece,1885,1907,63983.06787102367,POLITY,Kingdom of Greece,Q209065,,,,1900,,unmatched
+Principality of Bulgaria,1885,1907,99673.81586176189,POLITY,Principality of Bulgaria,Q815731,,,,1900,,unmatched
+Republic of Peru,1885,1904,1297117.5399090697,POLITY,Peru,Q419,,,,1900,,unmatched
+Sharifian Empire,1890,1904,359039.74388215673,POLITY,Alawi Sultanate,Q12183875,,,,1900,,unmatched
+Kingdom of Nepal,1890,1946,148575.00484861585,POLITY,Kingdom of Nepal,Q1078602,,,,1900,,unmatched
+New Hebrides,1890,1982,16625.19076391687,POLITY,New Hebrides,Q752431,,,,1900,,unmatched
+British Empire,1890,1904,329625.92245720566,POLITY,British Empire,Q8680,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+Luxembourg,1890,1914,2315.9817032899064,POLITY,Luxembourg,Q32,,,,1900,,unmatched
+Brazilian Republic,1890,1904,8356586.019518924,POLITY,Brazil,Q155,,,,1900,,unmatched
+Kingdom of Italy,1890,1904,274715.55691846076,POLITY,Kingdom of Italy,Q172579,it_italian_k,,,1900,it_italian_k,id_not_in_polaris
+Kingdom of Bhutan,1890,1911,40398.28302915526,POLITY,Bhutan,Q917,,,,1900,,unmatched
+Netherlands,1890,1914,38577.01679585439,POLITY,Netherlands,Q55,nl_dutch_emp_2,,(Netherlands),1900,nl_dutch_emp_2,id_not_in_polaris
+Rattanakosin Kingdom,1895,1904,613025.4911355795,POLITY,Rattanakosin Kingdom (1782–1932),Q1155700,th_reform_period_thailand,,,1900,th_reform_period_thailand,id_not_in_polaris
+Emirate of Jabal Shammar,1895,1904,676454.4446142334,POLITY,Emirate of Jabal Shammar,Q5362837,,,,1900,,unmatched
+Republic of Liberia,1895,1960,99562.61354748759,POLITY,Liberia,Q1014,,,,1900,,unmatched
+Greenland,1895,1907,105537.27936864046,POLITY,Greenland,Q223,,,,1900,,unmatched
+Sultanate of Jambi,1895,1904,27149.466832915114,POLITY,Jambi Sultanate,Q1679856,,,,1900,,unmatched
+British Raj,1895,1913,4873495.922322152,POLITY,British Raj,Q129286,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+Bahrain,1895,1968,882.0005960468665,POLITY,Bahrain and its Dependencies,Q17061755,gb_british_emp_2,,(British Empire);(Bahrain),1900,gb_british_emp_2,T0
+Emirate of Nejd,1895,1904,52.53450167631783,POLITY,Emirate of Nejd,Q146862,,,,1900,,unmatched
+Honduras,1895,1978,115175.35300772732,POLITY,Honduras,Q783,,,,1900,,unmatched
+Sultanate of Kedah,1895,1910,9614.089749218176,POLITY,Kedah Sultanate,Q1317579,,,,1900,,unmatched
+Republic of Nicaragua,1898,2024,132576.3723652971,POLITY,Nicaragua,Q811,,,,1900,,unmatched
+Qajar Dynasty,1898,1914,1624360.2596816674,POLITY,Qajar dynasty,Q189326,ir_qajar_dyn,,,1900,ir_qajar_dyn,T0
+Dutch East Indies,1898,1904,1767085.3853777384,POLITY,Dutch East Indies,Q188161,nl_dutch_emp_2,,(Netherlands),1900,nl_dutch_emp_2,id_not_in_polaris
+Cretan State,1898,1907,5599.134927159391,POLITY,Cretan State,Q72785,,,,1900,,unmatched
+Emirate of Afghanistan,1898,1917,644082.3585540697,POLITY,Emirate of Afghanistan,Q1335260,af_afghanistan_emirate,,,1900,af_afghanistan_emirate,id_not_in_polaris
+Sokoto Caliphate,1900,1904,792298.218609181,POLITY,Sokoto Caliphate,Q600524,ni_sokoto_cal,,,1900,ni_sokoto_cal,T0
+Swaziland,1900,1907,17047.660234350424,POLITY,Eswatini,Q1050,,,,1900,,unmatched
+Empire of Japan,1900,1904,469614.7319246064,POLITY,Empire of Japan,Q188712,jp_japanese_emp,,,1900,jp_japanese_emp,id_not_in_polaris
+Mexico,1900,1912,1994910.7621133344,POLITY,Mexico,Q96,mx_mexico_1,,,1900,mx_mexico_1,T0
+Emirate of Kuwait,1900,1912,6804.529378292935,POLITY,Emirate of Kuwait,Q3480281,,,,1900,,unmatched
+Colony of Natal,1900,1907,61973.35063261094,POLITY,Colony of Natal,Q1301901,,,,1900,,unmatched
+Italian Africa,1900,1911,587464.6096240105,POLITY,Italian Empire,Q926295,,,,1900,,unmatched
+Russian Empire,1900,1904,23074722.565392666,POLITY,Russian Empire,Q34266,ru_romanov_dyn_2,,,1900,ru_romanov_dyn_2,T0
+Kingdom of Spain,1900,1904,841082.3005804219,POLITY,Restoration (Spain),Q1044536,es_spanish_emp_3,,(Spanish Empire),1900,es_spanish_emp_3,id_not_in_polaris
+Kingdom of Romania,1900,1912,130236.47801320662,POLITY,Kingdom of Romania,Q203493,,,,1900,,unmatched
+Korean Empire,1900,1904,232086.79970374051,POLITY,Korean Empire,Q28233,,,,1900,,unmatched
+Ottoman Empire,1900,1904,2169030.63543673,POLITY,Ottoman Empire,Q12560,tr_ottoman_emp_4,,,1900,tr_ottoman_emp_4,T0
+German Empire,1900,1914,816628.5761366953,POLITY,German Empire,Q43287,de_hohenzollern_3,,,1900,de_hohenzollern_3,id_not_in_polaris
+Ethiopian Empire,1900,1904,962223.8213226482,POLITY,Ethiopian Empire,Q207521,,,,1900,,unmatched
+Kingdom of Belgium,1900,1914,30914.765706916834,POLITY,Belgium,Q31,,,,1900,,unmatched
+Kingdom of Portugal,1900,1907,1941312.4096403483,POLITY,Kingdom of Portugal,Q45670,,,(Portuguese Empire),1900,,unmatched
+British Africa,1900,1904,7610619.367446606,POLITY,Scramble for Africa,Q179848,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+German Africa,1900,1904,2153205.9331867415,POLITY,German colonization of Africa,Q5551337,,,,1900,,unmatched
+British Colonial Empire,1900,1904,13690457.294504084,POLITY,British Empire,Q8680,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+Austria-Hungary,1900,1904,677380.4551247413,POLITY,Austria-Hungary,Q28513,at_habsburg_2,,,1900,at_habsburg_2,T0
+Sultanate of Muscat and Oman,1900,1912,119077.27528188057,POLITY,Muscat and Oman,Q157734,,,,1900,,unmatched
+French Africa,1900,1904,4488219.120897622,POLITY,French Africa,Q19951607,fr_france_modern_1,,(French Third Republic),1900,fr_france_modern_1,id_not_in_polaris
+British Gold Coast,1900,1904,414982.3292992151,POLITY,Gold Coast (British colony),Q503623,gb_british_emp_2,,(British Empire),1900,gb_british_emp_2,T0
+Qing Dynasty,1900,1904,10369228.21600358,POLITY,Qing dynasty,Q8733,cn_qing_dyn_2,,,1900,cn_qing_dyn_2,T0
+French Indochina,1900,1904,698952.5381117715,POLITY,French Indochina,Q185682,fr_france_modern_1,,(French Third Republic),1900,fr_france_modern_1,id_not_in_polaris
+Belgian Congo,1900,1910,2308039.405932364,POLITY,Belgian Congo,Q213510,,,,1900,,unmatched
+Wadai Empire,1900,1904,278918.94900038635,POLITY,Wadai Empire,Q1132786,,,,1900,,unmatched
+Venezuela,1900,1986,937238.5567243326,POLITY,Venezuela,Q717,ve_venezuela_rep_1,,,1900,ve_venezuela_rep_1,id_not_in_polaris
+United States of America,1900,1904,9906021.742535822,POLITY,United States,Q30,us_united_states_of_america_reconstruction,,,1900,us_united_states_of_america_reconstruction,T0
+Ottoman Tripolitania,1900,1904,881524.5559508167,POLITY,Ottoman Tripolitania,Q1529261,,,,1900,,unmatched
