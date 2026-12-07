@@ -1,0 +1,10 @@
+seshat_region,polity_number,polity_id,section,variable_name,value_from,value_to,year_from,year_to,is_disputed,is_uncertain,x,inverted,impossible
+Afghanistan,137,af_durrani_emp,sc,polity_territory,1790000,490000.0,1800.0,1800.0,False,False,1140000.0,True,False
+North China,425,cn_northern_song_dyn,sc,polity_territory,3033000,2900000.0,1000.0,1000.0,False,False,2966500.0,True,False
+North China,425,cn_northern_song_dyn,sc,polity_territory,2367000,2233000.0,1100.0,1100.0,False,False,2300000.0,True,False
+North China,268,cn_yuan_dyn,sc,polity_territory,24000000,11000000.0,1300.0,1300.0,False,False,17500000.0,True,False
+Iran,108,ir_seleucid_emp,sc,polity_territory,2300000,475000.0,-200.0,-147.0,False,False,1387500.0,True,False
+Central Europe,567,at_habsburg_2,sc,polity_territory,673396908,673396908.0,1790.0,1790.0,False,False,673396908.0,False,True
+Mississippi Basin,30,us_early_illinois_confederation,sc,polity_population,600,300.0,1800.0,1800.0,False,False,450.0,True,False
+Anatolia-Caucasus,72,tr_east_roman_emp,sc,polity_population,15000000,12500000.0,600.0,600.0,False,False,13750000.0,True,False
+Anatolia-Caucasus,72,tr_east_roman_emp,sc,population_of_the_largest_settlement,250000,150000.0,600.0,600.0,False,False,200000.0,True,False
