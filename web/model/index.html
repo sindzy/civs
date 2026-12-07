@@ -10,7 +10,7 @@
 /* VOICE: a research atlas plate: calm, exact, every value says where it came from.
    IDEA: a printed historical atlas page, one plate per frame on a time slider, with a ruled key and a register of states.
    PICTURE: the world in Equal Earth; one blue ramp for complexity, texture for how each value was obtained.
-   COLOUR and TYPE: paper white / night ink, blue sequential ramp, warm sand ramp for stateless population; Inter Tight + Inter.
+   COLOUR and TYPE: paper white / night ink, cividis sequential gradient (colourblind-safe), grey ramp for stateless population; Inter Tight + Inter.
    LAYOUT: title and controls on top, map wide, key and register beside it, method notes below. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#e9eaec);--mute:light-dark(#5d636c,#a3a9b2);
 --rule:light-dark(#d9dce1,#30343a);--sea:light-dark(#eef3f8,#182029);--land:light-dark(#e6e3dc,#34332f);--edge:light-dark(#ffffff,#121417);
@@ -97,13 +97,13 @@ table.v td:first-child,table.v th:first-child{text-align:left}
   <aside>
     <h2 id="kt">SPC1</h2>
     <div class="key"><div class="ramp" id="ramp"></div><div class="ticks" id="ticks"></div>
-      <div class="sw"><svg width="24" height="14"><rect width="24" height="14" fill="#2370cd"/></svg>Coded in Seshat (T0)</div>
-      <div class="sw"><svg width="24" height="14"><rect width="24" height="14" fill="#2370cd"/><rect width="24" height="14" fill="url(#hatchK)"/></svg>Partly imputed (T1)</div>
-      <div class="sw"><svg width="24" height="14"><rect width="24" height="14" fill="#2370cd" fill-opacity=".55"/><rect width="24" height="14" fill="url(#dotsK)"/></svg>Modelled estimate (T2)</div>
-      <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="#2370cd" fill-opacity=".35" stroke="#2370cd"/></svg>Colony: shows its empire's score</div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/></svg>Coded in Seshat (T0)</div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#hatchK)"/></svg>Partly imputed (T1)</div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#dotsK)"/></svg>Modelled estimate (T2)</div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#linesK)"/></svg>Colony: shows its empire's score</div>
       <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg>State without a value</div>
-      <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect width="24" height="14" fill="#6aabf1" fill-opacity=".45"/><rect width="24" height="14" fill="url(#crossK)"/></svg>No state: rough estimate (T3)</div>
-      <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#f3ead8"/><stop offset="1" stop-color="#9c6b2f"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg>No state: people per km² (0.1 to 30+)</div>
+      <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#crossK)"/></svg>No state: rough estimate (T3)</div>
+      <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg>No state: people per km² (0.1 to 30+)</div>
     </div>
     <h2>Register</h2>
     <p class="sub" style="font-size:13px;margin-bottom:8px">Dot = value, line = 90 % range. Filled dot: coded; pale: partly imputed; ring: modelled.</p>
@@ -119,13 +119,15 @@ table.v td:first-child,table.v th:first-child{text-align:left}
     <p id="bias"></p>
     <p>The model is trained on Seshat, which samples Eurasia far more than Africa and the Americas. Region is not a model input. Adding it moves estimates for uncoded states very little (see the tooltip of each modelled state). The bigger problem is that neighbour features already carry regional information.</p>
     <p>Adding 1,256 societies from the Ethnographic Atlas and the Standard Cross-Cultural Sample fixed the Americas but made held-out errors worse in Africa, Europe and East Asia. So the map uses it only for the Americas and for land without states.</p></div>
+  <div><h2>Outside checks</h2>
+    <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.54 with total GDP, Maddison Project 2020) and how urban its people are (r = 0.31 with HYDE urban share, coded states). It barely tracks wealth per head (r = 0.12): before 1800 the richest places per head, such as the Low Countries and Italy, were small polities, and SPC1 rewards scale. Read it as a measure of how large and organised a society is, not how prosperous.</p></div>
   <div><h2>Method in brief</h2>
     <p>Gradient-boosted quantile regression, one model per measure, trained on every Seshat-coded polity in all 16 frames (2000 BCE to 1900 CE). Inputs: polygon area, HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. The 90 % ranges are widened so that 90 % of held-out values fall inside them, for whole held-out regions.</p>
     <p>Modelled states are smoothed over time: where the same polygon exists in neighbouring frames up to 200 years apart, its estimate is averaged with them (weights ¼, ½, ¼). This changes SPC1 by 0.1 on average. Frames are uneven: every 500 years before 1000 CE, then every century. The 1500 BCE and 500 BCE population layers are interpolated by HYDE.</p>
     <p>Land with no state polygon gets a rough SPC1 estimate per 2° cell, from local population density and nearby states. It is trained on ethnographic societies (mostly described 1850 to 1950) and assumes the link between density and complexity held earlier too. On held-out regions its typical error is 1.3 points; guessing the average gives 1.4. Treat it as "small-scale society" versus "chiefdom-like", not as a precise score. Other measures show population density there instead.</p>
     <p>Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on 23 societies that both sources describe. The two still differ by about 1.2 SPC1 points for the same society.</p></div>
   <div><h2>Credits</h2>
-    <p>Seshat Global History Databank (CC BY-NC-SA, non-commercial). Cliopatria, Bennett et al. 2025 (CC BY 4.0). HYDE 3.3, Klein Goldewijk et al. (CC BY). Natural Earth. Turchin et al. 2018, PNAS 115(2). D-PLACE, Kirby et al. 2016 (CC BY-NC 4.0): Ethnographic Atlas, Murdock et al. 1999; Standard Cross-Cultural Sample, Murdock and White 1969; complexity scales, Murdock and Provost 1973. Estimates on Seshat's scale, not a ranking of civilisations.</p></div>
+    <p>Seshat Global History Databank (CC BY-NC-SA, non-commercial). Cliopatria, Bennett et al. 2025 (CC BY 4.0). HYDE 3.3, Klein Goldewijk et al. (CC BY). Natural Earth. Maddison Project Database 2020, Bolt and van Zanden. Turchin et al. 2018, PNAS 115(2). D-PLACE, Kirby et al. 2016 (CC BY-NC 4.0): Ethnographic Atlas, Murdock et al. 1999; Standard Cross-Cultural Sample, Murdock and White 1969; complexity scales, Murdock and Provost 1973. Estimates on Seshat's scale, not a ranking of civilisations.</p></div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
@@ -133,8 +135,9 @@ table.v td:first-child,table.v th:first-child{text-align:left}
 const DIMS=[["SPC1","SPC1 (overall complexity)"],["PolPop","Polity population"],["PolTerr","Polity territory"],["CapPop","Largest settlement"],["Hierarchy","Hierarchy levels"],["Government","Government"],["Infrastructure","Infrastructure"],["Writing","Writing"],["Texts","Texts"],["Money","Money"]];
 const MONEY=["none","articles","tokens","precious metal","foreign coin","own coinage","paper money"];
 const TIER={T0:"Coded in Seshat (T0)",T1:"Partly imputed (T1)",T2:"Modelled estimate (T2)"};
-const RAMP=["#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
-const SAND=d3.scaleSequentialLog([0.1,30],d3.interpolateRgb("#f3ead8","#9c6b2f")).clamp(true);
+const DARK=()=>document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+const CIV=t=>d3.interpolateCividis(1-(DARK()?.85:1)*t);  // colourblind-safe, perceptually uniform: pale yellow = low, navy = high
+const SAND=d3.scaleSequentialLog([0.1,30],t=>d3.interpolateGreys(.08+.6*t)).clamp(true);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const big=v=>{const n=10**v;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+" M":n>=1e3?Math.round(n/1e3)+" k":Math.round(n)+""};
 const fmt=(d,v)=>v==null?"–":d==="PolPop"||d==="CapPop"?big(v):d==="PolTerr"?big(v)+" km²":d==="Money"?MONEY[Math.max(0,Math.min(6,Math.round(v)))]:d==="Hierarchy"?v.toFixed(1)+" levels":d==="SPC1"?v.toFixed(2):Math.round(v*100)+" %";
@@ -150,9 +153,11 @@ const load=i=>{const y=meta.frames[i].year;if(!cache.has(y))cache.set(y,fetch(`f
 const svg=d3.select("#map"),defs=svg.append("defs"),g=svg.append("g");
 const pat=(id,w,draw)=>{const p=defs.append("pattern").attr("id",id).attr("patternUnits","userSpaceOnUse").attr("width",w).attr("height",w);draw(p)};
 for(const s of ["","K"]){
-  pat("hatch"+s,5,p=>p.attr("patternTransform","rotate(45)").append("rect").attr("width",1.8).attr("height",5).attr("fill","#fff").attr("fill-opacity",.75));
-  pat("cross"+s,6,p=>{p.append("path").attr("d","M0,0L6,6M6,0L0,6").attr("stroke","#fff").attr("stroke-width",.8).attr("stroke-opacity",.7)});
-  pat("dots"+s,5,p=>p.append("circle").attr("cx",2.5).attr("cy",2.5).attr("r",1.1).attr("fill","#fff").attr("fill-opacity",.9));
+  // two-tone marks (light + dark) stay visible on both ends of the colour scale
+  pat("hatch"+s,6,p=>{p.attr("patternTransform","rotate(45)");p.append("rect").attr("width",1.3).attr("height",6).attr("fill","#fff").attr("fill-opacity",.8);p.append("rect").attr("x",1.3).attr("width",1).attr("height",6).attr("fill","#111").attr("fill-opacity",.45)});
+  pat("cross"+s,7,p=>{p.append("path").attr("d","M0,0L7,7M7,0L0,7").attr("stroke","#fff").attr("stroke-width",.9).attr("stroke-opacity",.8);p.append("path").attr("d","M1,0L7,6M7,1L1,7").attr("stroke","#111").attr("stroke-width",.6).attr("stroke-opacity",.4)});
+  pat("dots"+s,5,p=>p.append("circle").attr("cx",2.5).attr("cy",2.5).attr("r",1.1).attr("fill","#fff").attr("fill-opacity",.9).attr("stroke","#111").attr("stroke-opacity",.5).attr("stroke-width",.6));
+  pat("lines"+s,6,p=>{p.append("rect").attr("width",6).attr("height",1.2).attr("fill","#fff").attr("fill-opacity",.75);p.append("rect").attr("y",1.2).attr("width",6).attr("height",.9).attr("fill","#111").attr("fill-opacity",.4)});
 }
 const clip=defs.append("clipPath").attr("id","landclip");
 const proj=d3.geoEqualEarth(),path=d3.geoPath(proj);
@@ -166,7 +171,7 @@ function color(){
   let dom=meta.domains[dim];
   if(scaleMode==="year"){const vs=data.features.map(f=>f.properties).filter(shown).map(p=>p.v[dim]);if(vs.length>1)dom=d3.extent(vs)}
   if(dim==="Money"&&scaleMode==="all")dom=[0,6];
-  return d3.scaleQuantize().domain(dom).range(RAMP);
+  return d3.scaleSequential(CIV).domain(dom).clamp(true);
 }
 function draw(){
   const W=$("fig").clientWidth,H=$("fig").clientHeight;
@@ -180,18 +185,18 @@ function draw(){
   if(show>=3){
     const cg=g.append("g").attr("clip-path","url(#landclip)");
     cg.selectAll("path").data(cellFeats(data)).join("path").attr("d",path)
-      .attr("fill",f=>t3?c(f.properties.v):SAND(Math.max(f.properties.density,0.1))).attr("fill-opacity",t3?.45:1)
+      .attr("fill",f=>t3?c(f.properties.v):SAND(Math.max(f.properties.density,0.1)))
       .on("mousemove",(e,f)=>cellTip(e,f.properties)).on("mouseleave",hide);
     if(t3)g.append("rect").attr("pointer-events","none").attr("clip-path","url(#landclip)").attr("x",-1e4).attr("y",-1e4).attr("width",2e4).attr("height",2e4).attr("fill","url(#cross)");
   }
   const fs=data.features.slice().sort((a,b)=>b.properties.area_km2-a.properties.area_km2);
   const base=g.append("g").selectAll("path").data(fs).join("path").attr("d",path).attr("class","st")
     .attr("fill",f=>{const p=f.properties;return shown(p)?c(p.v[dim]):(show>=3?"none":"var(--land)")})
-    .attr("fill-opacity",f=>{const p=f.properties;return !shown(p)?1:p.colony_of?.35:p.tier==="T2"?.55:1})
-    .attr("stroke",f=>{const p=f.properties;return !shown(p)?"var(--uncoded)":p.colony_of?c(p.v[dim]):"var(--edge)"})
+
+    .attr("stroke",f=>{const p=f.properties;return !shown(p)?"var(--uncoded)":"var(--edge)"})
     .attr("stroke-dasharray",f=>shown(f.properties)?null:"3 2").attr("stroke-width",.6/curK);
-  g.append("g").attr("pointer-events","none").selectAll("path").data(fs.filter(f=>shown(f.properties)&&!f.properties.colony_of&&imputed(f.properties))).join("path")
-    .attr("d",path).attr("fill",f=>f.properties.tier==="T2"?"url(#dots)":"url(#hatch)");
+  g.append("g").attr("pointer-events","none").selectAll("path").data(fs.filter(f=>shown(f.properties)&&(f.properties.colony_of||imputed(f.properties)))).join("path")
+    .attr("d",path).attr("fill",f=>f.properties.colony_of?"url(#lines)":f.properties.tier==="T2"?"url(#dots)":"url(#hatch)");
   base.style("cursor","pointer").on("mousemove",(e,f)=>tip(e,f.properties)).on("click",(e,f)=>tip(e,f.properties)).on("mouseleave",hide);
   legend(c);register(c);
 }
@@ -224,7 +229,8 @@ function tip(e,p){
 }
 function legend(c){
   $("kt").textContent=DIMS.find(d=>d[0]===dim)[1];
-  $("ramp").style.background=`linear-gradient(90deg,${RAMP.map((h,i)=>`${h} ${i/RAMP.length*100}%,${h} ${(i+1)/RAMP.length*100}%`).join(",")})`;
+  $("ramp").style.background=`linear-gradient(90deg,${d3.range(11).map(i=>CIV(i/10)).join(",")})`;
+  document.querySelectorAll(".sw rect.cf").forEach(r=>r.setAttribute("fill",CIV(.6)));
   const d=c.domain();$("ticks").innerHTML=`<span>${esc(fmt(dim,d[0]))}</span><span>${esc(fmt(dim,(d[0]+d[1])/2))}</span><span>${esc(fmt(dim,d[1]))}</span>`;
 }
 function register(c){

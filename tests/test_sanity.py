@@ -1,0 +1,124 @@
+"""Sanity tests for the CIVS pipeline outputs and the map data. Run: python -m pytest -q tests
+
+They check the files the pipeline writes (data/interim/model, web/model), not the raw downloads, so they run in
+seconds. Regenerate with panel -> units -> extrapolate -> ethno -> predict_all -> export_map before running.
+"""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.proto.build_slice import CCS, SHARE_CCS
+from src.recon.coverage import YEARS
+
+ROOT = Path(__file__).resolve().parents[1]
+D, WEB = ROOT / "data/interim/model", ROOT / "web/model"
+DIMS = ["SPC1"] + CCS
+RANGES = {"SPC1": (-9, 9), "PolPop": (0, 9.5), "PolTerr": (0, 8.2), "CapPop": (0, 7.5), "Hierarchy": (0.5, 16),
+          "Money": (-0.5, 6.5), **{c: (-0.05, 1.05) for c in SHARE_CCS}}
+TOL = 1e-6  # Hierarchy can reach 16: Seshat codes up to 17 military levels for modern states
+
+
+@pytest.fixture(scope="module")
+def meta():
+    return json.loads((WEB / "meta.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def frames(meta):
+    return {f["year"]: json.loads((WEB / f"frames/{f['year']}.json").read_text()) for f in meta["frames"]}
+
+
+def test_panel_complete_and_in_range():
+    p = pd.read_parquet(D / "panel.parquet")
+    assert len(p) > 250
+    for c in DIMS:
+        assert p[c].notna().all(), c
+        lo, hi = RANGES[c]
+        assert p[c].between(lo, hi).all(), c
+        assert (p[f"{c}_lo"] <= p[c] + TOL).all() and (p[c] <= p[f"{c}_hi"] + TOL).all(), c
+
+
+def test_every_frame_present(meta, frames):
+    assert [f["year"] for f in meta["frames"]] == YEARS
+    for y, d in frames.items():
+        assert d["year"] == y
+        assert len(d["features"]) > 0
+
+
+def test_feature_values_ordered_and_in_range(frames):
+    for y, d in frames.items():
+        for f in d["features"]:
+            p = f["properties"]
+            assert p["tier"] in ("T0", "T1", "T2"), (y, p["name"])
+            for c in DIMS:
+                v, lo, hi = p["v"][c], p["lo"][c], p["hi"][c]
+                assert v is not None and np.isfinite(v), (y, p["name"], c)
+                assert RANGES[c][0] <= v <= RANGES[c][1], (y, p["name"], c, v)
+                assert lo - TOL <= v <= hi + TOL, (y, p["name"], c, lo, v, hi)
+
+
+def test_geometry_is_valid_geojson(frames):
+    for y, d in frames.items():
+        for f in d["features"]:
+            g = f["geometry"]
+            assert g["type"] in ("Polygon", "MultiPolygon")
+            rings = g["coordinates"] if g["type"] == "Polygon" else [r for poly in g["coordinates"] for r in poly]
+            for r in rings:
+                a = np.asarray(r)
+                assert len(a) >= 4 and np.allclose(a[0], a[-1]), (y, f["properties"]["name"])
+                assert (np.abs(a[:, 0]) <= 180.0001).all() and (np.abs(a[:, 1]) <= 90.0001).all()
+
+
+def test_stateless_cells(frames):
+    for y, d in frames.items():
+        c = np.asarray(d["cells"], dtype=float)
+        assert c.shape[1] == 7
+        assert np.isfinite(c[:, :6]).all(), y
+        assert (c[:, 2] >= 0).all(), y  # density
+        assert ((c[:, 3] >= -9) & (c[:, 3] <= 9)).all(), y
+        assert ((c[:, 4] <= c[:, 3] + 0.01) & (c[:, 3] <= c[:, 5] + 0.01)).all(), y
+
+
+def test_coded_scores_match_seshat_published(meta):
+    """Our SPC1 for coded polities against Seshat's own Equinox scores, wherever there are enough pairs."""
+    for f in meta["frames"]:
+        if f["equinox_n"] >= 8:
+            assert f["equinox_r"] >= 0.8, f
+
+
+def test_tier_counts_match_frames(meta, frames):
+    for f in meta["frames"]:
+        d = frames[f["year"]]
+        n = {t: sum(x["properties"]["tier"] == t for x in d["features"]) for t in ("T0", "T1", "T2")}
+        assert n == {t: f["tiers"][t] for t in ("T0", "T1", "T2")}
+
+
+def test_validation_numbers_present(meta):
+    v = meta["validation"]["leave-region-out"]
+    assert 0 < v["mae"] < v["baseline"] * 1.1  # the model should not be much worse than guessing the mean
+    assert "Americas" in meta["region_check"]
+
+
+def test_map_page_only_fetches_files_that_exist():
+    html = (WEB / "index.html").read_text()
+    for name in re.findall(r'fetch\("([^"$]+)"\)', html):
+        assert (WEB / name).exists(), name
+    assert "frames/${y}.json" in html
+
+
+def test_ethnographic_mapping_tracks_seshat():
+    c = pd.read_csv(D / "ethno_calibration.csv")
+    assert len(c) >= 20
+    assert np.corrcoef(c.SPC1_ethno, c.SPC1_seshat)[0, 1] >= 0.7
+
+
+def test_page_has_no_red_green_palette():
+    """Owner is red-green colourblind: the map must not use red or green data colours."""
+    html = (WEB / "index.html").read_text()
+    assert "interpolateCividis" in html
+    for bad in ("interpolateRdYlGn", "interpolateRdBu", "interpolateSpectral", "interpolateTurbo", "schemeRdYlGn"):
+        assert bad not in html
