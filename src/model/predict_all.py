@@ -155,8 +155,8 @@ def main():
                                 max_abs_smooth=("SPC1_smooth_delta", lambda v: v.abs().max()),
                                 outside_training=("outside_training", "sum"))
     (ROOT / "reports/model_all_frames.md").write_text(
-        "# T2 estimates for all 16 frames\n\nSame model as the 1700 report (v1 inputs, conformal margins from "
-        "leave-region-out). Smoothing: same Cliopatria unit in adjacent frames <= 200 years apart, weights "
+        "# T2 estimates for all frames\n\nTrained on the century frames (v1 inputs, conformal margins from "
+        "leave-region-out, per region where it has 10 or more held-out polities). Smoothing: same Cliopatria unit in adjacent frames <= 200 years apart, weights "
         "0.25 / 0.5 / 0.25.\n\n" + s.round(2).to_markdown() + "\n")
     print(s.round(2).to_string())
 

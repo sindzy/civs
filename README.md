@@ -13,8 +13,17 @@ SPC1 is the first principal component of nine complexity characteristics coded i
 |---|---|
 | T0 | Coded in Seshat |
 | T1 | Coded in Seshat, with missing variables imputed (20 draws) |
-| T2 | State not coded in Seshat; estimated by gradient-boosted quantile regression with a conformal 90 % range |
+| T2 | State not coded in Seshat; estimated by gradient-boosted quantile regression with a conformal 90 % range (per region where it has 10 or more held-out polities). Where the same polity is coded within 100 years, that coded value is carried instead |
 | T3 | Land without a state; rough estimate from population density, trained with ethnographic societies (D-PLACE) |
+| Colony | Outline of a colony or overseas possession; not scored on its own, the tooltip gives the ruling empire's score |
+
+Some estimates are withheld rather than shown:
+
+- Measures whose model does no better than the average when regions or time are held out (skill below 0.1 in `reports/review.md`) show only coded and imputed states; the menu marks them "coded only". At present that leaves modelled states for SPC1, territory, hierarchy and money.
+- Stateless cells whose estimate rises above what societies without a state reach (SPC1 above about −1.26) are probably under a state missing from Cliopatria, and are shown in grey without a score.
+- Hierarchy is capped at 13.3 levels, the top of the range SPC1's weights were fitted on.
+
+The modelled layer is mostly a scale-based estimate: held out by region it beats a linear fit on population and area only slightly, and over time (train on Seshat 2020, predict the polities added in 2026) it errs by about ±0.73 SPC1 against ±0.85 for the average. See `reports/review.md` and `reports/review_response.md`.
 
 There are 34 frames: every 500 years to 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only.
 
@@ -46,7 +55,7 @@ Raw data goes in `data/raw/` and is not committed. Sources and download notes ar
 |---|---|
 | `src/recon/` | Phase 1: coverage of Seshat, Cliopatria and HYDE |
 | `src/model/` | Panel, map units, model, ethnographic data, checks against other data, map export |
-| `data/manual/` | Hand-placed capitals for polities with no Cliopatria outline; colonies Cliopatria draws without a parent |
+| `data/manual/` | Hand-placed capitals (`polity_locations.csv`, `nga_locations.csv`; add a row for any new polity or the export stops); colonies Cliopatria draws without a parent (`colonies.csv`) |
 | `reports/` | Coverage, data issues, model results, review checks, outside checks, polities left off the map |
 | `web/model/` | The map page and its data |
 | `tests/` | Data sanity tests and the browser render check |

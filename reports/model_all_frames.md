@@ -1,6 +1,6 @@
-# T2 estimates for all 16 frames
+# T2 estimates for all frames
 
-Same model as the 1700 report (v1 inputs, conformal margins from leave-region-out). Smoothing: same Cliopatria unit in adjacent frames <= 200 years apart, weights 0.25 / 0.5 / 0.25.
+Trained on the century frames (v1 inputs, conformal margins from leave-region-out, per region where it has 10 or more held-out polities). Smoothing: same Cliopatria unit in adjacent frames <= 200 years apart, weights 0.25 / 0.5 / 0.25.
 
 |   year |   units |   mean_SPC1 |   mean_abs_smooth |   max_abs_smooth |   outside_training |
 |-------:|--------:|------------:|------------------:|-----------------:|-------------------:|

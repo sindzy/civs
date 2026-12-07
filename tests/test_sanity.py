@@ -196,6 +196,19 @@ def test_validation_figures_come_from_files(meta):
         assert typed not in page
 
 
+def test_outside_check_figures_match_report():
+    """Note 8 quotes the outside check; its r values must be those in reports/outside_check.md."""
+    rep = ROOT / "reports" / "outside_check.md"
+    if not rep.exists():
+        pytest.skip("outside_check.md not built")
+    txt = rep.read_text()
+    gdp = re.search(r"log total GDP.*?within frames: r = (-?\d+\.\d+)", txt).group(1)
+    pc = re.search(r"GDP per head: .*?within frames \(era level removed\) r = (-?\d+\.\d+)", txt).group(1)
+    page = (WEB / "index.html").read_text()
+    assert f"r = {gdp} with total GDP" in page
+    assert f"GDP per head (r = {pc})" in page
+
+
 def test_no_self_lag_in_time_features():
     """A coded unit must never see its own score from another frame (review: training/prediction mismatch)."""
     from src.model import extrapolate as X

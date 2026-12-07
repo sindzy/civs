@@ -134,6 +134,7 @@ table.v th{font-weight:500;color:var(--mute)}
       <div class="sw"><svg width="24" height="14"><rect class="cf" x="1" y="1" width="22" height="12" stroke="currentColor" stroke-dasharray="1.5 1.5"/></svg><span>Approximate territory, no outline in the source<sup><a href="#n4">4</a></sup></span></div>
       <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg><span>State without a value</span></div>
       <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#crossK)"/></svg><span>Stateless land, rough estimate<sup><a href="#n5">5</a></sup></span></div>
+      <div class="sw" id="t3key3" hidden><svg width="24" height="14"><defs><linearGradient id="sg3"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg3)"/></svg><span>Too dense to be stateless: probably a state missing from the borders data, no score<sup><a href="#n5">5</a></sup></span></div>
       <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg><span>Stateless land, people per km², 0.1 to 30+<sup><a href="#n5">5</a></sup></span></div>
     </div>
     <h3>Register</h3>
@@ -149,7 +150,7 @@ table.v th{font-weight:500;color:var(--mute)}
   <div>
   <details id="n1"><summary><span class="n">1</span><span>Seshat and the SPC1 score</span></summary><div class="b">
     <p>Seshat records, for each polity it covers, variables grouped into nine complexity characteristics: polity population, territory, population of the largest settlement, levels of hierarchy, government (professional officials, courts, laws), infrastructure, writing, kinds of texts, and money. Turchin et al. (2018) showed that one principal component, SPC1, explains about three quarters of the variation among them. This map recomputes SPC1 with their published weights, so scores sit on their scale.</p>
-    <p>Other measures in the Measure menu show each characteristic on its own. Population, territory and settlement size are shown on a log scale. SPC1 measures scale and organisation. It is not a ranking of civilisations or of how well people lived.</p></div></details>
+    <p>Other measures in the Measure menu show each characteristic on its own. Population, territory and settlement size are shown on a log scale. Hierarchy is the mean of the settlement, administrative and military levels, as in Seshat's own data releases, and is capped at 13.3, the highest value in the dataset SPC1 was fitted on (the USA after 1870 codes 14.5). Measures marked "coded only" in the menu have no modelled states (note 3). SPC1 measures scale and organisation. It is not a ranking of civilisations or of how well people lived.</p></div></details>
   <details id="n2"><summary><span class="n">2</span><span>How each value was obtained</span></summary><div class="b">
     <p><b>Coded</b>: every variable behind the score is coded in Seshat. <b>Partly imputed</b>: Seshat codes the polity but leaves some variables blank; those were filled by multiple imputation from the polity's other values and the patterns across all coded polities, and the range reflects that uncertainty. <b>Modelled</b>: a state Seshat does not code, estimated as described in note 3. <b>Stateless land</b>: land outside any state, estimated as in note 5.</p>
     <p>Coded values agree with Seshat's own published SPC1 scores at r = <span id="eqr"></span> across the frames where both exist.</p></div></details>
@@ -270,7 +271,7 @@ function draw(){
   g.append("path").datum({type:"Sphere"}).attr("d",path).attr("fill","var(--sea)");
   g.append("g").selectAll("path").data(land.features).join("path").attr("d",path).attr("fill","var(--land)");
   const c=color(),t3=show>=3&&dim==="SPC1";
-  $("t3key").hidden=!(show>=3&&!t3);$("t3key2").hidden=!t3;
+  $("t3key").hidden=!(show>=3&&!t3);$("t3key2").hidden=!t3;$("t3key3").hidden=!(t3&&cellFeats(data).some(f=>f.properties.sl));
   if(show>=3){
     const cg=g.append("g").attr("clip-path","url(#landclip)");
     cg.selectAll("path").data(cellFeats(data)).join("path").attr("d",path)
@@ -361,6 +362,7 @@ Promise.all([fetch("meta.json").then(r=>r.json()),fetch("land.json").then(r=>r.j
   if(m.t3){$("t3m").textContent=m.t3.mae.toFixed(1);$("t3b").textContent=m.t3.baseline.toFixed(1)}
   const rs=m.frames.filter(f=>f.equinox_r!=null).map(f=>f.equinox_r);
   $("maetxt").textContent=`When a whole world region is held out of training and then predicted, the typical error of a modelled SPC1 is ±${lr.mae.toFixed(2)}; guessing the average would give ±${lr.baseline.toFixed(2)}, and a linear fit on population and area alone ±${m.review.lin2_region.toFixed(2)}. Coded SPC1 spans about 10 points. By region, with the 90 % range the map shows (its coverage is measured on the same held-out polities it was calibrated on):`;
+  for(const o of $("dim").options)if(m.skill&&m.skill[o.value]!=null&&m.skill[o.value]<m.skill_min)o.textContent=DIMS.find(d=>d[0]===o.value)[1]+" (coded only)";
   $("noskill").textContent=Object.entries(m.skill).filter(([k,v])=>v<m.skill_min).map(([k])=>DIMS.find(d=>d[0]===k)[1].toLowerCase()).join(", ");
   $("carrym").textContent=m.carry.mae.toFixed(1);
   const rc=Object.entries(m.region_check).sort((a,b)=>b[1].mae-a[1].mae);
