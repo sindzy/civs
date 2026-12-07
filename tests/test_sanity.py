@@ -136,3 +136,17 @@ def test_decade_frames_dont_change_century_model():
     assert set(P.year) <= set(YEARS)
     u = pd.read_parquet(D / "units.parquet")
     assert set(u.year) == set(YEARS)
+
+
+def test_points_for_unoutlined_polities():
+    import pandas as pd
+    for y in (1300, 1700, 1850):
+        d = json.loads((WEB / "frames" / f"{y}.json").read_text())
+        drawn = {f["properties"].get("seshat_id") for f in d["features"] if f["properties"]["tier"] in ("T0", "T1")}
+        ids = [p["seshat_id"] for p in d["points"]]
+        assert len(ids) == len(set(ids)) and not drawn & set(ids)
+        for p in d["points"]:
+            assert -180 <= p["lon"] <= 180 and -60 <= p["lat"] <= 80 and p["tier"] in ("T0", "T1")
+            assert -8 <= p["v"]["SPC1"] <= 8
+    pl = pd.read_csv(ROOT / "data/manual/polity_locations.csv")
+    assert not pl.polity_id.duplicated().any()
