@@ -160,3 +160,17 @@ def test_every_unoutlined_polity_has_a_location():
     pl = pd.read_csv(ROOT / "data/manual/polity_locations.csv")
     assert not pl.polity_id.duplicated().any()
     assert (ROOT / "reports/unplaced_polities.csv").exists()
+
+
+def test_ring_winding_for_d3():
+    """d3-geo fills the complement of a counter-clockwise exterior ring, i.e. the whole globe (the 1780 bug).
+    Every exterior ring must be clockwise with nonzero area, every hole counter-clockwise, as written to JSON."""
+    from shapely.geometry import LinearRing
+    files = sorted((WEB / "frames").glob("*.json")) + [WEB / "land.json"]
+    for fp in files:
+        for f in json.loads(fp.read_text())["features"]:
+            g = f["geometry"]
+            for poly in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]):
+                for k, ring in enumerate(poly):
+                    lr = LinearRing(ring)
+                    assert len(ring) >= 4 and lr.is_ccw == (k > 0), (fp.name, f["properties"].get("name"), k)
