@@ -224,3 +224,5 @@ __marimo__/
 
 # CIVS data: raw downloads are re-fetched by the pipeline, not committed
 data/raw/
+__pycache__/
+data/interim/model/*.parquet
