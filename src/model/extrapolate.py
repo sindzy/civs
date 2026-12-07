@@ -18,12 +18,18 @@ from sklearn.model_selection import GroupKFold
 
 from src.proto.build_slice import CCS, SPC, spc1
 
+FEATS = "v2"
+U_ALL = None
 ROOT = Path(__file__).resolve().parents[2]
 D, REPORTS = ROOT / "data/interim/model", ROOT / "reports"
 TARGETS = ["SPC1"] + CCS
-BASE = ["log_area", "log_pop", "log_urban", "urban_share", "log_density", "year", "duration",
-        "nb_spc1", "nb_dist", "pred_spc1", "pred_cov"]
-T3_FEATS = ["log_density", "urban_share", "year", "nb_spc1", "nb_dist"]
+V1 = ["log_area", "log_pop", "log_urban", "urban_share", "log_density", "year", "duration",
+      "nb_SPC1", "nb_dist", "pred_SPC1", "pred_cov"]
+BASE = V1 + [f"nb_{c}" for c in ["Government", "Infrastructure", "Writing", "Texts", "Money", "Hierarchy"]] \
+    + [f"pred_{c}" for c in ["Government", "Infrastructure", "Writing", "Texts", "Money", "Hierarchy"]] \
+    + [f"succ_{c}" for c in ["SPC1", "Government", "Infrastructure", "Writing", "Texts", "Money", "Hierarchy"]] \
+    + ["succ_cov", "n_within_500", "in_composite", "n_parts"]
+T3_FEATS = ["log_density", "urban_share", "year", "nb_SPC1", "nb_dist"]
 QS = (0.05, 0.5, 0.95)
 SANITY = ["Kingdom of England", "Joseon", "Ethiopian Empire", "Tibet", "Toungoo Dynasty", "Swedish Empire",
           "Polish-Lithuanian Commonwealth", "Kazakh Khanate", "Denmark-Norway", "Sharifian Empire",
@@ -37,31 +43,63 @@ def haversine(lon1, lat1, lon2, lat2):
     return 6371 * 2 * np.arcsin(np.sqrt(a))
 
 
+INST = ["Government", "Infrastructure", "Writing", "Texts", "Money", "Hierarchy"]
+NB_COLS = ["SPC1"] + INST
+
+
 def neighbour_feats(rows: pd.DataFrame, known: pd.DataFrame, overlaps: pd.DataFrame, years: list) -> pd.DataFrame:
-    """Spatial (same frame) and temporal (previous frame) neighbour SPC1 from the `known` units only."""
+    """Space and time neighbours, computed from the `known` (training) units only.
+    Spatial: distance-weighted mean of SPC1 and institutional CCs of coded units in the same frame,
+    distance to the nearest, and how many state units lie within 500 km (fragmentation).
+    Temporal: overlap-weighted SPC1 and CCs of coded units on the same land in the previous and in
+    the next frame, plus how much of the land they cover."""
     out = rows.copy()
-    out["nb_spc1"], out["nb_dist"], out["pred_spc1"], out["pred_cov"] = np.nan, np.nan, np.nan, 0.0
-    kspc = known.set_index(["year", "unit"]).SPC1
-    prev_year = {y: years[i - 1] for i, y in enumerate(years) if i}
+    for c in NB_COLS:
+        out[f"nb_{c}"], out[f"pred_{c}"], out[f"succ_{c}"] = np.nan, np.nan, np.nan
+    out["nb_dist"], out["pred_cov"], out["succ_cov"] = np.nan, 0.0, 0.0
+    kv = known.set_index(["year", "unit"])[NB_COLS]
+    yi = {y: i for i, y in enumerate(years)}
     for y, grp in out.groupby("year"):
         k = known[known.year == y]
-        for idx, r in grp.iterrows():
-            kk = k[k.unit != r.get("unit")]
-            if len(kk):
-                d = haversine(r.lon, r.lat, kk.lon.values, kk.lat.values)
-                w = np.exp(-d / 1000)
-                if w.sum() > 1e-3:
-                    out.at[idx, "nb_spc1"] = float((w * kk.SPC1.values).sum() / w.sum())
-                out.at[idx, "nb_dist"] = float(np.log10(d.min() + 1))
-        if y in prev_year:
-            ov = overlaps[(overlaps.year == y) & overlaps.unit.isin(grp.unit)]
-            ov = ov.assign(spc=[kspc.get((prev_year[y], p), np.nan) for p in ov.prev_unit]).dropna(subset=["spc"])
-            if len(ov):
-                agg = ov.groupby("unit").apply(lambda g: pd.Series({"pred_spc1": (g.w * g.spc).sum() / g.w.sum(),
-                                                                     "pred_cov": g.w.sum()}), include_groups=False)
-                for idx, r in grp.iterrows():
-                    if r.unit in agg.index:
-                        out.at[idx, "pred_spc1"], out.at[idx, "pred_cov"] = agg.loc[r.unit, "pred_spc1"], agg.loc[r.unit, "pred_cov"]
+        if len(k):
+            d = haversine(grp.lon.values[:, None], grp.lat.values[:, None], k.lon.values[None, :], k.lat.values[None, :])
+            same = np.asarray(grp.unit, dtype=object)[:, None] == np.asarray(k.unit, dtype=object)[None, :] if "unit" in grp else np.zeros(d.shape, bool)
+            d = np.where(same, np.inf, d)
+            w = np.exp(-d / 1000)
+            sw = w.sum(1)
+            ok = sw > 1e-3
+            for c in NB_COLS:
+                vals = (w * k[c].values[None, :]).sum(1) / np.where(ok, sw, 1)
+                out.loc[grp.index, f"nb_{c}"] = np.where(ok, vals, np.nan)
+            dmin = d.min(1)
+            out.loc[grp.index, "nb_dist"] = np.where(np.isfinite(dmin), np.log10(dmin + 1), np.nan)
+        allu = U_ALL[U_ALL.year == y]
+        dd = haversine(grp.lon.values[:, None], grp.lat.values[:, None], allu.lon.values[None, :], allu.lat.values[None, :])
+        out.loc[grp.index, "n_within_500"] = (dd < 500).sum(1) - 1
+        i = yi[y]
+        if "unit" not in grp or grp.unit.isna().all():
+            continue
+        for kind, other, key, wcol in (("pred", years[i - 1] if i else None, "prev_unit", "w"),
+                                       ("succ", years[i + 1] if i + 1 < len(years) else None, "unit", "w_prev")):
+            if other is None:
+                continue
+            if kind == "pred":
+                ov = overlaps[(overlaps.year == y) & overlaps.unit.isin(grp.unit)].rename(columns={"unit": "me", "prev_unit": "nb"})
+            else:
+                ov = overlaps[(overlaps.year == other) & overlaps.prev_unit.isin(grp.unit)].rename(columns={"prev_unit": "me", "unit": "nb"})
+            ov = ov.assign(w=ov[wcol])
+            idx = pd.MultiIndex.from_arrays([np.full(len(ov), other), ov.nb.values])
+            vals = kv.reindex(idx)
+            ov = pd.concat([ov.reset_index(drop=True), vals.reset_index(drop=True)], axis=1).dropna(subset=["SPC1"])
+            if not len(ov):
+                continue
+            g = ov.groupby("me")
+            cov = g.w.sum()
+            m = grp.unit.map(cov)
+            out.loc[grp.index, f"{kind}_cov"] = m.fillna(0).values
+            for c in NB_COLS:
+                v = (ov[c] * ov.w).groupby(ov.me).sum() / cov
+                out.loc[grp.index, f"{kind}_{c}"] = grp.unit.map(v).values
     return out
 
 
@@ -121,19 +159,26 @@ def spc1_from_ccs(P):
 
 def main(year: int):
     panel = pd.read_parquet(D / "panel.parquet")
+    global U_ALL
     U = pd.read_parquet(D / "units.parquet")
+    U["in_composite"] = U.in_composite.astype(float)
+    U_ALL = U
     overlaps = pd.read_parquet(D / "overlaps.parquet")
     cells = pd.read_parquet(D / "cells.parquet")
     years = sorted(U.year.unique())
     tgt = panel[["polity_id", "year", "homeNGA", "share_coded", "n_obs"] + TARGETS]
+    if FEATS == "v1":
+        feats_main = V1
+    else:
+        feats_main = BASE
     T = U[U.coded].merge(tgt, left_on=["seshat_id", "year"], right_on=["polity_id", "year"])
     T = T.reset_index(drop=True)
     T["wt"] = 0.5 + T.share_coded  # thinly coded (mostly imputed) targets count less
     print("training units", len(T), T.region.value_counts().to_dict())
 
     # --- validation
-    cv_r = cross_validate(T, U, overlaps, years, BASE, TARGETS, "region")
-    cv_n = cross_validate(T, U, overlaps, years, BASE, TARGETS, "nga")
+    cv_r = cross_validate(T, U, overlaps, years, feats_main, TARGETS, "region")
+    cv_n = cross_validate(T, U, overlaps, years, feats_main, TARGETS, "nga")
     M = pd.concat([metrics(cv_r, TARGETS, "leave-region-out"), metrics(cv_n, TARGETS, "leave-NGA-out (10-fold)")])
     for cv, lab in [(cv_r, "leave-region-out"), (cv_n, "leave-NGA-out (10-fold)")]:
         via = spc1_from_ccs(cv)
@@ -159,7 +204,7 @@ def main(year: int):
     Tf = neighbour_feats(T, T, overlaps, years)
     tgt_units = U[(U.year == year) & ~U.unit.isin(T[T.year == year].unit)].copy()
     tgt_units = neighbour_feats(tgt_units, T, overlaps, years)
-    P2 = fit_predict(Tf, tgt_units, BASE, TARGETS, weight=Tf.wt)
+    P2 = fit_predict(Tf, tgt_units, feats_main, TARGETS, weight=Tf.wt)
     for t in TARGETS:
         P2[f"{t}_q05"] -= cq[t]
         P2[f"{t}_q95"] += cq[t]
@@ -170,7 +215,7 @@ def main(year: int):
     Tf_a, tu_a = Tf.join(reg.iloc[:len(Tf)].set_index(Tf.index)), tgt_units.join(reg.iloc[len(Tf):].set_index(tgt_units.index))
     for d_ in (Tf_a, tu_a):
         d_["abs_lat"] = d_.lat.abs()
-    feats_a = BASE + list(reg.columns) + ["abs_lat"]
+    feats_a = feats_main + list(reg.columns) + ["abs_lat"]
     Pa = fit_predict(Tf_a, tu_a, feats_a, ["SPC1"], weight=Tf_a.wt)
     out2["SPC1_with_region"] = Pa["SPC1_q50"]
     out2.to_parquet(D / f"pred_units_{year}.parquet")
@@ -230,4 +275,7 @@ def write_report(year, T, M, by_region, cq, cov_after, t3_val, cq3, out2, C, Tf)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=1700)
-    main(ap.parse_args().year)
+    ap.add_argument("--features", default="v2", choices=["v1", "v2"])
+    a = ap.parse_args()
+    FEATS = a.features
+    main(a.year)

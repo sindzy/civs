@@ -20,6 +20,9 @@ RAW, OUT = ROOT / "data/raw", ROOT / "data/interim/model"
 N_DRAWS = 20
 MIN_KNOWN = 0.5   # multi-item CC counts as observed only if this share of its variables is coded
 MAX_GAP = 100     # years: a dated value further than this from the frame is treated as missing
+# Hierarchy as in Seshat's own replication code (SeshatDatasetAnalysis): mean of settlement,
+# administrative and military levels; religious level left out. Checked against its 100-year dataset.
+CC_GROUPS = {**CC_GROUPS, "Hierarchy": ["settlement_hierarchy", "administrative_level", "military_level"]}
 SCALE_VARS = CC_GROUPS["PolPop"] + CC_GROUPS["PolTerr"] + CC_GROUPS["CapPop"]
 
 

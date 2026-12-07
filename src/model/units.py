@@ -168,6 +168,7 @@ def main():
                 "raster_km2": s_km2[i], "lon": s_lon[i], "lat": s_lat[i],
                 "region": REGIONS[int(reg_pop[i].argmax())],
                 "duration": float((span.loc[a.Name, "t"] - span.loc[a.Name, "f"]).max()),
+                "in_composite": bool((a.composite != "").any()), "n_parts": len(a),
             })
         if y in CELL_YEARS:
             act[["Name", "unit", "seshat_id", "colony_of", "Area", "Wikipedia", "geometry"]].to_parquet(
@@ -192,8 +193,8 @@ def main():
             for k, wt in zip(np.unique(key), wts):
                 cur, prv = divmod(int(k), 100000)
                 overlap_rows.append({"year": y, "unit": units[cur - 1], "prev_unit": prev_units[prv - 1],
-                                     "w": wt / max(s_w[cur], 1e-9)})
-        prev_grid, prev_units = grid, units
+                                     "w": wt / max(s_w[cur], 1e-9), "w_prev": wt / max(prev_s_w[prv], 1e-9)})
+        prev_grid, prev_units, prev_s_w = grid, units, s_w
         print(y, len(units), "coded", sum(not u.startswith("clio:") for u in units))
 
     U = pd.DataFrame(unit_rows)
