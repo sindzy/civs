@@ -9,7 +9,11 @@ from pathlib import Path
 import geopandas as gpd
 import numpy as np
 import pandas as pd
-from shapely.geometry import box, mapping
+from shapely import affinity
+from shapely.geometry import Point, box, mapping, shape
+from shapely.geometry import MultiPoint
+from shapely.ops import unary_union, voronoi_diagram
+from shapely.strtree import STRtree
 
 from src.proto.build_slice import CCS, check_equinox, d3_ready, rounded
 from src.recon.coverage import ALL_YEARS as YEARS, seshat_cc_coverage
@@ -54,11 +58,45 @@ def region_errors():
         "cov": ((g.SPC1 >= g.SPC1_q05) & (g.SPC1 <= g.SPC1_q95)).mean(), "n": len(g)}), include_groups=False)
 
 
-def frame(y, panel, tiers, U, P, C, reg_err, eq, locs):
+def no_overlaps(geoms):
+    """Cliopatria has a few enclaves and double-claimed strips (Comtat Venaissin in France, HRE minor states):
+    the smaller polygon keeps the overlap, the larger loses it, so no land is drawn twice in a frame."""
+    gs = [g.buffer(0) if not g.is_valid else g for g in geoms.geometry]
+    order = np.argsort([g.area for g in gs])
+    tree, out = STRtree(gs), list(gs)
+    for rank, i in enumerate(order):
+        smaller = [j for j in tree.query(gs[i]) if j != i and gs[j].area < gs[i].area and out[i].intersects(out[j])]
+        if smaller:
+            out[i] = out[i].difference(unary_union([out[j] for j in smaller]))
+    return gs.__class__(out)
+
+
+def approx_territory(lon, lat, log_km2, taken, land, cell):
+    """Disk of the coded territory size around the capital, minus land drawn for other states and minus sea.
+    Returns None where the capital lies inside another state (a subject people in this frame) or where
+    less than a quarter of the disk is free. Neighbouring unoutlined states split shared land by nearest capital (cell)."""
+    c = Point(lon, lat)
+    if taken.contains(c) or taken.distance(c) < 0.25:
+        return None, "capital inside another state"
+    r = np.sqrt(10 ** log_km2 / np.pi) / 111.0
+    disk = affinity.scale(c.buffer(r, 32), 1 / max(np.cos(np.radians(lat)), 0.2), 1)
+    free = disk.difference(taken).intersection(land).intersection(cell)
+    if free.is_empty:
+        return None, "no free land"
+    parts = list(getattr(free, "geoms", [free]))
+    part = min(parts, key=lambda q: q.distance(c))
+    if part.area < 0.25 * disk.area:
+        return None, "less than a quarter of its area is free"
+    return part, None
+
+
+def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
     pan = panel[panel.year == y].set_index("polity_id")
     u = U[U.year == y].set_index("unit")
     pred = P[P.year == y].set_index("unit")
     geoms = gpd.read_parquet(D / f"unit_geoms_{y}.parquet")
+    geoms["geometry"] = no_overlaps(geoms)
+    shapes = []
     feats, counts = [], {"T0": 0, "T1": 0, "T2": 0}
     for _, g in geoms.iterrows():
         geom = d3_ready(g.geometry.simplify(0.04, preserve_topology=True))
@@ -84,11 +122,13 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs):
         else:
             continue
         counts[p["tier"]] += 1
+        shapes.append(g.geometry)
         feats.append({"type": "Feature", "properties": p, "geometry": rounded(mapping(geom))})
-    # coded polities with no outline in this frame: a point at the approximate capital or home region
+    # coded polities with no outline in this frame: an approximate territory around the capital, on free land only
     drawn = {f["properties"].get("seshat_id") for f in feats if f["properties"]["tier"] in ("T0", "T1")}
+    taken = unary_union([g.buffer(0) for g in shapes])
     pl, nl = locs
-    points = []
+    cand = []
     for sid, row in pan.iterrows():
         if sid in drawn or sid in NO_POINT or not np.isfinite(row.SPC1):
             continue
@@ -98,16 +138,32 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs):
             lat, lon, place = nl.loc[row.homeNGA, ["lat", "lon", "place"]]
         else:
             raise ValueError(f"no location for {sid} ({row.long_name}) in {y}")
-        points.append({"name": row.long_name, "lon": float(lon), "lat": float(lat), "place": place,
-                       **coded_props(sid, row, tiers)})
-        counts["points"] = counts.get("points", 0) + 1
+        cand.append((row.PolPop, sid, row, float(lon), float(lat), place))
+    # nearest-capital cells so that unoutlined neighbours (e.g. the Great Lakes kingdoms) split land instead of swallowing each other
+    pts = MultiPoint([(c[3] + 1e-6 * i, c[4]) for i, c in enumerate(cand)])
+    vor = list(voronoi_diagram(pts, envelope=box(-400, -200, 400, 200)).geoms) if len(cand) > 1 else [box(-400, -200, 400, 200)]
+    cell_of = lambda c: next((v for v in vor if v.contains(Point(c[3] + 1e-6 * cand.index(c), c[4]))), box(-400, -200, 400, 200))
+    for c in cand:
+        _, sid, row, lon, lat, place = c
+        geom, why = approx_territory(lon, lat, row.PolTerr, taken, land, cell_of(c))
+        if geom is None:
+            dropped.append({"year": y, "polity_id": sid, "name": row.long_name, "place": place, "reason": why})
+            continue
+        geom = d3_ready(geom.simplify(0.04, preserve_topology=True))
+        if geom is None:
+            continue
+        p = {"name": row.long_name, "area_km2": round(10 ** float(row.PolTerr)), "colony_of": None, "region": None,
+             "approx": True, "place": place, **coded_props(sid, row, tiers)}
+        counts[p["tier"]] += 1
+        counts["approx"] = counts.get("approx", 0) + 1
+        feats.append({"type": "Feature", "properties": p, "geometry": rounded(mapping(geom))})
     c = C[C.year == y]
     cells = [[round(float(a), 1), round(float(b), 1), r3(pp / k), round(float(m), 2), round(float(lo), 2), round(float(hi), 2), int(o)]
              for a, b, pp, k, m, lo, hi, o in zip(c.lon, c.lat, c["pop"], c.km2, c.SPC1_q50, c.SPC1_q05, c.SPC1_q95, c.outside_training)]
     pol = pan[["start_year", "end_year", "homeNGA"]]
     eqy = eq.assign(Time=eq.Time.replace(0, 1))  # Equinox has no year 0 vs our 1 CE: treat 0 as 1
     chk = check_equinox(eqy, pan[["SPC1"]], pol, y)
-    data = {"year": y, "features": feats, "points": points, "cells": cells, "check_equinox": {"n": chk["n"], "r": chk["r"]}}
+    data = {"year": y, "features": feats, "cells": cells, "check_equinox": {"n": chk["n"], "r": chk["r"]}}
     path = OUT / "frames" / f"{y}.json"
     path.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False))
     counts["T3_cells"] = len(cells)
@@ -121,11 +177,13 @@ def main():
     U, P, C = (pd.read_parquet(D / f) for f in ("units.parquet", "pred_units_all.parquet", "pred_cells_all.parquet"))
     reg_err = region_errors()
     eq = pd.read_excel(RAW / "seshat_equinox/Equinox_on_GitHub_June9_2022.xlsx", "SPC_MilTech")
-    frames, locs = [], locations()
+    frames, locs, dropped = [], locations(), []
+    land = unary_union(gpd.read_file(RAW / "naturalearth/ne_50m_land.shp").geometry)
     for y in YEARS:
-        f = frame(y, panel, tiers, U, P, C, reg_err, eq, locs)
+        f = frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped)
         print(f)
         frames.append(f)
+    pd.DataFrame(dropped).to_csv(ROOT / "reports/unplaced_polities.csv", index=False)
     M = pd.read_csv(D / "cv_metrics.csv")
     m = M[M.target == "SPC1"].set_index("scheme")
     meta = {"frames": frames,

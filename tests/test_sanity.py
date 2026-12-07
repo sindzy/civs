@@ -138,15 +138,25 @@ def test_decade_frames_dont_change_century_model():
     assert set(u.year) == set(YEARS)
 
 
-def test_points_for_unoutlined_polities():
+def test_no_two_states_overlap():
+    """No land belongs to two drawn states in the same frame (simplification slivers below 0.05 square degrees allowed)."""
+    from shapely.geometry import shape
+    from shapely.strtree import STRtree
+    for fp in sorted((WEB / "frames").glob("*.json")):
+        d = json.loads(fp.read_text())
+        G = [shape(f["geometry"]).buffer(0) for f in d["features"]]
+        tree = STRtree(G)
+        for i, g in enumerate(G):
+            for j in tree.query(g):
+                if j > i:
+                    a = g.intersection(G[j]).area
+                    assert a < 0.05, (fp.name, d["features"][i]["properties"]["name"], d["features"][j]["properties"]["name"], a)
+        ids = [f["properties"]["seshat_id"] for f in d["features"] if f["properties"].get("approx")]
+        assert len(ids) == len(set(ids))
+
+
+def test_every_unoutlined_polity_has_a_location():
     import pandas as pd
-    for y in (1300, 1700, 1850):
-        d = json.loads((WEB / "frames" / f"{y}.json").read_text())
-        drawn = {f["properties"].get("seshat_id") for f in d["features"] if f["properties"]["tier"] in ("T0", "T1")}
-        ids = [p["seshat_id"] for p in d["points"]]
-        assert len(ids) == len(set(ids)) and not drawn & set(ids)
-        for p in d["points"]:
-            assert -180 <= p["lon"] <= 180 and -60 <= p["lat"] <= 80 and p["tier"] in ("T0", "T1")
-            assert -8 <= p["v"]["SPC1"] <= 8
     pl = pd.read_csv(ROOT / "data/manual/polity_locations.csv")
     assert not pl.polity_id.duplicated().any()
+    assert (ROOT / "reports/unplaced_polities.csv").exists()
