@@ -20,7 +20,7 @@ from sklearn.model_selection import GroupKFold
 
 from src.proto.build_slice import CCS, SPC, spc1
 
-FEATS = "v2"
+FEATS = "v1"
 U_ALL = None
 ROOT = Path(__file__).resolve().parents[2]
 D, REPORTS = ROOT / "data/interim/model", ROOT / "reports"
@@ -96,6 +96,10 @@ def neighbour_feats(rows: pd.DataFrame, known: pd.DataFrame, overlaps: pd.DataFr
                 if has_py:
                     ov = ov[ov.prev_year == y]
                 oy = np.full(len(ov), other)
+            # never the unit itself: Seshat codes most values once per polity, so a coded polity's own score a
+            # century earlier is its score now, which an uncoded unit never has (self-lag leak, found in review)
+            keep = ov.me.values != ov.nb.values
+            ov, oy = ov[keep], oy[keep]
             ov = ov.assign(w=ov[wcol])
             idx = pd.MultiIndex.from_arrays([oy, ov.nb.values])
             vals = kv.reindex(idx)
@@ -286,7 +290,7 @@ def write_report(year, T, M, by_region, cq, cov_after, t3_val, cq3, out2, C, Tf)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--year", type=int, default=1700)
-    ap.add_argument("--features", default="v2", choices=["v1", "v2"])
+    ap.add_argument("--features", default="v1", choices=["v1", "v2"])
     a = ap.parse_args()
     FEATS = a.features
     main(a.year)

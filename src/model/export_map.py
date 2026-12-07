@@ -60,15 +60,50 @@ def r3(x):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), 3)
 
 
-def region_errors():
+def seshat_only_americas():
     cv = pd.read_csv(D / "cv_region_predictions.csv")
-    # the map uses the Seshat + ethnography model in these regions, so report its held-out errors there
+    a = cv[cv.region == "Americas"]
+    e = a.SPC1_q50 - a.SPC1
+    return {"Americas": {"mae": r3(e.abs().mean()), "bias": r3(e.mean())}}
+
+
+SKILL_MIN = 0.1  # below this share of error removed vs the training mean, modelled values are not shown
+
+
+def review_numbers():
+    R = pd.read_csv(D / "review_metrics.csv")
+    r = R[R.target == "SPC1"].set_index(["scheme", "model"])
+    return {"lin2_region": r3(r.loc[("region", "lin2"), "MAE"]), "gbm_time": r3(r.loc[("time", "gbmV1"), "MAE"]),
+            "mean_time": r3(r.loc[("time", "mean"), "MAE"]), "lin2_time": r3(r.loc[("time", "lin2"), "MAE"]),
+            "n_time": int(r.loc[("time", "gbmV1"), "n"])}
+
+
+def skill():
+    """Skill per measure of the map model (gbmV1): 1 - MAE / MAE of predicting the training mean, the lower of
+    leave-region-out and the over-time test (src.model.review). Below SKILL_MIN the map hides modelled values."""
+    R = pd.read_csv(D / "review_metrics.csv")
+    r = R[(R.model == "gbmV1") & R.scheme.isin(["region", "time"]) & R.target.isin(DIMS)]
+    return {t: r3(g.skill.min()) for t, g in r.groupby("target")}
+
+
+def region_errors():
+    """Held-out (leave-region-out) SPC1 error, bias and coverage of the 90 % range by region, with the margins the
+    map uses (global conformal margin, or the region's own where larger; src.model.predict_all.region_margins)."""
+    from src.model.extrapolate import conformal_q
     from src.model.predict_all import ETHNO_REGIONS
-    cve = pd.read_csv(D / "ethno_cv_all_w.25.csv")
-    cv = pd.concat([cv[~cv.region.isin(ETHNO_REGIONS)], cve[cve.region.isin(ETHNO_REGIONS)]])
-    return cv.groupby("region").apply(lambda g: pd.Series({
-        "mae": (g.SPC1_q50 - g.SPC1).abs().mean(), "bias": (g.SPC1_q50 - g.SPC1).mean(),
-        "cov": ((g.SPC1 >= g.SPC1_q05) & (g.SPC1 <= g.SPC1_q95)).mean(), "n": len(g)}), include_groups=False)
+    cv0 = pd.read_csv(D / "cv_region_predictions.csv")
+    cve = pd.read_csv(D / "ethno_cv_all_w.25.csv")  # the map uses the Seshat + ethnography model here
+    rows = {}
+    for src_cv, regs in ((cv0, sorted(set(cv0.region) - set(ETHNO_REGIONS))), (cve, ETHNO_REGIONS)):
+        q = conformal_q(src_cv, "SPC1")
+        for r in regs:
+            g = src_cv[src_cv.region == r]
+            m = max(q, conformal_q(g, "SPC1")) if len(g) >= 10 else q
+            e = g.SPC1_q50 - g.SPC1
+            rows[r] = {"mae": e.abs().mean(), "bias": e.mean(), "n": len(g),
+                       "cov": ((g.SPC1 >= g.SPC1_q05 - m) & (g.SPC1 <= g.SPC1_q95 + m)).mean(),
+                       "width": (g.SPC1_q95 - g.SPC1_q05 + 2 * m).mean()}
+    return pd.DataFrame(rows).T
 
 
 def no_overlaps(geoms):
@@ -103,6 +138,14 @@ def approx_territory(lon, lat, log_km2, taken, land, cell):
     return part, None
 
 
+def stateless_max():
+    E = pd.read_parquet(D / "ethno.parquet")
+    return float(E[E.EA033 <= 3].SPC1.quantile(0.95))
+
+
+STATELESS_MAX = None
+
+
 def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
     pan = panel[panel.year == y].set_index("polity_id")
     u = U[U.year == y].set_index("unit")
@@ -110,7 +153,7 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
     geoms = gpd.read_parquet(D / f"unit_geoms_{y}.parquet")
     geoms["geometry"] = no_overlaps(geoms)
     shapes = []
-    feats, counts = [], {"T0": 0, "T1": 0, "T2": 0}
+    feats, counts = [], {"T0": 0, "T1": 0, "T2": 0, "colony": 0}
     for _, g in geoms.iterrows():
         geom = snap(g.geometry, 0.04)
         if geom is None:
@@ -121,7 +164,11 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
         sid = g.seshat_id if isinstance(g.seshat_id, str) else None
         if sid not in pan.index:
             sid = next((c for c in NAME_LINKS.get(g.Name, []) if c in pan.index), sid)
-        if sid in pan.index:
+        if p["colony_of"]:
+            # a colony gets no score of its own: Seshat codes the empire as a whole, and its score says little
+            # about the colony (Bahrain is not as complex as the British Empire); no model estimate either
+            p.update({"tier": "colony", "empire_spc1": r3(pan.loc[sid, "SPC1"]) if sid in pan.index else None})
+        elif sid in pan.index:
             p.update(coded_props(sid, pan.loc[sid], tiers))
             if sid != g.seshat_id:
                 p["linked_by_name"] = True
@@ -132,6 +179,9 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
                       "hi": {c: r3(q[f"{c}_q95"]) for c in DIMS},
                       "spc1_with_region": r3(q.SPC1_with_region), "smooth": r3(q.SPC1_smooth_delta),
                       "outside": bool(q.outside_training), "ethno": q.model == "seshat+ethnography"})
+            if isinstance(q.carried_from, str):
+                p.update({"carried_from": q.carried_from, "carried_year": int(q.carried_year), "smooth": None,
+                          "spc1_with_region": None})
         else:
             continue
         counts[p["tier"]] += 1
@@ -171,8 +221,13 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
         counts["approx"] = counts.get("approx", 0) + 1
         feats.append({"type": "Feature", "properties": p, "geometry": rounded(mapping(geom))})
     c = C[C.year == y]
-    cells = [[round(float(a), 1), round(float(b), 1), r3(pp / k), round(float(m), 2), round(float(lo), 2), round(float(hi), 2), int(o)]
+    # a cell estimated above what societies without a state reach (95th percentile of ethnographic societies with
+    # at most two levels above the community) is probably under a state missing from the borders data, e.g.
+    # around Delhi in 1300 (review): it gets no T3 score
+    cells = [[round(float(a), 1), round(float(b), 1), r3(pp / k), round(float(m), 2), round(float(lo), 2), round(float(hi), 2), int(o),
+              int(m > STATELESS_MAX)]
              for a, b, pp, k, m, lo, hi, o in zip(c.lon, c.lat, c["pop"], c.km2, c.SPC1_q50, c.SPC1_q05, c.SPC1_q95, c.outside_training)]
+    counts["T3_state_like"] = sum(x[-1] for x in cells)
     pol = pan[["start_year", "end_year", "homeNGA"]]
     eqy = eq.assign(Time=eq.Time.replace(0, 1))  # Equinox has no year 0 vs our 1 CE: treat 0 as 1
     chk = check_equinox(eqy, pan[["SPC1"]], pol, y)
@@ -190,6 +245,8 @@ def main():
     U, P, C = (pd.read_parquet(D / f) for f in ("units.parquet", "pred_units_all.parquet", "pred_cells_all.parquet"))
     reg_err = region_errors()
     eq = pd.read_excel(RAW / "seshat_equinox/Equinox_on_GitHub_June9_2022.xlsx", "SPC_MilTech")
+    global STATELESS_MAX
+    STATELESS_MAX = stateless_max()
     frames, locs, dropped = [], locations(), []
     land = unary_union(gpd.read_file(RAW / "naturalearth/ne_50m_land.shp").geometry)
     for y in YEARS:
@@ -203,10 +260,12 @@ def main():
             "domains": {c: [r3(panel[c].quantile(0.01)), r3(panel[c].quantile(0.99))] for c in DIMS},
             "validation": {s: {"mae": r3(m.loc[s, "MAE"]), "baseline": r3(m.loc[s, "MAE_mean_baseline"]),
                                "cov_raw": r3(m.loc[s, "coverage_90"])} for s in m.index},
-            "region_check": {k: {"mae": r3(v.mae), "bias": r3(v.bias), "cov": r3(v["cov"]), "n": int(v.n)}
+            "region_check": {k: {"mae": r3(v.mae), "bias": r3(v.bias), "cov": r3(v["cov"]), "width": r3(v.width), "n": int(v.n)}
                              for k, v in reg_err.iterrows()},
-            "region_check_seshat_only": {"Americas": {"mae": 2.29, "bias": 1.98}},
-            "t3": {"mae": 1.28, "baseline": 1.43, "bias": -0.19, "mae_low_seshat": 0.98, "mae_low_seshat_before": 3.68}}
+            "region_check_seshat_only": seshat_only_americas(),
+            "skill": skill(), "skill_min": SKILL_MIN, "review": review_numbers(), "stateless_max": r3(STATELESS_MAX),
+            "carry": {k: r3(v) for k, v in pd.read_csv(D / "carry_validation.csv").set_index("target").loc["SPC1"].items()},
+            "t3": {k: r3(v) for k, v in pd.read_csv(D / "t3_validation.csv").iloc[0].items()}}
     (OUT / "meta.json").write_text(json.dumps(meta, separators=(",", ":"), allow_nan=False))
     land = gpd.read_file(RAW / "naturalearth/ne_50m_land.shp").clip(box(-180, -60, 180, 90))
     lj = {"type": "FeatureCollection", "features": [

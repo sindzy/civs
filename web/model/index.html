@@ -130,7 +130,7 @@ table.v th{font-weight:500;color:var(--mute)}
       <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/></svg><span>Coded in Seshat<sup><a href="#n2">2</a></sup></span></div>
       <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#hatchK)"/></svg><span>Partly imputed<sup><a href="#n2">2</a></sup></span></div>
       <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#dotsK)"/></svg><span>Modelled estimate<sup><a href="#n3">3</a></sup></span></div>
-      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#linesK)"/></svg><span>Colony, shown with its empire's score</span></div>
+      <div class="sw"><svg width="24" height="14"><rect width="24" height="14" fill="var(--land)"/><rect width="24" height="14" fill="url(#linesK)"/></svg><span>Colony, not scored on its own<sup><a href="#n4">4</a></sup></span></div>
       <div class="sw"><svg width="24" height="14"><rect class="cf" x="1" y="1" width="22" height="12" stroke="currentColor" stroke-dasharray="1.5 1.5"/></svg><span>Approximate territory, no outline in the source<sup><a href="#n4">4</a></sup></span></div>
       <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg><span>State without a value</span></div>
       <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#crossK)"/></svg><span>Stateless land, rough estimate<sup><a href="#n5">5</a></sup></span></div>
@@ -154,24 +154,29 @@ table.v th{font-weight:500;color:var(--mute)}
     <p><b>Coded</b>: every variable behind the score is coded in Seshat. <b>Partly imputed</b>: Seshat codes the polity but leaves some variables blank; those were filled by multiple imputation from the polity's other values and the patterns across all coded polities, and the range reflects that uncertainty. <b>Modelled</b>: a state Seshat does not code, estimated as described in note 3. <b>Stateless land</b>: land outside any state, estimated as in note 5.</p>
     <p>Coded values agree with Seshat's own published SPC1 scores at r = <span id="eqr"></span> across the frames where both exist.</p></div></details>
   <details id="n3"><summary><span class="n">3</span><span>The model for uncoded states</span></summary><div class="b">
-    <p>Gradient-boosted quantile regression, one model per measure, gives a median and a 90 % range for each uncoded state. It is trained on every Seshat-coded polity in the 16 century frames. Inputs are the state's outline area, its HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. Region is not an input.</p>
-    <p>The ranges are widened by conformal calibration so that 90 % of held-out values fall inside them when whole regions are held out.</p></div></details>
+    <p>Gradient-boosted quantile regression, one model per measure, gives a median and a 90 % range for each uncoded state. It is trained on the Seshat-coded polities of the 16 century frames. Inputs are the state's outline area, its HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby coded polities and of other coded polities that held the same land a century earlier. Region is not an input.</p>
+    <p>Most of what the model knows is scale. A linear fit on population and area alone does almost as well when whole regions are held out (note 6), and estimates are pulled toward the middle: small chiefdom-like states come out too high. Where one measure shows no skill against simply predicting the average, the map does not show modelled states for it: <span id="noskill"></span>.</p>
+    <p>Where the same outline is coded by Seshat within 100 years, a modelled year takes that coded value instead (dotted texture, tooltip names the source). Checked on coded pairs, this errs by <span id="carrym"></span> SPC1 on average, less than the model, and it stops a state's colour jumping when its coding starts or ends.</p>
+    <p>The 90 % ranges are widened by conformal calibration on leave-region-out errors, by region where a region has enough polities, so that they hold in each region and not only on average.</p></div></details>
   <details id="n4"><summary><span class="n">4</span><span>States without an outline</span></summary><div class="b">
     <p>Borders come from Cliopatria, which has no outline for about half of the polities Seshat codes, mostly in Africa, the Americas and early periods. Where such a polity's capital, placed by hand, lies on land no other state holds in that year, it gets an approximate territory: a disc of its coded area around the capital, cut back to free land and shared with neighbouring unoutlined states by nearest capital. Where the capital lies inside another state, the polity is not drawn: on this map no land belongs to two states in the same year. Sakha under the Russian Empire is an example.</p>
+    <p>Colonies are drawn without a score of their own. Seshat codes an empire as a whole, and its score says little about a colony: Bahrain was not as complex as the British Empire. Colonies are not modelled either.</p>
     <p>A few outlines in Cliopatria claim the same land twice, such as enclaves like the Comtat Venaissin; the smaller polity keeps that land. Four outlines (Bornu, Mataram, the Russian Empire and the Sharifian Empire) carry no Seshat ID and are matched by name.</p></div></details>
   <details id="n5"><summary><span class="n">5</span><span>Land without a state</span></summary><div class="b">
-    <p>Each 2° cell of stateless land gets a rough SPC1 estimate from its population density and the nearby states. That model is trained on 1,256 societies from the Ethnographic Atlas and the Standard Cross-Cultural Sample, mostly described between 1850 and 1950, and assumes the link between density and complexity held earlier too. On held-out regions its typical error is <span id="t3m"></span> points, against <span id="t3b"></span> for guessing the average. Read it as "small-scale society" against "chiefdom-like", not as a precise score. For measures other than SPC1 the map shows population density there instead.</p></div></details>
+    <p>Each 2° cell of stateless land gets a rough SPC1 estimate from its population density and the nearby states. That model is trained on 1,256 societies from the Ethnographic Atlas and the Standard Cross-Cultural Sample, mostly described between 1850 and 1950, and assumes the link between density and complexity held earlier too. On held-out regions its typical error is <span id="t3m"></span> points, against <span id="t3b"></span> for guessing the average. Read it as "small-scale society" against "chiefdom-like", not as a precise score. "Stateless" here only means outside every Cliopatria outline: where the estimate rises above what societies without a state reach, the land was probably ruled by a state the borders data lacks, as around Delhi in 1300, and no score is shown. For measures other than SPC1 the map shows population density there instead.</p></div></details>
   </div>
   <div>
   <details id="n6"><summary><span class="n">6</span><span>How good are the estimates?</span><span class="f" id="mae"></span></summary><div class="b">
     <p id="maetxt"></p>
-    <div class="scroll"><table class="v" id="regtab"></table></div></div></details>
+    <div class="scroll"><table class="v" id="regtab"></table></div>
+    <p id="timetxt"></p></div></details>
   <details id="n7"><summary><span class="n">7</span><span>Regional bias and the ethnographic data</span></summary><div class="b">
     <p>Seshat samples Eurasia far more densely than Africa and the Americas. Adding region as a model input moves estimates very little (each modelled state's tooltip shows the alternative value), because the neighbour scores already carry regional information.</p>
     <p id="bias"></p>
-    <p>Adding the ethnographic societies of note 5 fixed the Americas but made held-out errors worse in Africa, Europe and East Asia. The map therefore uses that model only for the Americas and for stateless land. Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on societies that both sources describe; the two still differ by about 1.2 SPC1 points for the same society.</p></div></details>
+    <p>Adding the ethnographic societies of note 5 fixed the Americas but made held-out errors worse in Africa, Europe and East Asia. The map therefore uses that model only for the Americas and for stateless land. That choice, and the weight given to the societies, were made on the same 19 held-out American polities they are scored on, so the Americas figure is optimistic; in the over-time test (note 6) the ethnographic data made no difference there. Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on societies that both sources describe; the two still differ by about 1.2 SPC1 points for the same society.</p></div></details>
   <details id="n8"><summary><span class="n">8</span><span>Checks against other data</span></summary><div class="b">
-    <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.54 with total GDP in the Maddison Project Database) and its urban share (r = 0.31, HYDE). It barely tracks GDP per head (r = 0.12): before 1800 the richest places per head, such as the Low Countries and northern Italy, were small polities, and SPC1 rewards scale.</p></div></details>
+    <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.49 with total GDP in the Maddison Project Database) and its urban share (r = 0.31, HYDE). It barely tracks GDP per head (r = 0.13): before 1800 the richest places per head, such as the Low Countries and northern Italy, were small polities, and SPC1 rewards scale.</p>
+    <p>These checks are not independent of the model: urban share is one of its inputs, and GDP before 1800 is mostly population, which comes from the same sources as HYDE. The over-time test in note 6 is the stronger check.</p></div></details>
   <details id="n9"><summary><span class="n">9</span><span>Time frames and smoothing</span></summary><div class="b">
     <p>Frames are every 500 years to 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only; decade frames are predicted with it from HYDE's decadal population and Cliopatria's borders for that year. Seshat codes most values once per polity, so coded scores change only when a polity begins or ends. HYDE interpolates its 1500 BCE and 500 BCE population layers.</p>
     <p>Modelled states are smoothed over time: where the same outline exists in neighbouring frames up to 200 years apart, its estimate is averaged with theirs (weights ¼, ½, ¼). This moves SPC1 by about 0.1 on average.</p></div></details>
@@ -230,7 +235,7 @@ let data,meta,land,dim="SPC1",show=3,scaleMode="all",curK=1,fi=13,timer=null;
 const cache=new Map();
 const yl=y=>y<0?`${-y} BCE`:`${y} CE`;
 function cellFeats(d){if(d._cells)return d._cells;const h=1;
-  d._cells=d.cells.map(([x,y,den,v,lo,hi,out])=>({type:"Feature",properties:{density:den,lon:x,lat:y,v,lo,hi,out},geometry:{type:"Polygon",coordinates:[[[x-h,y-h],[x-h,y+h],[x+h,y+h],[x+h,y-h],[x-h,y-h]]]}}));return d._cells}
+  d._cells=d.cells.map(([x,y,den,v,lo,hi,out,sl])=>({type:"Feature",properties:{density:den,lon:x,lat:y,v,lo,hi,out,sl:!!sl},geometry:{type:"Polygon",coordinates:[[[x-h,y-h],[x-h,y+h],[x+h,y+h],[x+h,y-h],[x-h,y-h]]]}}));return d._cells}
 const load=i=>{const y=meta.frames[i].year;if(!cache.has(y))cache.set(y,fetch(`frames/${y}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));return cache.get(y)};
 
 const svg=d3.select("#map"),defs=svg.append("defs"),g=svg.append("g");
@@ -249,7 +254,8 @@ svg.call(zoom);
 $("zin").onclick=()=>svg.transition().call(zoom.scaleBy,1.6);$("zout").onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
 const lvl=p=>p.tier==="T0"?0:p.tier==="T1"?1:p.tier==="T2"?2:9;
 const imputed=p=>p.tier==="T2"?true:dim==="SPC1"?p.tier!=="T0"&&Object.values(p.obs).some(o=>!o):!p.obs[dim];
-const shown=p=>{if(!p.v||p.v[dim]==null)return false;if(p.tier==="T2")return show>=2;if(show===0)return !imputed(p);return true};
+const noskill=()=>meta.skill&&meta.skill[dim]!=null&&meta.skill[dim]<meta.skill_min;
+const shown=p=>{if(!p.v||p.v[dim]==null)return false;if(p.tier==="T2")return show>=2&&!noskill();if(show===0)return !imputed(p);return true};
 function color(){
   let dom=meta.domains[dim];
   if(scaleMode==="year"){const vs=data.features.map(f=>f.properties).filter(shown).map(p=>p.v[dim]);if(vs.length>1)dom=d3.extent(vs)}
@@ -268,18 +274,18 @@ function draw(){
   if(show>=3){
     const cg=g.append("g").attr("clip-path","url(#landclip)");
     cg.selectAll("path").data(cellFeats(data)).join("path").attr("d",path)
-      .attr("fill",f=>t3?c(f.properties.v):SAND(Math.max(f.properties.density,0.1)))
+      .attr("fill",f=>t3&&!f.properties.sl?c(f.properties.v):SAND(Math.max(f.properties.density,0.1)))
       .on("mousemove",(e,f)=>cellTip(e,f.properties)).on("mouseleave",hide);
-    if(t3)g.append("rect").attr("pointer-events","none").attr("clip-path","url(#landclip)").attr("x",-1e4).attr("y",-1e4).attr("width",2e4).attr("height",2e4).attr("fill","url(#cross)");
+    if(t3)cg.append("g").attr("pointer-events","none").selectAll("path").data(cellFeats(data).filter(f=>!f.properties.sl)).join("path").attr("d",path).attr("fill","url(#cross)");
   }
   const fs=data.features.slice().sort((a,b)=>b.properties.area_km2-a.properties.area_km2);
   const base=g.append("g").selectAll("path").data(fs).join("path").attr("d",path).attr("class","st")
-    .attr("fill",f=>{const p=f.properties;return shown(p)?c(p.v[dim]):(show>=3?"none":"var(--land)")})
+    .attr("fill",f=>{const p=f.properties;return shown(p)?c(p.v[dim]):p.tier==="colony"?"var(--land)":(show>=3?"none":"var(--land)")})
 
-    .attr("stroke",f=>{const p=f.properties;return !shown(p)?"var(--uncoded)":"var(--edge)"})
-    .attr("stroke-dasharray",f=>!shown(f.properties)?"3 2":f.properties.approx?"1.5 1.5":null).attr("stroke-width",.6/curK);
-  g.append("g").attr("pointer-events","none").selectAll("path").data(fs.filter(f=>shown(f.properties)&&(f.properties.colony_of||imputed(f.properties)))).join("path")
-    .attr("d",path).attr("fill",f=>f.properties.colony_of?"url(#lines)":f.properties.tier==="T2"?"url(#dots)":"url(#hatch)");
+    .attr("stroke",f=>{const p=f.properties;return !shown(p)&&p.tier!=="colony"?"var(--uncoded)":"var(--edge)"})
+    .attr("stroke-dasharray",f=>f.properties.tier==="colony"?null:!shown(f.properties)?"3 2":f.properties.approx?"1.5 1.5":null).attr("stroke-width",.6/curK);
+  g.append("g").attr("pointer-events","none").selectAll("path").data(fs.filter(f=>f.properties.tier==="colony"||(shown(f.properties)&&imputed(f.properties)))).join("path")
+    .attr("d",path).attr("fill",f=>f.properties.tier==="colony"?"url(#lines)":f.properties.tier==="T2"?"url(#dots)":"url(#hatch)");
   base.style("cursor","pointer").on("mousemove",(e,f)=>tip(e,f.properties)).on("click",(e,f)=>tip(e,f.properties)).on("mouseleave",hide);
   legend(c);register(c);
 }
@@ -287,12 +293,15 @@ const hide=()=>$("tip").style.display="none";
 function place(e,h){const t=$("tip"),r=$("fig").getBoundingClientRect();t.innerHTML=h;t.style.display="block";
   t.style.left=Math.min(e.clientX-r.left+14,r.width-310)+"px";t.style.top=Math.max(4,Math.min(e.clientY-r.top+14,r.height-t.offsetHeight-8))+"px"}
 function cellTip(e,p){let h=`<strong>No state polygon</strong><span class="m">2° cell · ${esc(yl(data.year))}</span><br>${esc(p.density.toFixed(p.density<1?2:1))} people per km² (HYDE 3.3)`;
-  if(p.v!=null)h+=`<br>SPC1, rough estimate (T3): <b>${esc(p.v.toFixed(1))}</b><br><span class="m">90 % range ${esc(p.lo.toFixed(1))} to ${esc(p.hi.toFixed(1))}. Learned from ethnographic societies of 1850 to 1950; held-out error about 1.3.</span>`;
+  if(p.sl)h+=`<br><span class="m">The density here predicts more than societies without a state reach (SPC1 above ${esc(meta.stateless_max.toFixed(1))}), so this land was probably ruled by a state missing from the borders data. No score is shown.</span>`;
+  else if(p.v!=null)h+=`<br>SPC1, rough estimate (T3): <b>${esc(p.v.toFixed(1))}</b><br><span class="m">90 % range ${esc(p.lo.toFixed(1))} to ${esc(p.hi.toFixed(1))}. Learned from ethnographic societies of 1850 to 1950; held-out error about 1.3.</span>`;
   if(p.out)h+=`<br><span class="warn">Density outside the range of the ethnographic societies.</span>`;
   place(e,h)}
 function tip(e,p){
   const nm=DIMS.find(d=>d[0]===dim)[1];
   let h=`<strong>${esc(p.name)}</strong><span class="m">${esc(yl(data.year))} · ${p.approx?"no outline in Cliopatria; approximate territory around "+esc(p.place):esc(Math.round(p.area_km2).toLocaleString())+" km² polygon"}${p.region?" · "+esc(p.region):""}</span><br>`;
+  if(p.tier==="colony"){h+=`Colony of ${esc(p.colony_of)}. Not scored on its own: Seshat codes the empire as a whole, and that score says little about the colony`+(p.empire_spc1!=null?` (empire SPC1 ${esc(p.empire_spc1.toFixed(2))}).`:".");return place(e,h)}
+  if(p.tier==="T2"&&noskill()){h+=`Modelled states are not shown for this measure: held out, the model did no better than the average (skill ${esc(meta.skill[dim].toFixed(2))}). Switch to SPC1 or a scale measure.`;return place(e,h)}
   if(!p.v||p.v[dim]==null){h+="No value for this state.";return place(e,h)}
   const v=p.v[dim],imp=imputed(p);
   h+=`${esc(nm)}: <b>${esc(fmt(dim,v))}</b>`;
@@ -300,6 +309,7 @@ function tip(e,p){
   h+=`<br>${esc(TIER[p.tier])}`;
   if(p.linked_by_name)h+=`<br><span class="m">Outline matched to Seshat by name: Cliopatria's record carries no Seshat ID here.</span>`;
   if(p.colony_of)h+=`<br><span class="m">Colony: the value is for the whole ${esc(p.colony_of)}, as Seshat codes it.</span>`;
+  if(p.tier==="T2"&&p.carried_from)h+=`<br><span class="m">Carried from Seshat's coding of the same outline in ${esc(yl(p.carried_year))} (${esc(p.carried_from)}). This rule errs by about ${esc(meta.carry.mae.toFixed(1))} SPC1.</span>`;
   if(p.tier==="T2"){
     if(dim==="SPC1"&&p.spc1_with_region!=null)h+=`<br><span class="m">With region as an input: ${esc(p.spc1_with_region.toFixed(2))}</span>`;
     const rc=meta.region_check[p.region];if(rc)h+=`<br><span class="m">Held-out test for ${esc(p.region)}: typical SPC1 error ${esc(rc.mae.toFixed(2))}, bias ${rc.bias>0?"+":""}${esc(rc.bias.toFixed(2))} (${rc.n} states)</span>`;
@@ -350,12 +360,15 @@ Promise.all([fetch("meta.json").then(r=>r.json()),fetch("land.json").then(r=>r.j
   $("mae").textContent=`±${lr.mae.toFixed(2)} SPC1`;$("eqr").textContent=`${d3.min(m.frames.filter(f=>f.equinox_r!=null),f=>f.equinox_r)} to ${d3.max(m.frames,f=>f.equinox_r)}`;
   if(m.t3){$("t3m").textContent=m.t3.mae.toFixed(1);$("t3b").textContent=m.t3.baseline.toFixed(1)}
   const rs=m.frames.filter(f=>f.equinox_r!=null).map(f=>f.equinox_r);
-  $("maetxt").textContent=`When a whole world region is held out of training and then predicted, the typical error of a modelled SPC1 is ±${lr.mae.toFixed(2)}; guessing the average would give ±${lr.baseline.toFixed(2)}. Holding out single home regions instead gives ±${ln.mae.toFixed(2)}. For scale, coded SPC1 spans about 10 points. Errors and biases by region (bias above zero means the model overestimates):`;
+  $("maetxt").textContent=`When a whole world region is held out of training and then predicted, the typical error of a modelled SPC1 is ±${lr.mae.toFixed(2)}; guessing the average would give ±${lr.baseline.toFixed(2)}, and a linear fit on population and area alone ±${m.review.lin2_region.toFixed(2)}. Coded SPC1 spans about 10 points. By region, with the 90 % range the map shows (its coverage is measured on the same held-out polities it was calibrated on):`;
+  $("noskill").textContent=Object.entries(m.skill).filter(([k,v])=>v<m.skill_min).map(([k])=>DIMS.find(d=>d[0]===k)[1].toLowerCase()).join(", ");
+  $("carrym").textContent=m.carry.mae.toFixed(1);
   const rc=Object.entries(m.region_check).sort((a,b)=>b[1].mae-a[1].mae);
-  $("regtab").innerHTML=`<tr><th>Held-out region</th><th>Polities</th><th>Error</th><th>Bias</th></tr>`+rc.map(([k,r])=>`<tr><td>${esc(k)}</td><td>${r.n}</td><td>${esc(r.mae.toFixed(2))}</td><td>${r.bias>0?"+":""}${esc(r.bias.toFixed(2))}</td></tr>`).join("");
+  $("regtab").innerHTML=`<tr><th>Held-out region</th><th>Polities</th><th>Error</th><th>Bias</th><th>Range width</th><th>Coverage</th></tr>`+rc.map(([k,r])=>`<tr><td>${esc(k)}</td><td>${r.n}</td><td>${esc(r.mae.toFixed(2))}</td><td>${r.bias>0?"+":""}${esc(r.bias.toFixed(2))}</td><td>${esc(r.width.toFixed(1))}</td><td>${Math.round(r.cov*100)} %</td></tr>`).join("");
+  $("timetxt").textContent=`A stricter test runs over time: train only on polities Seshat already had in its 2020 release, then predict the ${m.review.n_time} polity-centuries its 2026 release added, many of them in the regions this map fills in. There the model errs by ±${m.review.gbm_time.toFixed(2)} SPC1 against ±${m.review.mean_time.toFixed(2)} for predicting the average, and a linear fit on population and area does no better than the average (±${m.review.lin2_time.toFixed(2)}). So the model has some skill beyond scale, but not much: treat modelled values as a population-based estimate on Seshat's scale with a wide range, and coded values as the data.`;
   const am=m.region_check.Americas;
   const am0=m.region_check_seshat_only&&m.region_check_seshat_only.Americas;
-  $("bias").textContent=am?`The Americas were the weakest result: held out, a model trained on Seshat alone overestimated them by ${am0?am0.bias.toFixed(1):"2"} SPC1 points. With ethnographic societies added, the bias there is ${am.bias>0?"+":""}${am.bias.toFixed(1)} and the typical error ${am.mae.toFixed(1)}, still the largest of any region.`:"";
+  $("bias").textContent=am?`The Americas are the weakest result: held out, a model trained on Seshat alone overestimated them by ${am0?am0.bias.toFixed(1):"2"} SPC1 points. With ethnographic societies added, the bias there is ${am.bias>0?"+":""}${am.bias.toFixed(1)} and the typical error ${am.mae.toFixed(1)}, still the largest of any region, and the 90 % range is the widest.`:"";
   new ResizeObserver(()=>data&&draw()).observe($("fig"));
   return go(fi);
 }).catch(err=>{console.error(err);const s=$("status");if(s)s.textContent="Could not load map data."});

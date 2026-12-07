@@ -22,6 +22,9 @@ MIN_KNOWN = 0.5   # multi-item CC counts as observed only if this share of its v
 MAX_GAP = 100     # years: a dated value further than this from the frame is treated as missing
 # Hierarchy as in Seshat's own replication code (SeshatDatasetAnalysis): mean of settlement,
 # administrative and military levels; religious level left out. Checked against its 100-year dataset.
+# Highest Hierarchy in Seshat's own replication dataset (Romanov Russia); the 1870-1900 USA codes 14.5, past the
+# range SPC1's weights were fitted on, so it is capped there (review, 2026-12-07)
+HIER_MAX = 13.333
 CC_GROUPS = {**CC_GROUPS, "Hierarchy": ["settlement_hierarchy", "administrative_level", "military_level"]}
 SCALE_VARS = CC_GROUPS["PolPop"] + CC_GROUPS["PolTerr"] + CC_GROUPS["CapPop"]
 
@@ -104,7 +107,7 @@ def main():
         D = pd.DataFrame(Z, columns=feats)[CCS]
         D[SHARE_CCS] = D[SHARE_CCS].clip(0, 1)
         D["Money"] = D["Money"].clip(0, 6)
-        D["Hierarchy"] = D["Hierarchy"].clip(lower=1)
+        D["Hierarchy"] = D["Hierarchy"].clip(1, HIER_MAX)
         D[LOG_CCS] = D[LOG_CCS].clip(lower=0)
         draws.append(D.values)
     st = np.stack(draws)

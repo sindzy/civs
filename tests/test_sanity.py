@@ -32,8 +32,15 @@ def frames(meta):
     return {f["year"]: json.loads((WEB / f"frames/{f['year']}.json").read_text()) for f in meta["frames"]}
 
 
+def need(path):
+    """Intermediate parquet files are not committed (they need HYDE): skip on a fresh clone."""
+    if not path.exists():
+        pytest.skip(f"{path.name} not built; run the pipeline first")
+    return path
+
+
 def test_panel_complete_and_in_range():
-    p = pd.read_parquet(D / "panel.parquet")
+    p = pd.read_parquet(need(D / "panel.parquet"))
     assert len(p) > 250
     for c in DIMS:
         assert p[c].notna().all(), c
@@ -53,7 +60,10 @@ def test_feature_values_ordered_and_in_range(frames):
     for y, d in frames.items():
         for f in d["features"]:
             p = f["properties"]
-            assert p["tier"] in ("T0", "T1", "T2"), (y, p["name"])
+            assert p["tier"] in ("T0", "T1", "T2", "colony"), (y, p["name"])
+            if p["tier"] == "colony":  # colonies get no score of their own (review: Bahrain at the British Empire's 5.5)
+                assert "v" not in p and p["colony_of"], (y, p["name"])
+                continue
             for c in DIMS:
                 v, lo, hi = p["v"][c], p["lo"][c], p["hi"][c]
                 assert v is not None and np.isfinite(v), (y, p["name"], c)
@@ -76,7 +86,7 @@ def test_geometry_is_valid_geojson(frames):
 def test_stateless_cells(frames):
     for y, d in frames.items():
         c = np.asarray(d["cells"], dtype=float)
-        assert c.shape[1] == 7
+        assert c.shape[1] == 8
         assert np.isfinite(c[:, :6]).all(), y
         assert (c[:, 2] >= 0).all(), y  # density
         assert ((c[:, 3] >= -9) & (c[:, 3] <= 9)).all(), y
@@ -131,10 +141,10 @@ def test_decade_frames_1700_1900(meta):
 
 def test_decade_frames_dont_change_century_model():
     """Decade frames are predicted, not trained on: unsmoothed century estimates must not depend on them."""
-    P = pd.read_parquet(D / "pred_units_all.parquet")
+    P = pd.read_parquet(need(D / "pred_units_all.parquet"))
     assert P.SPC1_unsmoothed.notna().all()
     assert set(P.year) <= set(YEARS)
-    u = pd.read_parquet(D / "units.parquet")
+    u = pd.read_parquet(need(D / "units.parquet"))
     assert set(u.year) == set(YEARS)
 
 
@@ -174,3 +184,24 @@ def test_ring_winding_for_d3():
                 for k, ring in enumerate(poly):
                     lr = LinearRing(ring)
                     assert len(ring) >= 4 and lr.is_ccw == (k > 0), (fp.name, f["properties"].get("name"), k)
+
+
+def test_validation_figures_come_from_files(meta):
+    """Figures quoted on the page are computed by the pipeline, not typed in (review)."""
+    assert {"review", "skill", "t3", "carry", "stateless_max"} <= set(meta)
+    r = meta["review"]
+    assert r["gbm_time"] < r["mean_time"], "the model must beat the average in the over-time test"
+    page = (WEB / "index.html").read_text()
+    for typed in ("0.73 SPC1", "±0.88", "r = 0.54"):
+        assert typed not in page
+
+
+def test_no_self_lag_in_time_features():
+    """A coded unit must never see its own score from another frame (review: training/prediction mismatch)."""
+    from src.model import extrapolate as X
+    T = pd.DataFrame({"unit": ["a", "a", "b"], "year": [1600, 1700, 1700], "lon": [0.0, 0.0, 30.0], "lat": [0.0, 0.0, 0.0],
+                      **{c: [1.0, 2.0, 5.0] for c in X.NB_COLS}})
+    ov = pd.DataFrame({"year": [1700], "prev_year": [1600], "unit": ["a"], "prev_unit": ["a"], "w": [1.0], "w_prev": [1.0]})
+    X.U_ALL = T
+    out = X.neighbour_feats(T[T.year == 1700], T, ov, [1600, 1700])
+    assert out.loc[out.unit == "a", "pred_SPC1"].isna().all()

@@ -15,7 +15,10 @@ raw/seshat_polaris/Equinox2020.05.2023.xlsx   same repo
 raw/seshat_equinox/Equinox_on_GitHub_June9_2022.xlsx   GitHub seshatdb/Equinox_Data
 raw/seshat_sda/*.csv, *.xlsx                  GitHub matildaperuzzo/SeshatDatasetAnalysis (test_scripts/)
 raw/naturalearth/ne_50m_land.*                naturalearth.s3.amazonaws.com
+raw/naturalearth/admin0/                      naturalearth.s3.amazonaws.com, ne_50m_admin_0_countries (outside checks)
 raw/hyde/                                     HYDE 3.3, downloaded by hand (see below)
+raw/dplace/ea/, raw/dplace/sccs/              raw.githubusercontent.com D-PLACE/dplace-dataset-ea and -sccs, main/cldf (CC BY-NC 4.0)
+raw/maddison/mpd2020_owid.csv                 Maddison Project Database 2020, via Our World in Data on GitHub (CC BY 4.0)
 ```
 
 ## HYDE 3.3 (manual download, browser only)

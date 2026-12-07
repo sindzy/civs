@@ -23,14 +23,20 @@ There are 34 frames: every 500 years to 1000 CE, every century to 1700, then eve
 ```
 pip install -r requirements.txt          # Python 3.13
 python -m src.recon.coverage             # phase 1: coverage reports
-python -m src.model.panel                # Seshat panel with imputation
-python -m src.model.units                # map units per frame (Cliopatria x HYDE)
-python -m src.model.extrapolate          # cross-validation (about 9 min)
-python -m src.model.predict_all          # T2 and T3 predictions
+python -m src.model.panel                # Seshat panel with multiple imputation (T1)
+python -m src.model.units                # map units per frame (Cliopatria x HYDE), about 2 min
+python -m src.model.ethno                # D-PLACE societies mapped onto Seshat's scale
+python -m src.model.extrapolate          # cross-validation of the T2 model (v1 inputs), about 10 min
+python -m src.model.review               # baselines and the over-time test (Equinox 2020 -> Polaris 2026), about 8 min
+python -m src.model.predict_all          # T2 and T3 predictions, ethnographic CV, carry rule, about 4 min
 python -m src.model.export_map           # web/model/frames/*.json, meta.json, land.json
-python -m pytest -q tests                # data sanity tests
+python -m src.model.outside_check        # checks against Maddison GDP and HYDE urban share
+python -m pytest -q tests                # data sanity tests (parquet-based ones skip on a fresh clone)
 (cd web/model && python -m http.server 8766) & node tests/render_check.js   # draws all frames in a browser
 ```
+
+Optional experiments behind choices in the reports: `src.model.experiments` (feature sets) and
+`src.model.ethno_experiment` (ethnographic weights).
 
 Raw data goes in `data/raw/` and is not committed. Sources and download notes are in `data/README.md`; HYDE must be downloaded by hand.
 
@@ -40,8 +46,8 @@ Raw data goes in `data/raw/` and is not committed. Sources and download notes ar
 |---|---|
 | `src/recon/` | Phase 1: coverage of Seshat, Cliopatria and HYDE |
 | `src/model/` | Panel, map units, model, ethnographic data, checks against other data, map export |
-| `data/manual/` | Hand-placed capitals for polities that have no outline in Cliopatria |
-| `reports/` | Coverage, data issues, model results, outside checks, polities left off the map |
+| `data/manual/` | Hand-placed capitals for polities with no Cliopatria outline; colonies Cliopatria draws without a parent |
+| `reports/` | Coverage, data issues, model results, review checks, outside checks, polities left off the map |
 | `web/model/` | The map page and its data |
 | `tests/` | Data sanity tests and the browser render check |
 

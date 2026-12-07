@@ -43,6 +43,50 @@ def smooth(P: pd.DataFrame, years: list) -> pd.DataFrame:
     return P
 
 
+def carry(out, T_all, years_train, max_gap=100):
+    """A modelled unit whose own outline (same Cliopatria name) is coded by Seshat within max_gap years takes
+    that coded value instead of the model's: held out on century frames, this persistence rule errs by about
+    0.6 SPC1 against 0.9 for the model, and it removes false jumps when a polity switches tier (review).
+    90 % range: the 90 % quantile of the rule's own errors on coded century pairs."""
+    TA = T_all.assign(nameset=T_all.names.str.split(";").apply(set))
+    # the rule's errors, measured where both frames are coded by different Seshat phases
+    errs = {t: [] for t in X.TARGETS}
+    TC = TA[TA.year.isin(years_train)]
+    for _, r in TC.iterrows():
+        o = TC[(TC.year != r.year) & ((TC.year - r.year).abs() <= max_gap) & (TC.seshat_id != r.seshat_id)
+               & TC.nameset.apply(lambda s_: bool(s_ & r.nameset))]
+        if len(o):
+            for t in X.TARGETS:
+                errs[t].append(abs(o[t].iloc[0] - r[t]))
+    q90 = {t: float(np.quantile(e, 0.9)) for t, e in errs.items()}
+    n_pairs = len(errs["SPC1"])
+    out["carried_from"], out["carried_year"] = None, np.nan
+    for i, r in out.iterrows():
+        nm = set(r.names.split(";"))
+        o = TA[((TA.year - r.year).abs() <= max_gap) & (TA.year != r.year) & TA.nameset.apply(lambda s_: bool(s_ & nm))]
+        if not len(o):
+            continue
+        o = o.assign(gap=(o.year - r.year).abs()).sort_values(["gap", "year"])
+        best = o[o.gap == o.gap.iloc[0]]
+        for t in X.TARGETS:
+            v = best[t].mean()
+            out.at[i, f"{t}_q50"], out.at[i, f"{t}_q05"], out.at[i, f"{t}_q95"] = v, v - q90[t], v + q90[t]
+        out.at[i, "carried_from"], out.at[i, "carried_year"] = best.seshat_id.iloc[0], best.year.iloc[0]
+        out.at[i, "model"] = "carried"
+    print(f"carried: {out.carried_from.notna().sum()} unit-frames; rule error SPC1 MAE "
+          f"{np.mean(errs['SPC1']):.2f} over {n_pairs} pairs, 90 % margin {q90['SPC1']:.2f}")
+    pd.DataFrame([{"target": t, "mae": np.mean(e), "q90": q90[t], "n": len(e)} for t, e in errs.items()]).to_csv(
+        D / "carry_validation.csv", index=False)
+    return out
+
+
+def region_margins(cv, t, global_q, regions, min_n=10):
+    """Conformal margin per region (Mondrian): the global margin held on average but not in every region
+    (Americas 42 %, review 2026-12-07), so each region with enough held-out units gets the larger of the two."""
+    per = {r: X.conformal_q(g, t) for r, g in cv.groupby("region") if len(g) >= min_n}
+    return np.array([max(global_q, per.get(r, global_q)) for r in regions])
+
+
 def main():
     panel = pd.read_parquet(D / "panel.parquet")
     U = pd.read_parquet(D / "units.parquet")
@@ -64,8 +108,9 @@ def main():
     tu = X.neighbour_feats(tu, T_all, overlaps, years)
     P = X.fit_predict(Tf, tu, X.V1, X.TARGETS, weight=Tf.wt)
     for t in X.TARGETS:
-        P[f"{t}_q05"] -= cq[t]
-        P[f"{t}_q95"] += cq[t]
+        m = region_margins(cv_r, t, cq[t], tu.region)
+        P[f"{t}_q05"] -= m
+        P[f"{t}_q95"] += m
     out = tu.join(P)
     out["model"] = "seshat"
 
@@ -76,11 +121,16 @@ def main():
     wTR = pd.concat([Tf.wt, W_T2 * (0.5 + Rf.share_coded)], ignore_index=True).values
     am = tu.region.isin(ETHNO_REGIONS)
     Pe = X.fit_predict(TR, tu[am], X.V1, X.TARGETS, weight=wTR)
-    cv_e = pd.read_csv(D / "ethno_cv_all_w.25.csv")
+    # held-out (leave-region-out) predictions of this model, for its margins and the region check on the map.
+    # Caveat: weight 0.25 was chosen on these same held-out Americas units (see reports/review.md)
+    cv_e, _ = run(T, R, X.V1, "SPC1", "region", "ethno-region", W_T2, overlaps, years)
+    cv_e[["unit", "year", "region", "SPC1", "SPC1_q05", "SPC1_q50", "SPC1_q95"]].to_csv(D / "ethno_cv_all_w.25.csv", index=False)
     cq_e = {**cq, "SPC1": X.conformal_q(cv_e, "SPC1")}
     for t in X.TARGETS:
-        Pe[f"{t}_q05"] -= cq_e[t]
-        Pe[f"{t}_q95"] += cq_e[t]
+        cvt = cv_e if t == "SPC1" else cv_r
+        m = region_margins(cvt, t, cq_e[t], tu[am].region)
+        Pe[f"{t}_q05"] -= m
+        Pe[f"{t}_q95"] += m
     out.loc[am, Pe.columns] = Pe
     out.loc[am, "model"] = "seshat+ethnography"
     reg = pd.get_dummies(pd.concat([Tf.region, tu.region]), prefix="reg").astype(float)
@@ -92,6 +142,7 @@ def main():
                                             weight=Tf_a.wt)["SPC1_q50"]
     out["SPC1_unsmoothed"] = out.SPC1_q50
     out = smooth(out, years)
+    out = carry(out, T_all, YEARS_TRAIN)
     # training range check: a unit far outside the data the model learned from gets a flag
     lo, hi = Tf[["log_pop", "log_area", "log_density"]].quantile(0.02), Tf[["log_pop", "log_area", "log_density"]].quantile(0.98)
     out["outside_training"] = ((out[lo.index] < lo) | (out[hi.index] > hi)).any(axis=1)
@@ -133,6 +184,8 @@ def cells_t3(T, T_all, R, U, overlaps, years):
        "outside_training"]].to_parquet(D / "pred_cells_all.parquet")
     e = cve.SPC1_q50 - cve.SPC1
     cov = ((cve.SPC1 >= cve.SPC1_q05 - cq3) & (cve.SPC1 <= cve.SPC1_q95 + cq3)).mean()
+    pd.DataFrame([{"mae": e.abs().mean(), "baseline": (cve.SPC1 - cve.SPC1.mean()).abs().mean(), "bias": e.mean(),
+                   "margin": cq3, "coverage": cov, "n": len(cve)}]).to_csv(D / "t3_validation.csv", index=False)
     print(f"T3 held-out ethnography: MAE {e.abs().mean():.2f}, bias {e.mean():+.2f}, margin {cq3:.2f}, coverage {cov:.2f}")
     print(C.groupby("year").SPC1_q50.describe()[["count", "mean", "min", "max"]].round(2).to_string())
 
