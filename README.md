@@ -45,6 +45,10 @@ Raw data goes in `data/raw/` and is not committed. Sources and download notes ar
 | `web/model/` | The map page and its data |
 | `tests/` | Data sanity tests and the browser render check |
 
+## Licence
+
+This repository (code, derived data and the map) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); see `LICENSE`. You may share and adapt it for non-commercial purposes, with credit, under the same licence. Seshat and D-PLACE data are non-commercial, and Seshat's licence is share-alike, which is why this licence was chosen.
+
 ## Data sources and licences
 
 The map and the derived data in this repository build on the sources below. Seshat data is share-alike and non-commercial, so derived data from it must be shared under the same terms (CC BY-NC-SA 4.0).
