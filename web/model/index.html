@@ -87,7 +87,7 @@ table.v td:first-child,table.v th:first-child{text-align:left}
 <div class="time">
   <button id="play" aria-pressed="false" aria-label="Play through time">▶ Play</button>
   <span class="yr" id="yr" aria-live="polite">1700 CE</span>
-  <div class="sl"><input type="range" id="slider" min="0" max="15" step="1" value="13" aria-label="Time frame"><div class="tk" id="tk"></div></div>
+  <div class="sl"><input type="range" id="slider" min="0" max="33" step="1" value="13" aria-label="Time frame"><div class="tk" id="tk"></div></div>
   <p class="fr" id="fr"></p>
 </div>
 <div class="main">
@@ -123,7 +123,7 @@ table.v td:first-child,table.v th:first-child{text-align:left}
     <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.54 with total GDP, Maddison Project 2020) and how urban its people are (r = 0.31 with HYDE urban share, coded states). It barely tracks wealth per head (r = 0.12): before 1800 the richest places per head, such as the Low Countries and Italy, were small polities, and SPC1 rewards scale. Read it as a measure of how large and organised a society is, not how prosperous.</p></div>
   <div><h2>Method in brief</h2>
     <p>Gradient-boosted quantile regression, one model per measure, trained on every Seshat-coded polity in all 16 frames (2000 BCE to 1900 CE). Inputs: polygon area, HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. The 90 % ranges are widened so that 90 % of held-out values fall inside them, for whole held-out regions.</p>
-    <p>Modelled states are smoothed over time: where the same polygon exists in neighbouring frames up to 200 years apart, its estimate is averaged with them (weights ¼, ½, ¼). This changes SPC1 by 0.1 on average. Frames are uneven: every 500 years before 1000 CE, then every century. The 1500 BCE and 500 BCE population layers are interpolated by HYDE.</p>
+    <p>Modelled states are smoothed over time: where the same polygon exists in neighbouring frames up to 200 years apart, its estimate is averaged with them (weights ¼, ½, ¼). This changes SPC1 by 0.1 on average. Frames are uneven: every 500 years before 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only; decade frames are predicted with it, using HYDE's decadal population and Cliopatria's borders for that year. Seshat codes most values once per polity, so coded scores change only when a polity begins or ends. The 1500 BCE and 500 BCE population layers are interpolated by HYDE.</p>
     <p>Land with no state polygon gets a rough SPC1 estimate per 2° cell, from local population density and nearby states. It is trained on ethnographic societies (mostly described 1850 to 1950) and assumes the link between density and complexity held earlier too. On held-out regions its typical error is 1.3 points; guessing the average gives 1.4. Treat it as "small-scale society" versus "chiefdom-like", not as a precise score. Other measures show population density there instead.</p>
     <p>Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on 23 societies that both sources describe. The two still differ by about 1.2 SPC1 points for the same society.</p></div>
   <div><h2>Credits</h2>
@@ -250,14 +250,17 @@ function frameText(){const f=meta.frames[fi],t=f.tiers;
   $("fr").innerHTML=`${t.T0} coded, ${t.T1} partly imputed, ${t.T2} modelled states. `+(f.equinox_r!=null?`Coded SPC1 agrees with Seshat's published scores at r = ${f.equinox_r} (${f.equinox_n} states).`:"No published Seshat scores to compare at this date.")}
 function go(i){fi=i;$("slider").value=i;frameText();$("status")&&($("status").textContent="Loading "+yl(meta.frames[i].year)+"…");
   return load(i).then(d=>{if(fi!==i)return;data=d;const s=$("status");if(s)s.remove();draw();if(i+1<meta.frames.length)load(i+1)})}
-function stop(){clearInterval(timer);timer=null;$("play").textContent="▶ Play";$("play").setAttribute("aria-pressed","false")}
+function stop(){clearTimeout(timer);timer=null;$("play").textContent="▶ Play";$("play").setAttribute("aria-pressed","false")}
 $("play").onclick=()=>{if(timer)return stop();$("play").textContent="❚❚ Pause";$("play").setAttribute("aria-pressed","true");
-  if(fi===meta.frames.length-1)go(0);timer=setInterval(()=>{if(fi>=meta.frames.length-1)return stop();go(fi+1)},1600)};
+  if(fi===meta.frames.length-1)go(0);
+  const step=()=>{if(fi>=meta.frames.length-1)return stop();const gap=meta.frames[fi+1].year-meta.frames[fi].year;
+    timer=setTimeout(()=>{if(!timer)return;go(fi+1).then(step)},gap>=100?1600:700)};step()};
 $("slider").oninput=e=>{stop();go(+e.target.value)};
 Promise.all([fetch("meta.json").then(r=>r.json()),fetch("land.json").then(r=>r.json())]).then(([m,l])=>{
   meta=m;land=l;
   const n=m.frames.length;$("slider").max=n-1;
-  $("tk").innerHTML=m.frames.map((f,i)=>[0,4,6,9,12,15].includes(i)?`<span class="${[4,9,12].includes(i)?"opt":""}" style="left:${i/(n-1)*100}%">${esc(yl(f.year))}</span>`:"").join("");
+  const TK=[-2000,1,1000,1500,1700,1800,1900],OPT=[1,1500,1800];  // from 1700 the frames are 10 years apart
+  $("tk").innerHTML=m.frames.map((f,i)=>TK.includes(f.year)?`<span class="${OPT.includes(f.year)?"opt":""}" style="left:${i/(n-1)*100}%">${esc(yl(f.year))}</span>`:"").join("");
   const v=m.validation,lr=v["leave-region-out"],ln=v["leave-NGA-out (10-fold)"];
   $("mae").textContent=`±${lr.mae.toFixed(2)} SPC1`;
   const rs=m.frames.filter(f=>f.equinox_r!=null).map(f=>f.equinox_r);
