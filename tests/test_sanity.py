@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 from src.proto.build_slice import CCS, SHARE_CCS
-from src.recon.coverage import YEARS
+from src.recon.coverage import ALL_YEARS as YEARS
 
 ROOT = Path(__file__).resolve().parents[1]
 D, WEB = ROOT / "data/interim/model", ROOT / "web/model"
@@ -122,3 +122,17 @@ def test_page_has_no_red_green_palette():
     assert "interpolateCividis" in html
     for bad in ("interpolateRdYlGn", "interpolateRdBu", "interpolateSpectral", "interpolateTurbo", "schemeRdYlGn"):
         assert bad not in html
+
+
+def test_decade_frames_1700_1900(meta):
+    ys = [f["year"] for f in meta["frames"] if 1700 <= f["year"] <= 1900]
+    assert ys == list(range(1700, 1901, 10))
+
+
+def test_decade_frames_dont_change_century_model():
+    """Decade frames are predicted, not trained on: unsmoothed century estimates must not depend on them."""
+    P = pd.read_parquet(D / "pred_units_all.parquet")
+    assert P.SPC1_unsmoothed.notna().all()
+    assert set(P.year) <= set(YEARS)
+    u = pd.read_parquet(D / "units.parquet")
+    assert set(u.year) == set(YEARS)

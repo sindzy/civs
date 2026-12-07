@@ -13,7 +13,7 @@ from sklearn.impute import IterativeImputer
 from sklearn.linear_model import BayesianRidge
 
 from src.proto.build_slice import CCS, LOG_CCS, SHARE_CCS, CC_GROUPS, decode, spc1
-from src.recon.coverage import YEARS
+from src.recon.coverage import ALL_YEARS, YEARS
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW, OUT = ROOT / "data/raw", ROOT / "data/interim/model"
@@ -81,7 +81,7 @@ def main():
     sc = sc[~sc.impossible]
     by_pol = dict(tuple(sc.groupby("polity_id")))
     rows = []
-    for y in YEARS:
+    for y in ALL_YEARS:
         alive = pol[(pol.start_year <= y) & (pol.end_year >= y)].index
         for pid in alive:
             if pid not in by_pol:
@@ -96,7 +96,12 @@ def main():
     draws = []
     for s in range(N_DRAWS):
         imp = IterativeImputer(estimator=BayesianRidge(), sample_posterior=True, max_iter=15, random_state=s)
-        D = pd.DataFrame(imp.fit_transform(P[feats]), columns=feats)[CCS]
+        cent = P.year.isin(YEARS).values  # fit on the century frames only, so decade frames don't reweight it
+        Z = np.empty((len(P), len(feats)))
+        Z[cent] = imp.fit_transform(P.loc[cent, feats])
+        if (~cent).any():
+            Z[~cent] = imp.transform(P.loc[~cent, feats])
+        D = pd.DataFrame(Z, columns=feats)[CCS]
         D[SHARE_CCS] = D[SHARE_CCS].clip(0, 1)
         D["Money"] = D["Money"].clip(0, 6)
         D["Hierarchy"] = D["Hierarchy"].clip(lower=1)

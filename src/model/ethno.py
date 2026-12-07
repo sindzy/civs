@@ -27,6 +27,7 @@ from sklearn.linear_model import BayesianRidge
 
 from src.model.units import LAT, LON, PIX_KM2, macro_region
 from src.proto.build_slice import CCS, LOG_CCS, SHARE_CCS, spc1
+from src.recon.coverage import YEARS
 from src.recon.hyde_coverage import grid_for
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -159,6 +160,7 @@ def calibrate(E: pd.DataFrame, panel: pd.DataFrame) -> pd.DataFrame:
 
 def main():
     panel = pd.read_parquet(D / "panel.parquet")
+    panel = panel[panel.year.isin(YEARS)]  # decade frames would repeat the same polities
     E = load()
     E = E.join(box_features(E))
     E["region"] = [macro_region(lo, la) for lo, la in zip(E.lon, E.lat)]

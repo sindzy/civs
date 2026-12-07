@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from src.recon.coverage import YEARS as YEARS_TRAIN
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import QuantileRegressor
@@ -50,6 +52,8 @@ def main():
     years = sorted(U.year.unique())
     tgt = panel[["polity_id", "year", "homeNGA", "share_coded"] + X.TARGETS]
     T = U[U.coded].merge(tgt, left_on=["seshat_id", "year"], right_on=["polity_id", "year"]).reset_index(drop=True)
+    T_all = T.copy()  # coded units in every frame: known neighbours
+    T = T[T.year.isin(YEARS_TRAIN)].reset_index(drop=True)  # train on century frames only
     T["wt"] = 0.5 + T.share_coded
     schemes = {"region": [(T.index[T.region != r], T.index[T.region == r]) for r in sorted(T.region.unique())],
                "nga": [(T.index[a], T.index[b]) for a, b in

@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+from src.recon.coverage import YEARS as YEARS_TRAIN
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GroupKFold
 
@@ -79,16 +81,23 @@ def neighbour_feats(rows: pd.DataFrame, known: pd.DataFrame, overlaps: pd.DataFr
         i = yi[y]
         if "unit" not in grp or grp.unit.isna().all():
             continue
+        has_py = "prev_year" in overlaps.columns
+        cent = sorted(overlaps.prev_year.dropna().unique()) if has_py else years
+        nxt = [c for c in cent if c > y] + ([years[i + 1]] if (not has_py and i + 1 < len(years)) else [])
         for kind, other, key, wcol in (("pred", years[i - 1] if i else None, "prev_unit", "w"),
-                                       ("succ", years[i + 1] if i + 1 < len(years) else None, "unit", "w_prev")):
+                                       ("succ", nxt[0] if nxt else None, "unit", "w_prev")):
             if other is None:
                 continue
             if kind == "pred":
                 ov = overlaps[(overlaps.year == y) & overlaps.unit.isin(grp.unit)].rename(columns={"unit": "me", "prev_unit": "nb"})
+                oy = ov.prev_year.values if has_py else np.full(len(ov), other)
             else:
                 ov = overlaps[(overlaps.year == other) & overlaps.prev_unit.isin(grp.unit)].rename(columns={"prev_unit": "me", "unit": "nb"})
+                if has_py:
+                    ov = ov[ov.prev_year == y]
+                oy = np.full(len(ov), other)
             ov = ov.assign(w=ov[wcol])
-            idx = pd.MultiIndex.from_arrays([np.full(len(ov), other), ov.nb.values])
+            idx = pd.MultiIndex.from_arrays([oy, ov.nb.values])
             vals = kv.reindex(idx)
             ov = pd.concat([ov.reset_index(drop=True), vals.reset_index(drop=True)], axis=1).dropna(subset=["SPC1"])
             if not len(ov):
@@ -172,6 +181,8 @@ def main(year: int):
     else:
         feats_main = BASE
     T = U[U.coded].merge(tgt, left_on=["seshat_id", "year"], right_on=["polity_id", "year"])
+    T_all = T.copy()  # coded units in every frame: known neighbours
+    T = T[T.year.isin(YEARS_TRAIN)].reset_index(drop=True)  # train on century frames only
     T = T.reset_index(drop=True)
     T["wt"] = 0.5 + T.share_coded  # thinly coded (mostly imputed) targets count less
     print("training units", len(T), T.region.value_counts().to_dict())

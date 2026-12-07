@@ -18,7 +18,8 @@ import numpy as np
 import pandas as pd
 
 from src.proto.build_slice import CCS
-from src.recon.coverage import YEARS
+from src.recon.coverage import ALL_YEARS as YEARS
+from src.recon.coverage import YEARS as CENTURY
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW, D = ROOT / "data/raw", ROOT / "data/interim/model"
@@ -78,16 +79,17 @@ def gdp_check(panel, U, P):
     m = pd.read_csv(RAW / "maddison/mpd2020_owid.csv").dropna(subset=["GDP per capita"])
     c, look = countries()
     rows = []
-    for y in [y for y in YEARS if y in set(m.Year)]:
+    for y in [y for y in CENTURY if y in set(m.Year)]:  # decade frames would repeat the same polities
         g = scored_units(y, panel, P)
         u = U[U.year == y].set_index("unit")
         g["dens"] = g.unit.map(u["pop"] / u.area_km2)
         g = g.to_crs(EQUAL_AREA)
+        g["geometry"] = g.geometry.make_valid()
         for _, r in m[m.Year == y].iterrows():
             geom = country_geom(r.Entity, c, look)
             if geom is None:
                 continue
-            cg = gpd.GeoSeries([geom], crs=4326).to_crs(EQUAL_AREA).iloc[0]
+            cg = gpd.GeoSeries([geom], crs=4326).to_crs(EQUAL_AREA).make_valid().iloc[0]
             hit = g[g.intersects(cg)].copy()
             if not len(hit):
                 continue
@@ -137,7 +139,7 @@ def main():
 
     # urbanisation, coded states only
     T = U[U.coded].merge(panel[["polity_id", "year", "SPC1"]], left_on=["seshat_id", "year"], right_on=["polity_id", "year"])
-    T = T[T["pop"] > 0]
+    T = T[(T["pop"] > 0) & T.year.isin(CENTURY)]
     T["log_urban_share"] = np.log10(T.urban_share.clip(lower=1e-3))
     Uo = T.groupby("year").apply(lambda g: pd.Series({"n": len(g), "r": r_n(g, "SPC1", "log_urban_share")[0]}), include_groups=False)
     Uo.to_csv(D / "outside_urban.csv")

@@ -15,7 +15,7 @@ from rasterio.transform import from_origin
 from shapely import make_valid
 from shapely.geometry import box
 
-from src.recon.coverage import YEARS
+from src.recon.coverage import ALL_YEARS, YEARS
 from src.recon.hyde_coverage import grid_for
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +23,7 @@ RAW, OUT = ROOT / "data/raw", ROOT / "data/interim/model"
 SHAPE, RES = (2160, 4320), 1 / 12
 TRANSFORM = from_origin(-180, 90, RES, RES)
 CELL = 2.0  # degrees, stateless-land grid
-CELL_YEARS = YEARS
+CELL_YEARS = ALL_YEARS
 LAT = 90 - (np.arange(SHAPE[0]) + 0.5) * RES
 LON = -180 + (np.arange(SHAPE[1]) + 0.5) * RES
 PIX_KM2 = (111.32 * RES) ** 2 * np.cos(np.radians(LAT))[:, None] * np.ones(SHAPE[1])[None, :]
@@ -114,7 +114,7 @@ def main():
 
     unit_rows, overlap_rows, cell_rows = [], [], []
     prev_grid, prev_units = None, None
-    for y in YEARS:
+    for y in ALL_YEARS:
         act = active_polygons(clio, ids_by_year, y)
         units = sorted(act.unit.unique(), key=lambda u: -act[act.unit == u].Area.sum())
         uidx = {u: i + 1 for i, u in enumerate(units)}
@@ -192,9 +192,10 @@ def main():
             wts = np.bincount(np.unique(key, return_inverse=True)[1], weights=(pop[both] + 1e-3 * PIX_KM2[both]))
             for k, wt in zip(np.unique(key), wts):
                 cur, prv = divmod(int(k), 100000)
-                overlap_rows.append({"year": y, "unit": units[cur - 1], "prev_unit": prev_units[prv - 1],
+                overlap_rows.append({"year": y, "prev_year": prev_year, "unit": units[cur - 1], "prev_unit": prev_units[prv - 1],
                                      "w": wt / max(s_w[cur], 1e-9), "w_prev": wt / max(prev_s_w[prv], 1e-9)})
-        prev_grid, prev_units, prev_s_w = grid, units, s_w
+        if y in YEARS:  # "previous frame" always means the previous century frame, also for decade frames
+            prev_grid, prev_units, prev_s_w, prev_year = grid, units, s_w, y
         print(y, len(units), "coded", sum(not u.startswith("clio:") for u in units))
 
     U = pd.DataFrame(unit_rows)

@@ -18,6 +18,9 @@ from shapely.geometry import box
 ROOT = Path(__file__).resolve().parents[2]
 RAW, INTERIM = ROOT / "data/raw", ROOT / "data/interim"
 YEARS = [-2000, -1500, -1000, -500, 1, 500, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900]
+# Decade frames for 1700-1900 (HYDE is decadal from 1700). The model is trained on YEARS only; these are predicted.
+FINE_YEARS = [y for y in range(1710, 1900, 10) if y not in YEARS]
+ALL_YEARS = sorted(YEARS + FINE_YEARS)
 EQUAL_AREA = "EPSG:6933"  # same CRS Cliopatria uses for its Area field
 T0_MIN_COVERAGE = 0.7  # provisional: mean share of known constituent variables across the 9 CCs
 

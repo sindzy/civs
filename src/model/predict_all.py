@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.recon.coverage import YEARS as YEARS_TRAIN
+
 import src.model.extrapolate as X
 from src.model.ethno_experiment import T3_FEATS, ethno_rows, run
 
@@ -50,14 +52,16 @@ def main():
     years = sorted(U.year.unique())
     tgt = panel[["polity_id", "year", "homeNGA", "share_coded"] + X.TARGETS]
     T = U[U.coded].merge(tgt, left_on=["seshat_id", "year"], right_on=["polity_id", "year"]).reset_index(drop=True)
+    T_all = T.copy()  # coded units in every frame: known neighbours
+    T = T[T.year.isin(YEARS_TRAIN)].reset_index(drop=True)  # train on century frames only
     T["wt"] = 0.5 + T.share_coded
     cv_r = pd.read_csv(D / "cv_region_predictions.csv")
     cq = {t: X.conformal_q(cv_r, t) for t in X.TARGETS}
 
-    Tf = X.neighbour_feats(T, T, overlaps, years)
-    coded_keys = set(zip(T.unit, T.year))
+    Tf = X.neighbour_feats(T, T_all, overlaps, years)
+    coded_keys = set(zip(T_all.unit, T_all.year))
     tu = U[[(u, y) not in coded_keys for u, y in zip(U.unit, U.year)]].copy()
-    tu = X.neighbour_feats(tu, T, overlaps, years)
+    tu = X.neighbour_feats(tu, T_all, overlaps, years)
     P = X.fit_predict(Tf, tu, X.V1, X.TARGETS, weight=Tf.wt)
     for t in X.TARGETS:
         P[f"{t}_q05"] -= cq[t]
@@ -67,7 +71,7 @@ def main():
 
     # Americas: same model, trained on Seshat units + ethnographic societies (D-PLACE)
     R = ethno_rows(T.columns, float(T.duration.median()))
-    Rf = X.neighbour_feats(R, T, overlaps, years)
+    Rf = X.neighbour_feats(R, T_all, overlaps, years)
     TR = pd.concat([Tf, Rf], ignore_index=True)
     wTR = pd.concat([Tf.wt, W_T2 * (0.5 + Rf.share_coded)], ignore_index=True).values
     am = tu.region.isin(ETHNO_REGIONS)
@@ -93,7 +97,7 @@ def main():
     out["outside_training"] = ((out[lo.index] < lo) | (out[hi.index] > hi)).any(axis=1)
     out.loc[am, "SPC1_with_region"] = np.nan  # the region ablation belongs to the Seshat-only model
     out.to_parquet(D / "pred_units_all.parquet")
-    cells_t3(T, R, U, overlaps, years)
+    cells_t3(T, T_all, R, U, overlaps, years)
 
     s = out.groupby("year").agg(units=("unit", "size"), mean_SPC1=("SPC1_q50", "mean"),
                                 mean_abs_smooth=("SPC1_smooth_delta", lambda v: v.abs().mean()),
@@ -106,19 +110,19 @@ def main():
     print(s.round(2).to_string())
 
 
-def cells_t3(T, R, U, overlaps, years):
+def cells_t3(T, T_all, R, U, overlaps, years):
     """T3: SPC1 for 2-degree stateless cells from density and neighbouring states, trained on Seshat units +
     ethnographic societies. 90 % range widened so 90 % of held-out ethnographic societies fall inside."""
     _, cve = run(T, R, T3_FEATS, "SPC1", "region", "ethno-strict", W_T3, overlaps, years)
     cve = cve.dropna(subset=["SPC1_q50"])  # Oceania has no Seshat units, so its societies are never held out
     cq3 = X.conformal_q(cve, "SPC1")
-    Tf = X.neighbour_feats(T, T, overlaps, years)
-    Rf = X.neighbour_feats(R, T, overlaps, years)
+    Tf = X.neighbour_feats(T, T_all, overlaps, years)
+    Rf = X.neighbour_feats(R, T_all, overlaps, years)
     TR = pd.concat([Tf, Rf], ignore_index=True)
     w = pd.concat([Tf.wt, W_T3 * (0.5 + Rf.share_coded)], ignore_index=True).values
     C = pd.read_parquet(D / "cells.parquet")
     C["unit"] = None
-    C = X.neighbour_feats(C, T, overlaps, years)
+    C = X.neighbour_feats(C, T_all, overlaps, years)
     P = X.fit_predict(TR, C, T3_FEATS, ["SPC1"], weight=w)
     P["SPC1_q05"] -= cq3
     P["SPC1_q95"] += cq3

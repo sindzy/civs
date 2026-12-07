@@ -12,7 +12,7 @@ import pandas as pd
 from shapely.geometry import box, mapping
 
 from src.proto.build_slice import CCS, check_equinox, d3_ready, rounded
-from src.recon.coverage import YEARS, seshat_cc_coverage
+from src.recon.coverage import ALL_YEARS as YEARS, seshat_cc_coverage
 
 ROOT = Path(__file__).resolve().parents[2]
 D, RAW, OUT = ROOT / "data/interim/model", ROOT / "data/raw", ROOT / "web/model"
