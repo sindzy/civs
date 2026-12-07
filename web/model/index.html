@@ -5,132 +5,213 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social complexity, 2000 BCE to 1900 CE: estimates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a research atlas plate: calm, exact, every value says where it came from.
-   IDEA: a printed historical atlas page, one plate per frame on a time slider, with a ruled key and a register of states.
-   PICTURE: the world in Equal Earth; one blue ramp for complexity, texture for how each value was obtained.
-   COLOUR and TYPE: paper white / night ink, cividis sequential gradient (colourblind-safe), grey ramp for stateless population; Inter Tight + Inter.
-   LAYOUT: title and controls on top, map wide, key and register beside it, method notes below. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#e9eaec);--mute:light-dark(#5d636c,#a3a9b2);
---rule:light-dark(#d9dce1,#30343a);--sea:light-dark(#eef3f8,#182029);--land:light-dark(#e6e3dc,#34332f);--edge:light-dark(#ffffff,#121417);
---uncoded:light-dark(#5d636c,#b5bac2);--panel:light-dark(#f6f7f9,#1a1d21);--acc:#1b64be}
+/* VOICE work: a scholarly atlas plate with its full apparatus, calm and exact.
+   IDEA a journal figure: one plate, a caption, numbered notes that open on demand, and a reference list.
+   PICTURE the world map in Equal Earth, full width, with its key and a register of states beside it.
+   COLOUR white paper and near-black ink; cividis for the data only; cividis navy #00224e as the one interface accent.
+   TYPE Source Serif 4 for title and prose, Instrument Sans for controls, key, numbers and tooltips.
+   LAYOUT laptop: title and intro left, controls right; time bar; map with key panel; notes in two columns; sources across the foot. Phone: stacked in that order. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#16191d,#e8e9eb);--mute:light-dark(#575d66,#a4aab2);
+--rule:light-dark(#dcdfe3,#2e3237);--sea:light-dark(#eef2f6,#172029);--land:light-dark(#e4e2dc,#33322e);--edge:light-dark(#ffffff,#111315);
+--uncoded:light-dark(#575d66,#b5bac2);--panel:light-dark(#f7f8f9,#181b1e);--acc:light-dark(#00224e,#9fb6d9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1{font:700 clamp(28px,4vw,42px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
-h2{font:600 18px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
-.top{padding:22px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
-.sub{color:var(--mute);margin:0;max-width:70ch}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
-.ctl div{display:flex;flex-direction:column;gap:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+.ui,label,select,button,.time,aside,.tip,.cap,summary,table.v{font-family:"Instrument Sans",system-ui,sans-serif}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1400px}
+h1{font:700 clamp(30px,4.2vw,46px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:600 26px/1.2 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0 0 14px}
+a{color:var(--acc);text-underline-offset:2px}
+header{padding-top:28px;padding-bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.lede{margin:0;max-width:68ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;justify-content:flex-end}
+.ctl div{display:flex;flex-direction:column;gap:3px}
 label{font-size:13px;color:var(--mute)}
-select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
-select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;border-top:1px solid var(--rule)}
-.fig{position:relative;min-height:340px;height:min(66vh,660px);background:var(--sea)}
+select{font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.time{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:10px;border-top:1px solid var(--rule)}
+.time button{min-width:44px;height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font:600 15px "Instrument Sans",sans-serif;cursor:pointer;padding:0 14px}
+.time button:hover,.zoom button:hover{border-color:var(--acc)}
+.yr{font:600 28px/1 "Source Serif 4",Georgia,serif;min-width:5.4em;font-variant-numeric:tabular-nums}
+.sl{flex:1 1 380px;display:flex;flex-direction:column;gap:2px}
+.sl input{width:100%;accent-color:var(--acc);height:28px;margin:0}
+.sl .tk{position:relative;height:16px;font-size:13px;color:var(--mute)}
+.sl .tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sl .tk span:first-child{transform:none}.sl .tk span:last-child{transform:translateX(-100%)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig{position:relative;min-height:340px;height:min(68vh,680px);background:var(--sea)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-aside{padding:18px 20px;border-left:1px solid var(--rule);background:var(--panel);max-height:min(66vh,660px);overflow:auto}
-.key{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
-.ramp{height:12px;border-radius:3px}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:4px}
-.sw{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+aside{padding:18px 20px;border-left:1px solid var(--rule);background:var(--panel);max-height:min(68vh,680px);overflow:auto;font-size:14px}
+aside h3{font:600 15px/1.3 "Instrument Sans",sans-serif;margin:0 0 8px}
+.key{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.ramp{height:12px;border-radius:2px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:9px;align-items:center;font-size:13px;line-height:1.35}
 .sw svg{flex:none}.sw[hidden]{display:none}
-.reg{display:flex;flex-direction:column;gap:2px}
+sup a{text-decoration:none;font-weight:600;padding:0 1px}
+.reg{display:flex;flex-direction:column;gap:1px}
 .row{display:grid;grid-template-columns:9em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;padding:2px 0}
 .row b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row b small{color:var(--mute);font-weight:400}
 .trk{position:relative;height:14px}
 .trk i{position:absolute;top:6px;height:2px;background:var(--mute);opacity:.55}
 .trk u{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
-.trk u.t1{background:#6aabf1}.trk u.t2{background:var(--panel);border:2px solid var(--acc)}
+.trk u.t1{background:color-mix(in srgb,var(--acc) 45%,var(--panel))}.trk u.t2{background:var(--panel);border:2px solid var(--acc)}
 .row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 4px 18px #0002;max-width:300px;display:none;z-index:2}
+.regnote{color:var(--mute);font-size:13px;margin:0 0 8px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 2px 10px #0002;max-width:300px;display:none;z-index:2}
 .tip strong{font-size:15px;display:block}.tip .m{color:var(--mute)}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px 36px;padding:24px max(4vw,16px) 36px;border-top:1px solid var(--rule)}
-.notes p{margin:0 0 8px;font-size:15px;max-width:70ch}
-.big{font:700 30px/1.1 "Inter Tight",sans-serif;color:var(--acc)}
+.warn{color:light-dark(#8a4200,#f0a860)}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
-.zoom button{width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
-#status{position:absolute;left:16px;top:12px;font-size:14px;color:var(--mute)}
-table.v{border-collapse:collapse;font-size:14px;width:100%}table.v td,table.v th{padding:4px 6px;border-bottom:1px solid var(--rule);text-align:right}
-table.v td:first-child,table.v th:first-child{text-align:left}
-.time{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px max(4vw,16px);border-top:1px solid var(--rule)}
-.time button{min-width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0 14px}
-.yr{font:700 26px/1 "Inter Tight",sans-serif;min-width:5.2em;font-variant-numeric:tabular-nums}
-.sl{flex:1 1 380px;display:flex;flex-direction:column;gap:2px}
-.sl input{width:100%;accent-color:var(--acc);height:28px;margin:0}
-.sl .tk{position:relative;height:16px;font-size:12px;color:var(--mute)}
-.sl .tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.sl .tk span:first-child{transform:none}.sl .tk span:last-child{transform:translateX(-100%)}
-@media(max-width:600px){.sl .tk span.opt{display:none}}
-.fr{font-size:13px;color:var(--mute);flex:1 1 100%}
-.warn{color:light-dark(#9a4a00,#f0a860)}
-@media(max-width:960px){.main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--rule);max-height:none}}
-@media(max-width:600px){.fig{height:52vh}.row{grid-template-columns:7.5em minmax(0,1fr) 3.2em}}
+.zoom button{width:44px;height:44px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+#status{position:absolute;left:16px;top:12px;font:14px "Instrument Sans",sans-serif;color:var(--mute)}
+.cap{padding-block:12px 0;margin:0;font-size:14px;color:var(--mute);max-width:calc(110ch + 8vw)}
+.cap b{color:var(--ink);font-weight:600}
+.notes{padding-block:44px 20px}
+.nl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}
+details{border-top:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr) auto 1.2em;gap:6px 10px;align-items:baseline;padding:13px 0;font-size:16px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary .n{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+summary .f{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+summary::after{content:"+";grid-column:4;grid-row:1;text-align:right;color:var(--mute);font-size:18px;line-height:1}
+details[open] summary::after{content:"−"}
+details .b{padding:0 0 16px 2em;font-size:16px}
+details .b p{margin:0 0 10px;max-width:68ch}
+details:target summary,details.hl summary{color:var(--acc)}
+.scroll{overflow-x:auto}
+table.v{border-collapse:collapse;font-size:14px;width:100%;max-width:520px;font-variant-numeric:tabular-nums}
+table.v td,table.v th{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+table.v td:first-child,table.v th:first-child{text-align:left;padding-left:0}
+table.v th{font-weight:500;color:var(--mute)}
+.src{padding-block:40px 56px;background:var(--panel);border-top:1px solid var(--rule)}
+.src h2{font-size:34px}
+.src .lead{max-width:68ch;margin:0 0 26px}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.refs h3{font:600 15px/1.3 "Instrument Sans",sans-serif;margin:18px 0 8px;color:var(--acc)}
+.refs ol{list-style:none;margin:0;padding:0}
+.refs li{padding:0 0 12px 1.4em;text-indent:-1.4em;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.refs .lic{font:13px "Instrument Sans",sans-serif;color:var(--mute);white-space:nowrap}
+.colophon{margin-top:26px;padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--mute);max-width:90ch}
+@media(max-width:1000px){header{grid-template-columns:1fr}.ctl{justify-content:flex-start}.main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--rule);max-height:none}.reg{max-height:340px;overflow:auto}}
+@media(max-width:760px){.nl,.refs{grid-template-columns:1fr}}
+@media(max-width:600px){.fig{min-height:0;height:calc(62vw + 40px)}.row{grid-template-columns:7.5em minmax(0,1fr) 3.2em}.sl .tk span.opt{display:none}summary .f{display:none}details .b{padding-left:0}.yr{font-size:24px}}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="band">
   <div>
-    <h1>Social complexity, 2000 BCE to 1900 CE, with estimates for the gaps</h1>
-    <p class="sub">Seshat-coded states on the Turchin 2018 scale, plus model estimates for uncoded states. Texture shows how each value was obtained. Land without a state gets a rough estimate learned from ethnographic societies.</p>
+    <h1>Social complexity, 2000 BCE to 1900 CE</h1>
+    <p class="lede">Seshat, the Global History Databank, has historians and archaeologists code past societies on hundreds of variables, from population and levels of government to writing and coinage. SPC1 condenses nine of them into one score for how large and organised a polity was (Turchin et al. 2018): about −4 for a village-scale society, above +5 for a large bureaucratic empire. Seshat covers only part of the world, so this map fills the gaps with model estimates, and the texture of each area shows how its value was obtained.</p>
   </div>
   <div class="ctl">
     <div><label for="dim">Measure</label><select id="dim"></select></div>
     <div><label for="show">Show</label><select id="show">
-      <option value="0">Coded only</option><option value="1">Coded + imputed</option>
-      <option value="2">+ modelled states</option><option value="3" selected>+ rough estimates for land without states</option></select></div>
+      <option value="0">Coded only</option><option value="1">Coded and imputed</option>
+      <option value="2">All states</option><option value="3" selected>All states and stateless land</option></select></div>
     <div><label for="scale">Colour scale</label><select id="scale"><option value="all">All eras</option><option value="year">This year</option></select></div>
   </div>
 </header>
-<div class="time">
+<div class="time band">
   <button id="play" aria-pressed="false" aria-label="Play through time">▶ Play</button>
   <span class="yr" id="yr" aria-live="polite">1700 CE</span>
   <div class="sl"><input type="range" id="slider" min="0" max="33" step="1" value="13" aria-label="Time frame"><div class="tk" id="tk"></div></div>
-  <p class="fr" id="fr"></p>
 </div>
 <div class="main">
   <div class="fig" id="fig"><div id="status">Loading map data…</div><svg id="map" role="img" aria-label="World map of social complexity for the chosen year"></svg>
     <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
     <div class="tip" id="tip"></div></div>
   <aside>
-    <h2 id="kt">SPC1</h2>
+    <h3 id="kt">SPC1</h3>
     <div class="key"><div class="ramp" id="ramp"></div><div class="ticks" id="ticks"></div>
-      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/></svg>Coded in Seshat (T0)</div>
-      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#hatchK)"/></svg>Partly imputed (T1)</div>
-      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#dotsK)"/></svg>Modelled estimate (T2)</div>
-      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#linesK)"/></svg>Colony: shows its empire's score</div>
-      <div class="sw"><svg width="24" height="14"><rect class="cf" x="1" y="1" width="22" height="12" stroke="currentColor" stroke-dasharray="1.5 1.5"/></svg>Dotted edge: no outline in Cliopatria, approximate territory</div>
-      <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg>State without a value</div>
-      <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#crossK)"/></svg>No state: rough estimate (T3)</div>
-      <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg>No state: people per km² (0.1 to 30+)</div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/></svg><span>Coded in Seshat<sup><a href="#n2">2</a></sup></span></div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#hatchK)"/></svg><span>Partly imputed<sup><a href="#n2">2</a></sup></span></div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#dotsK)"/></svg><span>Modelled estimate<sup><a href="#n3">3</a></sup></span></div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#linesK)"/></svg><span>Colony, shown with its empire's score</span></div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" x="1" y="1" width="22" height="12" stroke="currentColor" stroke-dasharray="1.5 1.5"/></svg><span>Approximate territory, no outline in the source<sup><a href="#n4">4</a></sup></span></div>
+      <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg><span>State without a value</span></div>
+      <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#crossK)"/></svg><span>Stateless land, rough estimate<sup><a href="#n5">5</a></sup></span></div>
+      <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg><span>Stateless land, people per km², 0.1 to 30+<sup><a href="#n5">5</a></sup></span></div>
     </div>
-    <h2>Register</h2>
-    <p class="sub" style="font-size:13px;margin-bottom:8px">Dot = value, line = 90 % range. Filled dot: coded; pale: partly imputed; ring: modelled.</p>
+    <h3>Register</h3>
+    <p class="regnote">Dot: value. Line: 90 % range. Filled dot: coded; pale: partly imputed; ring: modelled.</p>
     <div class="reg" id="reg"></div>
   </aside>
 </div>
-<section class="notes">
-  <div><h2>How good are the estimates?</h2>
-    <p><span class="big" id="mae"></span></p>
+<p class="cap band" id="fr"></p>
+
+<section class="notes band"><div class="in">
+  <h2>Notes</h2>
+  <div class="nl">
+  <div>
+  <details id="n1"><summary><span class="n">1</span><span>Seshat and the SPC1 score</span></summary><div class="b">
+    <p>Seshat records, for each polity it covers, variables grouped into nine complexity characteristics: polity population, territory, population of the largest settlement, levels of hierarchy, government (professional officials, courts, laws), infrastructure, writing, kinds of texts, and money. Turchin et al. (2018) showed that one principal component, SPC1, explains about three quarters of the variation among them. This map recomputes SPC1 with their published weights, so scores sit on their scale.</p>
+    <p>Other measures in the Measure menu show each characteristic on its own. Population, territory and settlement size are shown on a log scale. SPC1 measures scale and organisation. It is not a ranking of civilisations or of how well people lived.</p></div></details>
+  <details id="n2"><summary><span class="n">2</span><span>How each value was obtained</span></summary><div class="b">
+    <p><b>Coded</b>: every variable behind the score is coded in Seshat. <b>Partly imputed</b>: Seshat codes the polity but leaves some variables blank; those were filled by multiple imputation from the polity's other values and the patterns across all coded polities, and the range reflects that uncertainty. <b>Modelled</b>: a state Seshat does not code, estimated as described in note 3. <b>Stateless land</b>: land outside any state, estimated as in note 5.</p>
+    <p>Coded values agree with Seshat's own published SPC1 scores at r = <span id="eqr"></span> across the frames where both exist.</p></div></details>
+  <details id="n3"><summary><span class="n">3</span><span>The model for uncoded states</span></summary><div class="b">
+    <p>Gradient-boosted quantile regression, one model per measure, gives a median and a 90 % range for each uncoded state. It is trained on every Seshat-coded polity in the 16 century frames. Inputs are the state's outline area, its HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. Region is not an input.</p>
+    <p>The ranges are widened by conformal calibration so that 90 % of held-out values fall inside them when whole regions are held out.</p></div></details>
+  <details id="n4"><summary><span class="n">4</span><span>States without an outline</span></summary><div class="b">
+    <p>Borders come from Cliopatria, which has no outline for about half of the polities Seshat codes, mostly in Africa, the Americas and early periods. Where such a polity's capital, placed by hand, lies on land no other state holds in that year, it gets an approximate territory: a disc of its coded area around the capital, cut back to free land and shared with neighbouring unoutlined states by nearest capital. Where the capital lies inside another state, the polity is not drawn: on this map no land belongs to two states in the same year. Sakha under the Russian Empire is an example.</p>
+    <p>A few outlines in Cliopatria claim the same land twice, such as enclaves like the Comtat Venaissin; the smaller polity keeps that land. Four outlines (Bornu, Mataram, the Russian Empire and the Sharifian Empire) carry no Seshat ID and are matched by name.</p></div></details>
+  <details id="n5"><summary><span class="n">5</span><span>Land without a state</span></summary><div class="b">
+    <p>Each 2° cell of stateless land gets a rough SPC1 estimate from its population density and the nearby states. That model is trained on 1,256 societies from the Ethnographic Atlas and the Standard Cross-Cultural Sample, mostly described between 1850 and 1950, and assumes the link between density and complexity held earlier too. On held-out regions its typical error is <span id="t3m"></span> points, against <span id="t3b"></span> for guessing the average. Read it as "small-scale society" against "chiefdom-like", not as a precise score. For measures other than SPC1 the map shows population density there instead.</p></div></details>
+  </div>
+  <div>
+  <details id="n6"><summary><span class="n">6</span><span>How good are the estimates?</span><span class="f" id="mae"></span></summary><div class="b">
     <p id="maetxt"></p>
-    <table class="v" id="regtab"></table></div>
-  <div><h2>Bias check</h2>
+    <div class="scroll"><table class="v" id="regtab"></table></div></div></details>
+  <details id="n7"><summary><span class="n">7</span><span>Regional bias and the ethnographic data</span></summary><div class="b">
+    <p>Seshat samples Eurasia far more densely than Africa and the Americas. Adding region as a model input moves estimates very little (each modelled state's tooltip shows the alternative value), because the neighbour scores already carry regional information.</p>
     <p id="bias"></p>
-    <p>The model is trained on Seshat, which samples Eurasia far more than Africa and the Americas. Region is not a model input. Adding it moves estimates for uncoded states very little (see the tooltip of each modelled state). The bigger problem is that neighbour features already carry regional information.</p>
-    <p>Adding 1,256 societies from the Ethnographic Atlas and the Standard Cross-Cultural Sample fixed the Americas but made held-out errors worse in Africa, Europe and East Asia. So the map uses it only for the Americas and for land without states.</p></div>
-  <div><h2>Outside checks</h2>
-    <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.54 with total GDP, Maddison Project 2020) and how urban its people are (r = 0.31 with HYDE urban share, coded states). It barely tracks wealth per head (r = 0.12): before 1800 the richest places per head, such as the Low Countries and Italy, were small polities, and SPC1 rewards scale. Read it as a measure of how large and organised a society is, not how prosperous.</p></div>
-  <div><h2>Method in brief</h2>
-    <p>Gradient-boosted quantile regression, one model per measure, trained on every Seshat-coded polity in all 16 frames (2000 BCE to 1900 CE). Inputs: polygon area, HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. The 90 % ranges are widened so that 90 % of held-out values fall inside them, for whole held-out regions.</p>
-    <p>Cliopatria has no outline for about half of the states Seshat codes, mostly in Africa, the Americas and early periods. Where such a state's capital (placed by hand) lies on land no other state holds in that frame, it gets an approximate territory: a disc of its coded area around the capital, cut back to land that no outlined state holds, and split with unoutlined neighbours by nearest capital. Where the capital lies inside another state's outline, as with Sakha inside the Russian Empire, it is not drawn: on this map no land belongs to two states in the same year. Cliopatria's few double claims (enclaves such as the Comtat Venaissin) go to the smaller state. Four Cliopatria outlines (Bornu, Mataram, the Russian Empire, the Sharifian Empire) lack a Seshat ID and are matched by name.</p>
-    <p>Modelled states are smoothed over time: where the same polygon exists in neighbouring frames up to 200 years apart, its estimate is averaged with them (weights ¼, ½, ¼). This changes SPC1 by 0.1 on average. Frames are uneven: every 500 years before 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only; decade frames are predicted with it, using HYDE's decadal population and Cliopatria's borders for that year. Seshat codes most values once per polity, so coded scores change only when a polity begins or ends. The 1500 BCE and 500 BCE population layers are interpolated by HYDE.</p>
-    <p>Land with no state polygon gets a rough SPC1 estimate per 2° cell, from local population density and nearby states. It is trained on ethnographic societies (mostly described 1850 to 1950) and assumes the link between density and complexity held earlier too. On held-out regions its typical error is 1.3 points; guessing the average gives 1.4. Treat it as "small-scale society" versus "chiefdom-like", not as a precise score. Other measures show population density there instead.</p>
-    <p>Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on 23 societies that both sources describe. The two still differ by about 1.2 SPC1 points for the same society.</p></div>
-  <div><h2>Credits</h2>
-    <p>Seshat Global History Databank (CC BY-NC-SA, non-commercial). Cliopatria, Bennett et al. 2025 (CC BY 4.0). HYDE 3.3, Klein Goldewijk et al. (CC BY). Natural Earth. Maddison Project Database 2020, Bolt and van Zanden. Turchin et al. 2018, PNAS 115(2). D-PLACE, Kirby et al. 2016 (CC BY-NC 4.0): Ethnographic Atlas, Murdock et al. 1999; Standard Cross-Cultural Sample, Murdock and White 1969; complexity scales, Murdock and Provost 1973. Estimates on Seshat's scale, not a ranking of civilisations.</p></div>
-</section>
+    <p>Adding the ethnographic societies of note 5 fixed the Americas but made held-out errors worse in Africa, Europe and East Asia. The map therefore uses that model only for the Americas and for stateless land. Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on societies that both sources describe; the two still differ by about 1.2 SPC1 points for the same society.</p></div></details>
+  <details id="n8"><summary><span class="n">8</span><span>Checks against other data</span></summary><div class="b">
+    <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.54 with total GDP in the Maddison Project Database) and its urban share (r = 0.31, HYDE). It barely tracks GDP per head (r = 0.12): before 1800 the richest places per head, such as the Low Countries and northern Italy, were small polities, and SPC1 rewards scale.</p></div></details>
+  <details id="n9"><summary><span class="n">9</span><span>Time frames and smoothing</span></summary><div class="b">
+    <p>Frames are every 500 years to 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only; decade frames are predicted with it from HYDE's decadal population and Cliopatria's borders for that year. Seshat codes most values once per polity, so coded scores change only when a polity begins or ends. HYDE interpolates its 1500 BCE and 500 BCE population layers.</p>
+    <p>Modelled states are smoothed over time: where the same outline exists in neighbouring frames up to 200 years apart, its estimate is averaged with theirs (weights ¼, ½, ¼). This moves SPC1 by about 0.1 on average.</p></div></details>
+  </div>
+  </div>
+</div></section>
+
+<section class="src band"><div class="in">
+  <h2>Sources</h2>
+  <p class="lead">Every value on this map comes from the datasets below or from a model trained on them. Seshat and D-PLACE data are licensed for non-commercial use only, so this map is too.</p>
+  <div class="refs">
+    <div>
+      <h3>Complexity data</h3>
+      <ol>
+        <li>Seshat: Global History Databank. Polaris-2026 and Equinox-2020 releases. <a href="https://seshat-db.com">seshat-db.com</a> <span class="lic">CC BY-NC-SA 4.0</span></li>
+        <li>Turchin, P., Currie, T. E., Whitehouse, H., et al. (2018). Quantitative historical analysis uncovers a single dimension of complexity that structures global variation in human social organization. <i>PNAS</i> 115(2), E144–E151. <a href="https://doi.org/10.1073/pnas.1708800115">doi:10.1073/pnas.1708800115</a></li>
+        <li>Kirby, K. R., Gray, R. D., Greenhill, S. J., et al. (2016). D-PLACE: A global database of cultural, linguistic and environmental diversity. <i>PLoS ONE</i> 11(7), e0158391. <a href="https://d-place.org">d-place.org</a> <span class="lic">CC BY-NC 4.0</span></li>
+        <li>Murdock, G. P., Textor, R., Barry, H., et al. (1999). Ethnographic Atlas. <i>World Cultures</i> 10(1). Via D-PLACE.</li>
+        <li>Murdock, G. P., &amp; White, D. R. (1969). Standard Cross-Cultural Sample. <i>Ethnology</i> 8(4), 329–369. Via D-PLACE.</li>
+        <li>Murdock, G. P., &amp; Provost, C. (1973). Measurement of cultural complexity. <i>Ethnology</i> 12(4), 379–392.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Borders, population and economy</h3>
+      <ol>
+        <li>Bennett, J. S., et al. (2025). Cliopatria: a geospatial database of world-wide political entities. Seshat Global History Databank. <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">github.com/Seshat-Global-History-Databank/cliopatria</a> <span class="lic">CC BY 4.0</span></li>
+        <li>Klein Goldewijk, K., et al. HYDE 3.3, History Database of the Global Environment. Utrecht University. <span class="lic">CC BY</span></li>
+        <li>Bolt, J., &amp; van Zanden, J. L. (2020). Maddison Project Database, version 2020. University of Groningen.</li>
+        <li>Natural Earth. Land and admin-0 boundaries, 1:50m. <a href="https://www.naturalearthdata.com">naturalearthdata.com</a> <span class="lic">Public domain</span></li>
+      </ol>
+      <h3>Methods and display</h3>
+      <ol>
+        <li>Šavrič, B., Patterson, T., &amp; Jenny, B. (2019). The Equal Earth map projection. <i>International Journal of Geographical Information Science</i> 33(3), 454–465.</li>
+        <li>Nuñez, J. R., Anderton, C. R., &amp; Renslow, R. S. (2018). Optimizing colormaps with consideration for color vision deficiency. <i>PLoS ONE</i> 13(7), e0199239.</li>
+        <li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>JMLR</i> 12, 2825–2830. Drawn with D3.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="colophon">Scores for coded polities are Seshat's data on Seshat's scale. Everything else is an estimate, marked by texture, with its 90 % range in the tooltip. Corrections and questions are welcome.</p>
+</div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
@@ -245,12 +326,13 @@ function register(c){
     const cls=p.tier==="T2"?"t2":imp?"t1":"";
     return `<div class="row"><b title="${esc(p.name)}">${esc(p.name)}${p.tier==="T2"?" <small>est.</small>":""}</b><span class="trk"><i style="left:${x(lo)}%;width:${Math.max(0,x(hi)-x(lo))}%"></i><u class="${cls}" style="left:${x(p.v[dim])}%"></u></span><em>${esc(fmt(dim,p.v[dim]))}</em></div>`}).join(""):"<p class='sub'>Nothing to list for this setting.</p>";
 }
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#n"]');if(!a)return;const d=document.querySelector(a.getAttribute("href"));if(d&&d.tagName==="DETAILS")d.open=true});
 $("dim").onchange=e=>{dim=e.target.value;draw()};
 $("show").onchange=e=>{show=+e.target.value;draw()};
 $("scale").onchange=e=>{scaleMode=e.target.value;draw()};
 function frameText(){const f=meta.frames[fi],t=f.tiers;
   $("yr").textContent=yl(f.year);
-  $("fr").innerHTML=`${t.T0} coded, ${t.T1} partly imputed, ${t.T2} modelled states`+(t.approx?` (${t.approx} of the coded ones with an approximate territory)`:"")+". "+(f.equinox_r!=null?`Coded SPC1 agrees with Seshat's published scores at r = ${f.equinox_r} (${f.equinox_n} states).`:"No published Seshat scores to compare at this date.")}
+  $("fr").innerHTML=`<b>${esc(yl(f.year))}.</b> ${t.T0} states coded in Seshat, ${t.T1} partly imputed`+(t.approx?` (${t.approx} of these with an approximate territory)`:"")+`, ${t.T2} modelled. `+(f.equinox_r!=null?`Coded SPC1 agrees with Seshat's published scores at r = ${f.equinox_r} (${f.equinox_n} states).`:"Seshat publishes no scores for this date to compare with.")+` Hover or tap any area for its value and range.`}
 function go(i){fi=i;$("slider").value=i;frameText();$("status")&&($("status").textContent="Loading "+yl(meta.frames[i].year)+"…");
   return load(i).then(d=>{if(fi!==i)return;data=d;const s=$("status");if(s)s.remove();draw();if(i+1<meta.frames.length)load(i+1)})}
 function stop(){clearTimeout(timer);timer=null;$("play").textContent="▶ Play";$("play").setAttribute("aria-pressed","false")}
@@ -262,17 +344,18 @@ $("slider").oninput=e=>{stop();go(+e.target.value)};
 Promise.all([fetch("meta.json").then(r=>r.json()),fetch("land.json").then(r=>r.json())]).then(([m,l])=>{
   meta=m;land=l;
   const n=m.frames.length;$("slider").max=n-1;
-  const TK=[-2000,1,1000,1500,1700,1800,1900],OPT=[1,1500,1800];  // from 1700 the frames are 10 years apart
+  const TK=[-2000,1,1000,1500,1700,1800,1900],OPT=[1,1000,1500,1800];  // from 1700 the frames are 10 years apart
   $("tk").innerHTML=m.frames.map((f,i)=>TK.includes(f.year)?`<span class="${OPT.includes(f.year)?"opt":""}" style="left:${i/(n-1)*100}%">${esc(yl(f.year))}</span>`:"").join("");
   const v=m.validation,lr=v["leave-region-out"],ln=v["leave-NGA-out (10-fold)"];
-  $("mae").textContent=`±${lr.mae.toFixed(2)} SPC1`;
+  $("mae").textContent=`±${lr.mae.toFixed(2)} SPC1`;$("eqr").textContent=`${d3.min(m.frames.filter(f=>f.equinox_r!=null),f=>f.equinox_r)} to ${d3.max(m.frames,f=>f.equinox_r)}`;
+  if(m.t3){$("t3m").textContent=m.t3.mae.toFixed(1);$("t3b").textContent=m.t3.baseline.toFixed(1)}
   const rs=m.frames.filter(f=>f.equinox_r!=null).map(f=>f.equinox_r);
-  $("maetxt").textContent=`Typical error when a whole region is held out (guessing the average would give ±${lr.baseline.toFixed(2)}). Holding out single home regions instead gives ±${ln.mae.toFixed(2)}. SPC1 runs from about −6 to +6. One model serves all frames. Coded values agree with Seshat's published scores at r = ${d3.min(rs)} to ${d3.max(rs)} across frames.`;
+  $("maetxt").textContent=`When a whole world region is held out of training and then predicted, the typical error of a modelled SPC1 is ±${lr.mae.toFixed(2)}; guessing the average would give ±${lr.baseline.toFixed(2)}. Holding out single home regions instead gives ±${ln.mae.toFixed(2)}. For scale, coded SPC1 spans about 10 points. Errors and biases by region (bias above zero means the model overestimates):`;
   const rc=Object.entries(m.region_check).sort((a,b)=>b[1].mae-a[1].mae);
-  $("regtab").innerHTML=`<tr><th>Held-out region</th><th>States</th><th>Error</th><th>Bias</th></tr>`+rc.map(([k,r])=>`<tr><td>${esc(k)}</td><td>${r.n}</td><td>${esc(r.mae.toFixed(2))}</td><td>${r.bias>0?"+":""}${esc(r.bias.toFixed(2))}</td></tr>`).join("");
+  $("regtab").innerHTML=`<tr><th>Held-out region</th><th>Polities</th><th>Error</th><th>Bias</th></tr>`+rc.map(([k,r])=>`<tr><td>${esc(k)}</td><td>${r.n}</td><td>${esc(r.mae.toFixed(2))}</td><td>${r.bias>0?"+":""}${esc(r.bias.toFixed(2))}</td></tr>`).join("");
   const am=m.region_check.Americas;
   const am0=m.region_check_seshat_only&&m.region_check_seshat_only.Americas;
-  $("bias").textContent=am?`The Americas were the weakest result: held out, the Seshat-only model overestimated them by ${am0?am0.bias.toFixed(1):"2"} SPC1 points. With ethnographic societies added, the bias there is ${am.bias>0?"+":""}${am.bias.toFixed(1)} and the typical error ${am.mae.toFixed(1)}, still the largest of any region.`:"";
+  $("bias").textContent=am?`The Americas were the weakest result: held out, a model trained on Seshat alone overestimated them by ${am0?am0.bias.toFixed(1):"2"} SPC1 points. With ethnographic societies added, the bias there is ${am.bias>0?"+":""}${am.bias.toFixed(1)} and the typical error ${am.mae.toFixed(1)}, still the largest of any region.`:"";
   new ResizeObserver(()=>data&&draw()).observe($("fig"));
   return go(fi);
 }).catch(err=>{console.error(err);const s=$("status");if(s)s.textContent="Could not load map data."});
