@@ -18,14 +18,13 @@ raw/naturalearth/ne_50m_land.*                naturalearth.s3.amazonaws.com
 raw/hyde/                                     HYDE 3.3, downloaded by hand (see below)
 ```
 
-## HYDE 3.3 (manual download)
+## HYDE 3.3 (manual download, browser only)
 
-Source: https://public.yoda.uu.nl/geo/UU01/AEZZIT.html, then "View contents", then
-`original/hyde33_c7_base_mrt2023/zip/` (baseline scenario). Put these files, unzipped or not, in `raw/hyde/`:
+The HYDE server has an Anubis bot check, so curl or PowerShell get an HTML page instead of data. In a browser, open
+https://geo.public.data.uu.nl/vault-hyde/HYDE%203.3%5B1701183392%5D/original/hyde33_c7_base_mrt2023/NetCDF/
+and save into `raw/hyde/`:
 
-- `2000BC_pop.zip`, `1000BC_pop.zip`, `0AD_pop.zip`, `500AD_pop.zip`
-- `1000AD_pop.zip`, `1100AD_pop.zip`, `1200AD_pop.zip`, `1300AD_pop.zip`, `1400AD_pop.zip`
-- `1500AD_pop.zip`, `1600AD_pop.zip`, `1700AD_pop.zip`, `1800AD_pop.zip`, `1900AD_pop.zip`
-- `../general_files.zip` (one level up, in `original/`): land area and land mask grids
+- `population.nc` (629 MB, md5 3c2fbc318a7016a1cae8c35f81ce044d)
+- `urban_population.nc` (94 MB, md5 24b04df4b6c12d5ede0514185f963581)
 
-That is about 14 × 36 MB. HYDE has no 1500 BC or 500 BC grid: those frames are interpolated from their neighbours.
+Each holds all 126 HYDE years (10000 BCE to 2023 CE) on the 5′ grid. Frames 1500 BCE and 500 BCE are not in HYDE and are interpolated.
