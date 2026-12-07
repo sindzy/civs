@@ -1,6 +1,6 @@
 """Checks prompted by the external review (2026-12-07): how much do the T2 models know beyond scale?
 
-Run after src.model.panel and src.model.units:  python -m src.model.review
+Run after src.model.panel and src.model.units:  python -m src.model.review   (--summary: report from saved predictions)
 Outputs: data/interim/model/review_metrics.csv, review_equinox_match.csv, reports/review.md
 
 Models compared, each per target with 5/50/95 % quantiles:
@@ -15,6 +15,7 @@ Schemes:
   time     train on polities Seshat already had in Equinox-2020, predict the ones Polaris-2026 added
 """
 import difflib
+import re
 from pathlib import Path
 
 import numpy as np
@@ -141,23 +142,48 @@ def main():
     from src.model.ethno_experiment import ethno_rows
     R = ethno_rows(T.columns, float(T.duration.median()))
     print(len(T), "units;", T.in_equinox.sum(), "from Equinox polities;", (~T.in_equinox).sum(), "added in Polaris")
-    res, preds = [], []
     for scheme in ("region", "time"):
-        CV = run(T, R, overlaps, years, scheme)
-        CV.to_csv(D / f"review_cv_{scheme}.csv", index=False)
+        run(T, R, overlaps, years, scheme).to_csv(D / f"review_cv_{scheme}.csv", index=False)
+    summarise()
+
+
+def stem(pid):
+    return re.sub(r"_\d+$", "", pid) if isinstance(pid, str) else ""
+
+
+def summarise():
+    """Scores and report from the saved held-out predictions (review_cv_{region,time}.csv)."""
+    res, n_am = [], {}
+    for scheme in ("region", "time"):
+        CV = pd.read_csv(D / f"review_cv_{scheme}.csv")
         res.append(score(CV, scheme))
         res.append(score(CV[CV.region == "Americas"], f"{scheme}, Americas"))
-        lowv = CV[CV.SPC1 < 0]
-        res.append(score(lowv, f"{scheme}, coded SPC1 < 0"))
+        n_am[scheme] = int(((CV.region == "Americas") & (CV.model == "mean")).sum())
+        res.append(score(CV[CV.SPC1 < 0], f"{scheme}, coded SPC1 < 0"))
+        if scheme == "time":
+            # second review: a Polaris addition whose polity has an earlier phase in training (same ID stem) could be
+            # predicted from that phase; score the rest on their own
+            CR = pd.read_csv(D / "review_cv_region.csv")
+            train_stems = {stem(p) for p in set(CR.polity_id) - set(CV.polity_id)}
+            new = CV[~CV.polity_id.map(stem).isin(train_stems)]
+            n_phase = CV[CV.model == "mean"].polity_id.map(stem).isin(train_stems).sum()
+            res.append(score(new, "time, no earlier phase in training"))
     R = pd.concat(res)
     R.to_csv(D / "review_metrics.csv", index=False)
     piv = R[R.target == "SPC1"].pivot_table(index="model", columns="scheme", values="MAE").round(2)
     sk = R[R.scheme == "region"].pivot_table(index="target", columns="model", values="skill").round(2)
+    n = R[(R.target == "SPC1") & (R.model == "mean")].set_index("scheme").n
+    CR = pd.read_csv(D / "review_cv_region.csv")
     L = ["# Review checks: what the T2 model knows beyond scale", "",
-         f"{len(T)} coded polity x century units ({T.polity_id.nunique()} polities). "
-         f"{int(T.in_equinox.sum())} units belong to polities Equinox-2020 already had; "
-         f"{int((~T.in_equinox).sum())} to polities Polaris-2026 added.", "",
+         f"{int(n['region'])} coded polity x century units ({CR.polity_id.nunique()} polities). "
+         f"{int(n['region'] - n['time'])} units belong to polities Equinox-2020 already had; "
+         f"{int(n['time'])} to polities Polaris-2026 added, of which {int(n_phase)} have an earlier phase "
+         f"(same polity ID stem) in training.", "",
+         f"Americas units: {n_am['region']} held out by region, only {n_am['time']} in the over-time test, "
+         "so the over-time Americas column cannot tell models apart.", "",
          "## SPC1 error (MAE) by model and validation scheme", "", piv.to_markdown(), "",
+         "In the over-time test the two scale-only models (lin2, gbm2) do no better than the mean, while gbmV1 does: "
+         "its edge there comes from the inputs beyond scale (neighbouring and earlier coded polities, year, duration).", "",
          "## Skill by measure, leave-region-out (1 - MAE / MAE of the training mean; 0 = no skill)", "", sk.to_markdown(), "",
          "## Full table", "", R.round(3).to_markdown(index=False)]
     (REPORTS / "review.md").write_text("\n".join(L) + "\n")
@@ -166,4 +192,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    summarise() if "--summary" in sys.argv else main()

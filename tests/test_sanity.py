@@ -61,9 +61,14 @@ def test_feature_values_ordered_and_in_range(frames):
         for f in d["features"]:
             p = f["properties"]
             assert p["tier"] in ("T0", "T1", "T2", "colony"), (y, p["name"])
-            if p["tier"] == "colony":  # colonies get no score of their own (review: Bahrain at the British Empire's 5.5)
-                assert "v" not in p and p["colony_of"], (y, p["name"])
-                continue
+            if p["tier"] == "colony":
+                # protectorates, company land and trading posts get no score (review: Bahrain at the British Empire's
+                # 5.5); directly ruled colonies show their empire's (second review)
+                assert p["colony_of"] and p["rule"] in ("direct", "protectorate", "company", "post"), (y, p["name"])
+                if p["rule"] != "direct":
+                    assert "v" not in p, (y, p["name"])
+                if "v" not in p:
+                    continue
             for c in DIMS:
                 v, lo, hi = p["v"][c], p["lo"][c], p["hi"][c]
                 assert v is not None and np.isfinite(v), (y, p["name"], c)
@@ -86,7 +91,12 @@ def test_geometry_is_valid_geojson(frames):
 def test_stateless_cells(frames):
     for y, d in frames.items():
         c = np.asarray(d["cells"], dtype=float)
-        assert c.shape[1] == 8
+        assert c.shape[1] == 9
+        sl, ab = c[:, 7] == 1, c[:, 8] == 1
+        assert not (sl & ab).any(), y
+        # a probable missing state needs dense settlement, not only a high estimate (second review)
+        assert (c[sl, 2] >= 10).all(), y
+        assert (c[sl | ab, 3] > -1.3).all(), y
         assert np.isfinite(c[:, :6]).all(), y
         assert (c[:, 2] >= 0).all(), y  # density
         assert ((c[:, 3] >= -9) & (c[:, 3] <= 9)).all(), y
@@ -218,3 +228,32 @@ def test_no_self_lag_in_time_features():
     X.U_ALL = T
     out = X.neighbour_feats(T[T.year == 1700], T, ov, [1600, 1700])
     assert out.loc[out.unit == "a", "pred_SPC1"].isna().all()
+
+
+def test_ethnographic_model_only_for_indigenous_americas():
+    """The ethnographic societies describe indigenous communities, not colonial states or republics (second review:
+    Haiti at -2.3 in 1860)."""
+    from src.model.predict_all import ETHNO_BEFORE, ETHNO_REGIONS, INDIGENOUS
+    P = pd.read_parquet(need(D / "pred_units_all.parquet"))
+    e = P[P.model == "seshat+ethnography"]
+    late = e[e.year >= ETHNO_BEFORE]
+    assert len(e) and e.region.isin(ETHNO_REGIONS).all()
+    assert late.names.str.split(";").apply(lambda n: bool(set(n) & INDIGENOUS)).all()
+    haiti = P[P.names.str.contains("Haiti") & (P.year >= 1800)]
+    assert (haiti.model != "seshat+ethnography").all() and (haiti.SPC1_q50 > 0).all()
+
+
+def test_protectorates_unscored_and_big_colonies_scored(frames):
+    for y, d in frames.items():
+        for f in d["features"]:
+            p = f["properties"]
+            if p["name"] in ("Bahrain", "Trucial States", "House of Khalifa"):
+                assert p["tier"] == "colony" and "v" not in p, (y, p["name"])
+            if p["name"] in ("Spanish Empire", "British Raj") and p["tier"] == "colony":
+                assert "v" in p, (y, p["name"])
+
+
+def test_smoothing_follows_renamed_outlines():
+    """Haiti 1850 is Cliopatria's 'Second Empire of Haiti': it must still smooth with 1840 and 1860 (second review)."""
+    L = pd.read_parquet(need(D / "links.parquet"))
+    assert ((L.unit.str.contains("Haiti")) & (L.year == 1860) & (L.prev_year == 1850)).any()
