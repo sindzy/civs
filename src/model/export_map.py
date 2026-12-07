@@ -15,7 +15,20 @@ from shapely.geometry import MultiPoint
 from shapely.ops import unary_union, voronoi_diagram
 from shapely.strtree import STRtree
 
-from src.proto.build_slice import CCS, check_equinox, d3_ready, rounded
+import shapely
+
+from src.proto.build_slice import CCS, check_equinox, d3_ready, rounded as _rounded
+
+
+def snap(geom, tol):
+    """Simplify, snap to the 0.01 degree grid the JSON is written at (dropping parts that collapse) and only then
+    wind rings for d3. Rounding after winding could flip a sliver ring, and d3 then fills the whole globe (1780 bug)."""
+    g = shapely.set_precision(shapely.make_valid(geom.simplify(tol, preserve_topology=True)), 0.01)
+    return None if g.is_empty else d3_ready(g)
+
+
+def rounded(geo):
+    return _rounded(geo)
 from src.recon.coverage import ALL_YEARS as YEARS, seshat_cc_coverage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -99,7 +112,7 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
     shapes = []
     feats, counts = [], {"T0": 0, "T1": 0, "T2": 0}
     for _, g in geoms.iterrows():
-        geom = d3_ready(g.geometry.simplify(0.04, preserve_topology=True))
+        geom = snap(g.geometry, 0.04)
         if geom is None:
             continue
         unit = g.unit
@@ -149,7 +162,7 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
         if geom is None:
             dropped.append({"year": y, "polity_id": sid, "name": row.long_name, "place": place, "reason": why})
             continue
-        geom = d3_ready(geom.simplify(0.04, preserve_topology=True))
+        geom = snap(geom, 0.04)
         if geom is None:
             continue
         p = {"name": row.long_name, "area_km2": round(10 ** float(row.PolTerr)), "colony_of": None, "region": None,
@@ -197,8 +210,8 @@ def main():
     (OUT / "meta.json").write_text(json.dumps(meta, separators=(",", ":"), allow_nan=False))
     land = gpd.read_file(RAW / "naturalearth/ne_50m_land.shp").clip(box(-180, -60, 180, 90))
     lj = {"type": "FeatureCollection", "features": [
-        {"type": "Feature", "properties": {}, "geometry": rounded(mapping(d3_ready(gm.simplify(0.05))))}
-        for gm in land.geometry if not gm.is_empty and d3_ready(gm.simplify(0.05)) is not None]}
+        {"type": "Feature", "properties": {}, "geometry": rounded(mapping(snap(gm, 0.05)))}
+        for gm in land.geometry if not gm.is_empty and snap(gm, 0.05) is not None]}
     (OUT / "land.json").write_text(json.dumps(lj, separators=(",", ":")))
     print("total", sum(f["kb"] for f in frames), "KB")
 
