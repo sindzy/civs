@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social complexity, 1700 CE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research atlas plate: calm, exact, every value traceable.
+   IDEA: a printed historical atlas page for one year, with a ruled key and a register of states.
+   PICTURE: the world in Equal Earth, coded states in one blue ramp, imputed values hatched, uncoded states outlined.
+   COLOUR and TYPE: paper white / night ink, one blue sequential ramp, warm grey land; Inter Tight titles, Inter text.
+   LAYOUT: title and controls on top, map wide, register of states and method notes beside or below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#e9eaec);--mute:light-dark(#5d636c,#a3a9b2);
+--rule:light-dark(#d9dce1,#30343a);--sea:light-dark(#eef3f8,#182029);--land:light-dark(#e3e1dc,#33322f);--edge:light-dark(#ffffff,#121417);
+--uncoded:light-dark(#5d636c,#b5bac2);--panel:light-dark(#f6f7f9,#1a1d21);--acc:#1b64be}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(28px,4vw,44px)/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:600 18px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.top{padding:22px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.sub{color:var(--mute);margin:0;max-width:68ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label{font-size:14px;color:var(--mute)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tog{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;color:var(--ink);font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--acc)}
+select:focus-visible,.tog input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.yr{display:flex;gap:4px;flex-wrap:wrap;padding:0 max(4vw,16px) 8px}
+.yr span{font-size:13px;padding:2px 7px;border-radius:999px;color:var(--mute)}
+.yr span.on{background:var(--acc);color:#fff;font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border-top:1px solid var(--rule)}
+.fig{position:relative;min-height:340px;height:min(64vh,640px);background:var(--sea)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+aside{padding:18px 20px;border-left:1px solid var(--rule);background:var(--panel);max-height:min(64vh,640px);overflow:auto}
+.key{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.ramp{height:12px;border-radius:3px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
+.sw i{width:22px;height:14px;border-radius:2px;flex:none;display:inline-block}
+.reg{display:flex;flex-direction:column;gap:3px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px;cursor:default;padding:2px 0}
+.row b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bar{height:10px;border-radius:0 4px 4px 0;background:var(--acc)}
+.row .bar.imp{background:repeating-linear-gradient(135deg,var(--acc) 0 3px,#84b9f3 3px 6px)}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.row:hover b{text-decoration:underline}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 4px 18px #0002;max-width:280px;display:none;z-index:2}
+.tip strong{font-size:15px;display:block}
+.tip .m{color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 36px;padding:24px max(4vw,16px) 36px;border-top:1px solid var(--rule)}
+.notes p{margin:0 0 8px;font-size:15px;max-width:70ch}
+.big{font:700 34px/1 "Inter Tight",sans-serif;color:var(--acc)}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:44px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+#status{position:absolute;left:16px;top:12px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid var(--rule);max-height:none}}
+@media(max-width:600px){.fig{height:52vh}.row{grid-template-columns:8em minmax(0,1fr) 3.4em}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Social complexity in 1700 CE</h1>
+    <p class="sub">Prototype of one time slice. States coded in the Seshat databank, on the Turchin 2018 scale. Uncoded states are outlined only; land with no state polygon is plain.</p>
+  </div>
+  <div class="ctl">
+    <label for="dim">Measure</label>
+    <select id="dim"></select>
+    <label class="tog"><input type="checkbox" id="obs"> Observed only</label>
+  </div>
+</header>
+<div class="yr" id="yr" aria-label="Frames (prototype shows 1700 only)"></div>
+<div class="main">
+  <div class="fig" id="fig"><div id="status">Loading map data…</div><svg id="map" role="img" aria-label="World map of social complexity in 1700"></svg>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+    <div class="tip" id="tip"></div></div>
+  <aside>
+    <h2 id="kt">SPC1</h2>
+    <div class="key"><div class="ramp" id="ramp"></div><div class="ticks" id="ticks"></div>
+      <div class="sw"><i style="background:repeating-linear-gradient(135deg,#2370cd 0 3px,#cce3fd 3px 6px)"></i>Partly imputed (missing variables filled)</div>
+      <div class="sw"><i style="background:transparent;border:1.5px solid var(--uncoded)"></i>State not coded in Seshat</div>
+      <div class="sw"><i style="background:var(--land)"></i>No state polygon (Cliopatria)</div>
+    </div>
+    <h2>Register of coded states</h2>
+    <div class="reg" id="reg"></div>
+  </aside>
+</div>
+<section class="notes">
+  <div><h2>What is shown</h2>
+    <p id="cov"></p>
+    <p>SPC1 is the first principal component of nine complexity characteristics (Turchin et al. 2018), computed with weights recomputed from that paper's data. Values come from Seshat Polaris-2026 raw codes at 1700; polygons from Cliopatria.</p></div>
+  <div><h2>Check against Seshat's own scores</h2>
+    <p><span class="big" id="r"></span></p>
+    <p id="rtxt"></p></div>
+  <div><h2>Prototype assumptions</h2>
+    <p>Missing characteristics are imputed (20 chained-regression draws; tooltip shows the 90 % range). Where Seshat has no territory, the Cliopatria polygon area is used. Inferred codes count as coded. None of these choices is final.</p></div>
+  <div><h2>Credits</h2>
+    <p>Seshat Global History Databank (CC BY-NC-SA, non-commercial). Cliopatria, Bennett et al. 2025 (CC BY 4.0). Natural Earth (public domain). Turchin et al. 2018, PNAS 115(2). This is an estimate on Seshat's scale, not a ranking of civilisations.</p></div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const DIMS=[["SPC1","SPC1 (overall complexity)"],["PolPop","Polity population"],["PolTerr","Polity territory"],["CapPop","Largest settlement"],["Hierarchy","Hierarchy levels"],["Government","Government"],["Infrastructure","Infrastructure"],["Writing","Writing"],["Texts","Texts"],["Money","Money"]];
+const MONEY=["none","articles","tokens","precious metal","foreign coin","own coinage","paper money"];
+const TIER={T0:"Observed (T0)",T1:"Partly imputed (T1)"};
+const FRAMES=[-2000,-1500,-1000,-500,1,500,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900];
+const RAMP=["#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#1757ac","#0e3d7e"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const big=v=>{const n=10**v;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+" M":n>=1e3?Math.round(n/1e3)+" k":Math.round(n)+""};
+const fmt=(d,v)=>v==null?"–":d==="PolPop"||d==="CapPop"?big(v):d==="PolTerr"?big(v)+" km²":d==="Money"?MONEY[Math.round(v)]:d==="Hierarchy"?v.toFixed(1)+" levels":d==="SPC1"?v.toFixed(2):Math.round(v*100)+" %";
+const $=id=>document.getElementById(id);
+$("dim").innerHTML=DIMS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
+$("yr").innerHTML=FRAMES.map(y=>`<span class="${y===1700?"on":""}">${y<0?-y+" BCE":y+(y<1000?" CE":"")}</span>`).join("");
+let geo,land,dim="SPC1",obsOnly=false;
+const svg=d3.select("#map"),g=svg.append("g");
+const defs=svg.append("defs");
+defs.append("pattern").attr("id","hatch").attr("patternUnits","userSpaceOnUse").attr("width",5).attr("height",5).attr("patternTransform","rotate(45)")
+  .append("rect").attr("width",2).attr("height",5).attr("fill","#ffffff").attr("fill-opacity",.75);
+const proj=d3.geoEqualEarth(),path=d3.geoPath(proj);
+const zoom=d3.zoom().scaleExtent([1,12]).on("zoom",e=>{g.attr("transform",e.transform);g.selectAll("path").attr("stroke-width",.6/e.transform.k)});
+svg.call(zoom);
+$("zin").onclick=()=>svg.transition().call(zoom.scaleBy,1.6);$("zout").onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
+const color=()=>{const [a,b]=geo.domains[dim];return d3.scaleQuantize().domain(dim==="Money"?[0,6]:[a,b]).range(RAMP)};
+const shown=p=>{if(!p.v)return false;if(!obsOnly)return true;return dim==="SPC1"?p.tier==="T0":p.obs[dim]&&!(dim==="PolTerr"&&p.terr_from_clio)};
+const imputed=p=>dim==="SPC1"?p.tier!=="T0":!p.obs[dim]||(dim==="PolTerr"&&p.terr_from_clio);
+function draw(){
+  const W=$("fig").clientWidth,H=$("fig").clientHeight;
+  proj.fitExtent([[8,8],[W-8,H-8]],{type:"Sphere"});
+  g.selectAll("*").remove();
+  g.append("path").datum({type:"Sphere"}).attr("d",path).attr("fill","var(--sea)");
+  g.append("g").selectAll("path").data(land.features).join("path").attr("d",path).attr("fill","var(--land)");
+  const c=color();
+  const pol=g.append("g").selectAll("path").data(geo.features).join("path").attr("d",path)
+    .attr("fill",f=>shown(f.properties)?c(f.properties.v[dim]):"none")
+    .attr("stroke",f=>shown(f.properties)?"var(--edge)":"var(--uncoded)").attr("stroke-width",.6)
+    .attr("stroke-dasharray",f=>f.properties.v?null:"3 2").attr("stroke-width",f=>f.properties.v?.6:1);
+  g.append("g").attr("pointer-events","none").selectAll("path").data(geo.features.filter(f=>shown(f.properties)&&imputed(f.properties))).join("path")
+    .attr("d",path).attr("fill","url(#hatch)");
+  pol.on("mousemove",(e,f)=>tip(e,f.properties)).on("mouseleave",()=>$("tip").style.display="none").style("cursor","pointer")
+     .on("click",(e,f)=>tip(e,f.properties));
+  legend(c);register(c);
+}
+function tip(e,p){
+  const t=$("tip"),r=$("fig").getBoundingClientRect();
+  let h=`<strong>${esc(p.name)}</strong><span class="m">1700 CE · ${esc(Math.round(p.area_km2).toLocaleString())} km² polygon</span><br>`;
+  if(!p.v){h+=p.seshat_id?`Seshat ID ${esc(p.seshat_id)}, but no complexity data.`:"Not in Seshat.";h+=`<br><span class="m">To be estimated in a later phase.</span>`}
+  else{const v=p.v[dim],imp=imputed(p);
+    h+=`${esc(DIMS.find(d=>d[0]===dim)[1])}: <b>${esc(fmt(dim,v))}</b>`;
+    if(imp)h+=`<br><span class="m">90 % range ${esc(fmt(dim,p.lo[dim]))} to ${esc(fmt(dim,p.hi[dim]))}</span>`;
+    h+=`<br>${esc(TIER[p.tier]||p.tier)}${dim!=="SPC1"?` · this measure ${imp?(dim==="PolTerr"&&p.terr_from_clio?"from polygon area":"imputed"):"coded"}`:""}`;
+    h+=`<br><span class="m">Seshat: ${esc(p.seshat_name||"")} (${esc(p.seshat_id)}, ${esc(p.seshat_years.join(" to "))})</span>`;
+    if(!shown(p))h+=`<br><span class="m">Hidden by “Observed only”.</span>`}
+  t.innerHTML=h;t.style.display="block";
+  const x=e.clientX-r.left+14,y=e.clientY-r.top+14;
+  t.style.left=Math.min(x,r.width-290)+"px";t.style.top=Math.min(y,r.height-t.offsetHeight-8)+"px";
+}
+function legend(c){
+  $("kt").textContent=DIMS.find(d=>d[0]===dim)[1];
+  $("ramp").style.background=`linear-gradient(90deg,${RAMP.map((h,i)=>`${h} ${i/RAMP.length*100}%,${h} ${(i+1)/RAMP.length*100}%`).join(",")})`;
+  const d=c.domain();$("ticks").innerHTML=`<span>${esc(fmt(dim,d[0]))}</span><span>${esc(fmt(dim,(d[0]+d[1])/2))}</span><span>${esc(fmt(dim,d[1]))}</span>`;
+}
+function register(c){
+  const seen=new Map();geo.features.forEach(f=>{const p=f.properties;if(p.v&&!seen.has(p.seshat_id))seen.set(p.seshat_id,p)});
+  const rows=[...seen.values()].filter(shown).sort((a,b)=>b.v[dim]-a.v[dim]);
+  const [a,b]=c.domain();
+  $("reg").innerHTML=rows.length?rows.map(p=>{const w=Math.max(2,Math.min(100,(p.v[dim]-a)/(b-a)*100));
+    return `<div class="row" title="${esc(p.seshat_name)}"><b>${esc(p.name)}</b><span><div class="bar${imputed(p)?" imp":""}" style="width:${w}%"></div></span><em>${esc(fmt(dim,p.v[dim]))}</em></div>`}).join(""):"<p class='sub'>No state has this measure fully coded.</p>";
+}
+$("dim").onchange=e=>{dim=e.target.value;draw()};
+$("obs").onchange=e=>{obsOnly=e.target.checked;draw()};
+Promise.all([fetch("data_1700.json").then(r=>r.json()),fetch("land.json").then(r=>r.json())]).then(([d,l])=>{
+  geo=d;land=l;$("status").remove();
+  const n=d.features.length,coded=d.features.filter(f=>f.properties.v).length;
+  $("cov").textContent=`${n} state polygons were active in 1700 (Cliopatria). ${coded} are coded in Seshat; the rest are outlined and wait for the modelling phase.`;
+  $("r").textContent="r = "+d.check.r;
+  $("rtxt").textContent=`Our SPC1 against Seshat's published Equinox-2020 score for the same region in 1700, for ${d.check.n} matched states. Equinox uses an 8-variable version, so the scales differ but the ordering should agree.`;
+  draw();new ResizeObserver(()=>draw()).observe($("fig"));
+}).catch(err=>{console.error(err);const s=$("status");if(s)s.textContent="Could not load map data."});
+}
+</script>
+</body>
+</html>
