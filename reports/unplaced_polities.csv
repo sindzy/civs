@@ -1,0 +1,201 @@
+year,polity_id,name,place,reason
+-2000,cn_longshan,Longshan,Luoyang area,capital inside another state
+-2000,iq_isin_larsa,Isin-Larsa,Southern Mesopotamia,capital inside another state
+-2000,iq_babylonia_1,Amorite Babylonia,Southern Mesopotamia,capital inside another state
+-1500,il_canaan,Canaan,Galilee,capital inside another state
+-1500,ir_elam_5,Elam - Kidinuid Period,Susa,capital inside another state
+-1000,gr_crete_post_palace_2,Final Postpalatial Crete,Crete,capital inside another state
+-1000,gr_crete_geometric,Geometric Crete,Crete,capital inside another state
+-1000,eg_thebes_libyan,Egypt - Thebes-Libyan Period,Thebes (Luxor),capital inside another state
+-500,gr_crete_archaic,Archaic Crete,Crete,capital inside another state
+-500,gr_crete_classical,Classical Crete,Crete,capital inside another state
+-500,lb_phoenician_emp,Phoenician Empire,Tyre,capital inside another state
+-500,pk_kachi_proto_historic,Kachi Plain - Proto-Historic Period,Kachi Plain (Mehrgarh area),capital inside another state
+-500,mx_rosario,Oaxaca - Rosario,Valley of Oaxaca,capital inside another state
+1,mx_basin_of_mexico_6,Terminal Formative Basin of Mexico,Basin of Mexico,capital inside another state
+1,tr_cappadocia_2,Late Cappadocia,Konya plain,capital inside another state
+500,mx_monte_alban_3_b_4,Monte Alban IIIB and IV,Valley of Oaxaca,capital inside another state
+1000,tn_zirid_dyn,Zirids,Kairouan,capital inside another state
+1000,ge_georgia_k_2,Kingdom of Georgia II,Tbilisi,capital inside another state
+1000,ru_novgorod_land,Novgorod Land,Novgorod,capital inside another state
+1000,ir_saffarid_emp,Saffarid Caliphate,Zaranj,capital inside another state
+1000,ml_jenne_jeno_4,Jenne-jeno IV,Inland Niger Delta,capital inside another state
+1100,kh_angkor_2,Classical Angkor,Angkor,capital inside another state
+1100,af_ghur_principality,Ghur Principality,Ghor (Firozkoh),capital inside another state
+1100,kg_kara_khanid_dyn,Kara-Khanids,Balasagun,capital inside another state
+1100,ru_novgorod_land,Novgorod Land,Novgorod,capital inside another state
+1100,ye_warlords,Yemen - Era of Warlords,Tihama coastal plain,capital inside another state
+1100,ml_jenne_jeno_4,Jenne-jeno IV,Inland Niger Delta,capital inside another state
+1200,it_papal_state_1,Papal States - High Medieval Period,Rome,capital inside another state
+1200,ib_banu_ghaniya,Banu Ghaniya,Majorca,capital inside another state
+1200,kg_kara_khanid_dyn,Kara-Khanids,Balasagun,capital inside another state
+1200,ru_novgorod_land,Novgorod Land,Novgorod,capital inside another state
+1200,it_sicily_k_2,Kingdom of Sicily - Hohenstaufen and Angevin dynasties,Palermo,capital inside another state
+1200,ml_jenne_jeno_4,Jenne-jeno IV,Inland Niger Delta,capital inside another state
+1200,iq_abbasid_cal_2,Abbasid Caliphate II,Baghdad,capital inside another state
+1300,mx_basin_of_mexico_10,Middle Postclassic Basin of Mexico,Basin of Mexico,capital inside another state
+1300,tr_rum_sultanate,Rum Sultanate,Konya plain,capital inside another state
+1300,tr_ottoman_emirate,Ottoman Emirate,Sogut / Bursa,capital inside another state
+1300,my_malacca_sultanate_22222,Malacca Sultanate,Malacca,capital inside another state
+1300,ml_jenne_jeno_4,Jenne-jeno IV,Inland Niger Delta,capital inside another state
+1400,pe_inca_emp,Inca Empire,Cuzco,capital inside another state
+1400,my_malacca_sultanate_22222,Malacca Sultanate,Malacca,capital inside another state
+1400,ml_songhai_1,Songhai Empire,Gao,capital inside another state
+1400,kz_oirat,Oirats,Dzungaria,capital inside another state
+1400,my_malacca_sultanate,Malacca Sultanate,Malacca,capital inside another state
+1400,ir_ak_koyunlu,Ak Koyunlu,Tabriz,capital inside another state
+1400,so_adal_sultanate,Adal Sultanate,Adal (Dakkar / Harar),capital inside another state
+1500,kz_oirat,Oirats,Dzungaria,capital inside another state
+1500,mx_monte_alban_5_b,Monte Alban V Late Postclassic,Valley of Oaxaca,capital inside another state
+1500,mx_monte_alban_5,Monte Alban V,Valley of Oaxaca,capital inside another state
+1600,in_vijayanagara_emp,Vijayanagara Empire,Hampi (Vijayanagara),capital inside another state
+1600,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1700,us_early_illinois_confederation,Early Illinois Confederation,Cahokia (American Bottom),capital inside another state
+1700,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1700,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1700,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1710,us_early_illinois_confederation,Early Illinois Confederation,Cahokia (American Bottom),capital inside another state
+1710,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1710,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1710,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1710,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1710,in_carnatic_sul,Carnatic Sultanate,Arcot,capital inside another state
+1720,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1720,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1720,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1720,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1730,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1730,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1730,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1730,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1740,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1740,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1740,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1740,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1750,id_mataram_k,Mataram Sultanate,Central Java,capital inside another state
+1750,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1750,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1750,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1750,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1760,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1760,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1760,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1760,et_harar_emirate,Emirate of Harar,Harar,capital inside another state
+1760,ni_dahomey_k,Foys,Abomey,capital inside another state
+1770,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1770,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1770,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1770,ni_dahomey_k,Foys,Abomey,capital inside another state
+1780,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1780,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1780,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1780,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1780,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1780,ni_dahomey_k,Foys,Abomey,capital inside another state
+1790,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1790,us_haudenosaunee_2,Haudenosaunee Confederacy - Late,Finger Lakes,capital inside another state
+1790,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1790,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1790,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1790,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1790,si_freetown_1,Freetown,Freetown,capital inside another state
+1790,ni_dahomey_k,Foys,Abomey,capital inside another state
+1800,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1800,us_haudenosaunee_2,Haudenosaunee Confederacy - Late,Finger Lakes,capital inside another state
+1800,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1800,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1800,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1800,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1800,si_freetown_1,Freetown,Freetown,capital inside another state
+1800,ni_dahomey_k,Foys,Abomey,capital inside another state
+1810,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1810,us_haudenosaunee_2,Haudenosaunee Confederacy - Late,Finger Lakes,capital inside another state
+1810,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1810,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1810,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1810,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1810,mx_mexico_1,Early United Mexican States,Mexico City,capital inside another state
+1810,ni_dahomey_k,Foys,Abomey,capital inside another state
+1820,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1820,us_haudenosaunee_2,Haudenosaunee Confederacy - Late,Finger Lakes,capital inside another state
+1820,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1820,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1820,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1820,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1820,mx_mexico_1,Early United Mexican States,Mexico City,capital inside another state
+1820,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1820,ni_dahomey_k,Foys,Abomey,capital inside another state
+1820,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1830,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1830,us_haudenosaunee_2,Haudenosaunee Confederacy - Late,Finger Lakes,capital inside another state
+1830,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1830,ec_shuar_1,Shuar - Colonial,Upper Amazon of Ecuador,capital inside another state
+1830,ml_bamana_k,Bamana kingdom,Segou,capital inside another state
+1830,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1830,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1830,ni_dahomey_k,Foys,Abomey,capital inside another state
+1830,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1840,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1840,us_haudenosaunee_2,Haudenosaunee Confederacy - Late,Finger Lakes,capital inside another state
+1840,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1840,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1840,ml_bamana_k,Bamana kingdom,Segou,capital inside another state
+1840,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1840,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1840,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1850,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1850,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1850,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1850,ml_bamana_k,Bamana kingdom,Segou,capital inside another state
+1850,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1850,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1850,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1860,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1860,in_achik_1,Early A'chik,Garo Hills,capital inside another state
+1860,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1860,ml_bamana_k,Bamana kingdom,Segou,capital inside another state
+1860,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1860,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1860,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1870,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1870,in_achik_2,Late A'chik,Garo Hills,capital inside another state
+1870,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1870,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1870,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1870,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1880,fm_truk_1,Chuuk - Early Truk,Chuuk lagoon,less than a quarter of its area is free
+1880,in_achik_2,Late A'chik,Garo Hills,capital inside another state
+1880,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1880,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1880,ug_bunyoro_k_2,Bito Dynasty,Bunyoro,less than a quarter of its area is free
+1880,tr_ottoman_emp_4_copy,Yemen - Ottoman period,Sanaa,capital inside another state
+1880,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1880,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1890,fm_truk_2,Chuuk - Late Truk,Chuuk lagoon,no free land
+1890,in_achik_2,Late A'chik,Garo Hills,capital inside another state
+1890,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1890,pg_orokaiva_colonial,Orokaiva - Colonial,Oro Province (Papua New Guinea),capital inside another state
+1890,cn_hmong_1,Hmong - Late Qing,Guizhou hills,capital inside another state
+1890,ug_bunyoro_k_2,Bito Dynasty,Bunyoro,less than a quarter of its area is free
+1890,tr_ottoman_emp_4_copy,Yemen - Ottoman period,Sanaa,capital inside another state
+1890,si_early_modern_interior,Early Modern Sierra Leone,Sierra Leone interior,capital inside another state
+1890,gu_futa_jallon,Futa Jallon,Timbo,capital inside another state
+1890,ni_aro,Aro,Arochukwu,capital inside another state
+1890,ni_igala_k,Igala,Idah,capital inside another state
+1890,ni_nri_k,Ọ̀ràézè Ǹrì,Nri,capital inside another state
+1890,ni_benin_emp,Benin Empire,Benin City,capital inside another state
+1890,ni_wukari_fed,Wukari Federation,Wukari,capital inside another state
+1900,fm_truk_2,Chuuk - Late Truk,Chuuk lagoon,no free land
+1900,in_achik_2,Late A'chik,Garo Hills,capital inside another state
+1900,id_iban_2,Iban - Brooke Raj and Colonial,Kapuas basin (Borneo),capital inside another state
+1900,ru_sakha_late,Sakha - Late,Middle Lena (Yakutsk),capital inside another state
+1900,pg_orokaiva_colonial,Orokaiva - Colonial,Oro Province (Papua New Guinea),capital inside another state
+1900,cn_hmong_2,Hmong - Early Chinese,Guizhou hills,capital inside another state
+1900,tr_ottoman_emp_4_copy,Yemen - Ottoman period,Sanaa,capital inside another state
+1900,et_jimma_k,Kingdom of Jimma,Jiren (Jimma),capital inside another state
+1900,ni_aro,Aro,Arochukwu,capital inside another state
+1900,ni_igala_k,Igala,Idah,capital inside another state
+1900,ni_nri_k,Ọ̀ràézè Ǹrì,Nri,capital inside another state
+1900,tz_karagwe_k,Karagwe,Karagwe,capital inside another state
+1900,bu_burundi_k,Burundi,Burundi highlands,capital inside another state
+1900,ug_nkore_k_2,Nkore,Ankole,capital inside another state

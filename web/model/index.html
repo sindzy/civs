@@ -101,7 +101,7 @@ table.v td:first-child,table.v th:first-child{text-align:left}
       <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#hatchK)"/></svg>Partly imputed (T1)</div>
       <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#dotsK)"/></svg>Modelled estimate (T2)</div>
       <div class="sw"><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#linesK)"/></svg>Colony: shows its empire's score</div>
-      <div class="sw"><svg width="24" height="14"><circle cx="12" cy="7" r="6" fill="none" stroke="#111" stroke-opacity=".75" stroke-width="1.2"/><circle class="cf" cx="12" cy="7" r="5" stroke="#fff"/></svg>Coded state with no outline: circle at its approximate capital, size = population</div>
+      <div class="sw"><svg width="24" height="14"><rect class="cf" x="1" y="1" width="22" height="12" stroke="currentColor" stroke-dasharray="1.5 1.5"/></svg>Dotted edge: no outline in Cliopatria, approximate territory</div>
       <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg>State without a value</div>
       <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect class="cf" width="24" height="14"/><rect width="24" height="14" fill="url(#crossK)"/></svg>No state: rough estimate (T3)</div>
       <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#ebebeb"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg>No state: people per km² (0.1 to 30+)</div>
@@ -124,7 +124,7 @@ table.v td:first-child,table.v th:first-child{text-align:left}
     <p>Within each frame, a country's SPC1 tracks the size of its economy (r = 0.54 with total GDP, Maddison Project 2020) and how urban its people are (r = 0.31 with HYDE urban share, coded states). It barely tracks wealth per head (r = 0.12): before 1800 the richest places per head, such as the Low Countries and Italy, were small polities, and SPC1 rewards scale. Read it as a measure of how large and organised a society is, not how prosperous.</p></div>
   <div><h2>Method in brief</h2>
     <p>Gradient-boosted quantile regression, one model per measure, trained on every Seshat-coded polity in all 16 frames (2000 BCE to 1900 CE). Inputs: polygon area, HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. The 90 % ranges are widened so that 90 % of held-out values fall inside them, for whole held-out regions.</p>
-    <p>Cliopatria has no outline for about half of the states Seshat codes, mostly in Africa, the Americas and early periods. Those states appear as circles at an approximate capital or home region (placed by hand), sized by population and coloured like the polygons. Four Cliopatria outlines (Bornu, Mataram, the Russian Empire, the Sharifian Empire) lack a Seshat ID and are matched by name.</p>
+    <p>Cliopatria has no outline for about half of the states Seshat codes, mostly in Africa, the Americas and early periods. Where such a state's capital (placed by hand) lies on land no other state holds in that frame, it gets an approximate territory: a disc of its coded area around the capital, cut back to land that no outlined state holds, and split with unoutlined neighbours by nearest capital. Where the capital lies inside another state's outline, as with Sakha inside the Russian Empire, it is not drawn: on this map no land belongs to two states in the same year. Cliopatria's few double claims (enclaves such as the Comtat Venaissin) go to the smaller state. Four Cliopatria outlines (Bornu, Mataram, the Russian Empire, the Sharifian Empire) lack a Seshat ID and are matched by name.</p>
     <p>Modelled states are smoothed over time: where the same polygon exists in neighbouring frames up to 200 years apart, its estimate is averaged with them (weights ¼, ½, ¼). This changes SPC1 by 0.1 on average. Frames are uneven: every 500 years before 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only; decade frames are predicted with it, using HYDE's decadal population and Cliopatria's borders for that year. Seshat codes most values once per polity, so coded scores change only when a polity begins or ends. The 1500 BCE and 500 BCE population layers are interpolated by HYDE.</p>
     <p>Land with no state polygon gets a rough SPC1 estimate per 2° cell, from local population density and nearby states. It is trained on ethnographic societies (mostly described 1850 to 1950) and assumes the link between density and complexity held earlier too. On held-out regions its typical error is 1.3 points; guessing the average gives 1.4. Treat it as "small-scale society" versus "chiefdom-like", not as a precise score. Other measures show population density there instead.</p>
     <p>Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on 23 societies that both sources describe. The two still differ by about 1.2 SPC1 points for the same society.</p></div>
@@ -163,10 +163,7 @@ for(const s of ["","K"]){
 }
 const clip=defs.append("clipPath").attr("id","landclip");
 const proj=d3.geoEqualEarth(),path=d3.geoPath(proj);
-const zoom=d3.zoom().scaleExtent([1,12]).on("zoom",e=>{curK=e.transform.k;g.attr("transform",e.transform);g.selectAll(".st").attr("stroke-width",.6/curK);sizePts()});
-// coded states with no Cliopatria outline: circle at the approximate capital, area proportional to population
-const PR=d3.scaleSqrt([3,8],[3,13]).clamp(true),prad=p=>PR(p.v.PolPop??4);
-const sizePts=()=>{g.selectAll(".pto").attr("r",p=>(prad(p)+1)/curK).attr("stroke-width",1.2/curK);g.selectAll(".pti").attr("r",p=>prad(p)/curK).attr("stroke-width",1/curK)};
+const zoom=d3.zoom().scaleExtent([1,12]).on("zoom",e=>{curK=e.transform.k;g.attr("transform",e.transform);g.selectAll(".st").attr("stroke-width",.6/curK)});
 svg.call(zoom);
 $("zin").onclick=()=>svg.transition().call(zoom.scaleBy,1.6);$("zout").onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
 const lvl=p=>p.tier==="T0"?0:p.tier==="T1"?1:p.tier==="T2"?2:9;
@@ -199,16 +196,9 @@ function draw(){
     .attr("fill",f=>{const p=f.properties;return shown(p)?c(p.v[dim]):(show>=3?"none":"var(--land)")})
 
     .attr("stroke",f=>{const p=f.properties;return !shown(p)?"var(--uncoded)":"var(--edge)"})
-    .attr("stroke-dasharray",f=>shown(f.properties)?null:"3 2").attr("stroke-width",.6/curK);
+    .attr("stroke-dasharray",f=>!shown(f.properties)?"3 2":f.properties.approx?"1.5 1.5":null).attr("stroke-width",.6/curK);
   g.append("g").attr("pointer-events","none").selectAll("path").data(fs.filter(f=>shown(f.properties)&&(f.properties.colony_of||imputed(f.properties)))).join("path")
     .attr("d",path).attr("fill",f=>f.properties.colony_of?"url(#lines)":f.properties.tier==="T2"?"url(#dots)":"url(#hatch)");
-  const pts=(data.points||[]).filter(shown).sort((a,b)=>b.v.PolPop-a.v.PolPop),pg=g.append("g");
-  for(const p of pts){const [x,y]=proj([p.lon,p.lat]),q=pg.append("g").datum(p).attr("transform",`translate(${x},${y})`).style("cursor","pointer")
-      .on("mousemove",e=>tip(e,p)).on("click",e=>tip(e,p)).on("mouseleave",hide);
-    q.append("circle").datum(p).attr("class","pto").attr("fill","none").attr("stroke","#111").attr("stroke-opacity",.75);
-    q.append("circle").datum(p).attr("class","pti").attr("fill",c(p.v[dim])).attr("stroke","#fff");
-    if(imputed(p))q.append("circle").datum(p).attr("class","pti").attr("fill","url(#hatch)").attr("stroke","none").attr("pointer-events","none")}
-  sizePts();
   base.style("cursor","pointer").on("mousemove",(e,f)=>tip(e,f.properties)).on("click",(e,f)=>tip(e,f.properties)).on("mouseleave",hide);
   legend(c);register(c);
 }
@@ -221,7 +211,7 @@ function cellTip(e,p){let h=`<strong>No state polygon</strong><span class="m">2�
   place(e,h)}
 function tip(e,p){
   const nm=DIMS.find(d=>d[0]===dim)[1];
-  let h=`<strong>${esc(p.name)}</strong><span class="m">${esc(yl(data.year))} · ${p.place?"no outline in Cliopatria; circle at "+esc(p.place)+" (approximate)":esc(Math.round(p.area_km2).toLocaleString())+" km² polygon"}${p.region?" · "+esc(p.region):""}</span><br>`;
+  let h=`<strong>${esc(p.name)}</strong><span class="m">${esc(yl(data.year))} · ${p.approx?"no outline in Cliopatria; approximate territory around "+esc(p.place):esc(Math.round(p.area_km2).toLocaleString())+" km² polygon"}${p.region?" · "+esc(p.region):""}</span><br>`;
   if(!p.v||p.v[dim]==null){h+="No value for this state.";return place(e,h)}
   const v=p.v[dim],imp=imputed(p);
   h+=`${esc(nm)}: <b>${esc(fmt(dim,v))}</b>`;
@@ -248,7 +238,7 @@ function legend(c){
 }
 function register(c){
   const seen=new Map();
-  for(const p of [...data.features.map(f=>f.properties),...(data.points||[]).map(p=>({...p,area_km2:0}))]){if(!shown(p))continue;const k=p.seshat_id&&p.tier!=="T2"?p.seshat_id:p.name;if(!seen.has(k)||p.area_km2>seen.get(k).area_km2)seen.set(k,p)}
+  for(const f of data.features){const p=f.properties;if(!shown(p))continue;const k=p.seshat_id&&p.tier!=="T2"?p.seshat_id:p.name;if(!seen.has(k)||p.area_km2>seen.get(k).area_km2)seen.set(k,p)}
   const rows=[...seen.values()].sort((a,b)=>b.v[dim]-a.v[dim]);
   const [a,b]=c.domain(),x=v=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
   $("reg").innerHTML=rows.length?rows.map(p=>{const imp=imputed(p),lo=imp&&p.lo[dim]!=null?p.lo[dim]:p.v[dim],hi=imp&&p.hi[dim]!=null?p.hi[dim]:p.v[dim];
@@ -260,7 +250,7 @@ $("show").onchange=e=>{show=+e.target.value;draw()};
 $("scale").onchange=e=>{scaleMode=e.target.value;draw()};
 function frameText(){const f=meta.frames[fi],t=f.tiers;
   $("yr").textContent=yl(f.year);
-  $("fr").innerHTML=`${t.T0} coded, ${t.T1} partly imputed, ${t.T2} modelled states`+(t.points?`, ${t.points} coded states without an outline (circles)`:"")+". "+(f.equinox_r!=null?`Coded SPC1 agrees with Seshat's published scores at r = ${f.equinox_r} (${f.equinox_n} states).`:"No published Seshat scores to compare at this date.")}
+  $("fr").innerHTML=`${t.T0} coded, ${t.T1} partly imputed, ${t.T2} modelled states`+(t.approx?` (${t.approx} of the coded ones with an approximate territory)`:"")+". "+(f.equinox_r!=null?`Coded SPC1 agrees with Seshat's published scores at r = ${f.equinox_r} (${f.equinox_n} states).`:"No published Seshat scores to compare at this date.")}
 function go(i){fi=i;$("slider").value=i;frameText();$("status")&&($("status").textContent="Loading "+yl(meta.frames[i].year)+"…");
   return load(i).then(d=>{if(fi!==i)return;data=d;const s=$("status");if(s)s.remove();draw();if(i+1<meta.frames.length)load(i+1)})}
 function stop(){clearTimeout(timer);timer=null;$("play").textContent="▶ Play";$("play").setAttribute("aria-pressed","false")}
