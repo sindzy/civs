@@ -8,6 +8,8 @@ from pathlib import Path
 
 import geopandas as gpd
 import netCDF4
+import re
+
 import numpy as np
 import pandas as pd
 from rasterio.features import rasterize
@@ -72,6 +74,11 @@ def region_grid() -> np.ndarray:
     return out
 
 
+def stem(pid: str) -> str:
+    """Polity ID without its phase number: gb_british_emp_2 -> gb_british_emp."""
+    return re.sub(r"_\d+$", "", pid) if isinstance(pid, str) else ""
+
+
 def active_polygons(clio, panel_ids_by_year, y):
     act = clio[(clio.FromYear <= y) & (clio.ToYear >= y) & (clio.Type == "POLITY")].copy()
     composites = act[act.Name.str.startswith("(")]
@@ -83,6 +90,12 @@ def active_polygons(clio, panel_ids_by_year, y):
         for i in ids:
             if i in ok:
                 return i
+        # Cliopatria often lists one phase of a polity (gb_british_emp_1) for years Seshat assigns to the next
+        # phase (gb_british_emp_2): accept another phase of the same polity that is coded in this year
+        for i in ids:
+            sib = sorted(j for j in ok if stem(j) == stem(i))
+            if sib:
+                return sib[0]
         return None
 
     act["seshat_id"] = act.SeshatID.fillna("").apply(pick)
@@ -140,7 +153,7 @@ def main():
         dens = {}
         for _, r in act.iterrows():
             px = rasterize([(r.geometry, 1)], out_shape=SHAPE, transform=TRANSFORM, dtype="uint8") == 1 \
-                if r.composite_id and r.seshat_id and r.composite_id.split(";")[0] == r.seshat_id else None
+                if r.composite_id and r.seshat_id and stem(r.composite_id.split(";")[0]) == stem(r.seshat_id) else None
             if px is not None and px.any():
                 dens[r.Name] = pop[px].sum() / max(PIX_KM2[px].sum(), 1)
         act["colony_of"] = None
@@ -153,6 +166,10 @@ def main():
                 if nm != core:
                     act.loc[act.Name == nm, "colony_of"] = comp.strip("()")
 
+        # colonies that Cliopatria draws without a parent (Danish Greenland, the First French colonial empire)
+        man = pd.read_csv(ROOT / "data/manual/colonies.csv").set_index("name").colony_of
+        hit = act.Name.isin(man.index) & act.colony_of.isna()
+        act.loc[hit, "colony_of"] = act.loc[hit, "Name"].map(man)
         reg_pop = np.zeros((n, len(REGIONS)))
         for k in range(len(REGIONS)):
             mk = (RG.ravel() == k)
