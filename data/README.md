@@ -3,8 +3,9 @@
 | Folder | Contents | In git? |
 |---|---|---|
 | `raw/` | Untouched downloads, one subfolder per source | No (gitignored) |
-| `interim/` | Joined tables and per-year polygons made by `src/` | Yes, while small |
-| `processed/` | Final per-frame TopoJSON and estimates for `web/` | Yes |
+| `interim/` | Joined tables made by `src/`; the large parquet files under `interim/model/` are rebuilt by the pipeline | Small files only |
+| `manual/` | Hand-placed capitals (`polity_locations.csv`, `nga_locations.csv`) and colonies Cliopatria draws without a parent (`colonies.csv`) | Yes |
+| `processed/` | Unused; the map's frames are written to `web/model/` by `src.model.export_map` | – |
 
 ## raw/ layout
 
