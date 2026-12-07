@@ -1,21 +1,59 @@
-# civs
+# CIVS: social complexity, 2000 BCE to 1900 CE
 
-World map of social complexity, 2000 BCE–1900 CE, on Seshat's scale, with modelled values for gaps, clearly labelled by provenance tier.
+An interactive world map of social complexity, 2000 BCE to 1900 CE, on the scale of the Seshat Global History Databank. Where Seshat has no data, the map shows model estimates. Each estimate is labelled by how it was obtained and comes with a 90 % range.
 
-Status: **phase 1 (data recon) done, awaiting review.** See `reports/coverage.md` and `reports/data-issues.md`.
+- **Map:** https://claude.ai/artifact/UV2Jbd3EUmqXbqr3fRu6hn
+- **Method article:** https://claude.ai/artifact/RcHKPgZKGGX56zBXUrwfp8 (method, validation, and the choices made where things got complicated)
+
+## What the map shows
+
+SPC1 is the first principal component of nine complexity characteristics coded in Seshat: population, territory, capital size, hierarchy, government, infrastructure, writing, texts and money (Turchin et al. 2018). Every area on the map has one of four provenance tiers:
+
+| Tier | Meaning |
+|---|---|
+| T0 | Coded in Seshat |
+| T1 | Coded in Seshat, with missing variables imputed (20 draws) |
+| T2 | State not coded in Seshat; estimated by gradient-boosted quantile regression with a conformal 90 % range |
+| T3 | Land without a state; rough estimate from population density, trained with ethnographic societies (D-PLACE) |
+
+There are 34 frames: every 500 years to 1000 CE, every century to 1700, then every 10 years to 1900. The model is trained on the century frames only.
 
 ## Run
 
 ```
-pip install -r requirements.txt
-python -m src.recon.coverage
+pip install -r requirements.txt          # Python 3.13
+python -m src.recon.coverage             # phase 1: coverage reports
+python -m src.model.panel                # Seshat panel with imputation
+python -m src.model.units                # map units per frame (Cliopatria x HYDE)
+python -m src.model.extrapolate          # cross-validation (about 9 min)
+python -m src.model.predict_all          # T2 and T3 predictions
+python -m src.model.export_map           # web/model/frames/*.json, meta.json, land.json
+python -m pytest -q tests                # data sanity tests
+(cd web/model && python -m http.server 8766) & node tests/render_check.js   # draws all frames in a browser
 ```
 
-Raw data goes in `data/raw/` (gitignored); sources and URLs are listed in `reports/coverage.md`.
+Raw data goes in `data/raw/` and is not committed. Sources and download notes are in `data/README.md`; HYDE must be downloaded by hand.
 
-## Data credits and licences
+## Layout
 
-- **Seshat Global History Databank** (Equinox-2020, Polaris-2026, API): CC BY-NC-SA, **non-commercial use only**. Turchin et al. 2018, *PNAS* 115(2):E144–E151.
-- **Cliopatria**: Bennett et al. 2025, *Scientific Data*, doi:10.1038/s41597-025-04516-9. CC BY 4.0.
-- **HYDE 3.3**: Klein Goldewijk et al., Utrecht University, doi:10.24416/UU01-AEZZIT. CC BY 4.0.
+| Path | Contents |
+|---|---|
+| `src/recon/` | Phase 1: coverage of Seshat, Cliopatria and HYDE |
+| `src/model/` | Panel, map units, model, ethnographic data, checks against other data, map export |
+| `data/manual/` | Hand-placed capitals for polities that have no outline in Cliopatria |
+| `reports/` | Coverage, data issues, model results, outside checks, polities left off the map |
+| `web/model/` | The map page and its data |
+| `tests/` | Data sanity tests and the browser render check |
+
+## Data sources and licences
+
+The map and the derived data in this repository build on the sources below. Seshat data is share-alike and non-commercial, so derived data from it must be shared under the same terms (CC BY-NC-SA 4.0).
+
+- **Seshat Global History Databank** (Polaris-2026, Equinox-2020): CC BY-NC-SA 4.0, non-commercial use only. https://seshat-db.com. Turchin, P., et al. (2018). Quantitative historical analysis uncovers a single dimension of complexity that structures global variation in human social organization. *PNAS* 115(2), E144–E151. doi:10.1073/pnas.1708800115
+- **Cliopatria**: Bennett, J. S., et al. (2025). *Scientific Data*. doi:10.1038/s41597-025-04516-9. CC BY 4.0.
+- **HYDE 3.3**: Klein Goldewijk, K., et al. Utrecht University. doi:10.24416/UU01-AEZZIT. CC BY 4.0.
+- **D-PLACE** (Ethnographic Atlas, Standard Cross-Cultural Sample): Kirby, K. R., et al. (2016). *PLoS ONE* 11(7), e0158391. CC BY-NC 4.0.
+- **Maddison Project Database 2020**: Bolt, J., and van Zanden, J. L. (2020). University of Groningen. CC BY 4.0.
 - **Natural Earth**: public domain.
+
+Scores are on Seshat's scale. They measure scale and organisation, and are not a ranking of civilisations.
