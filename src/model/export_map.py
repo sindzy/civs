@@ -40,6 +40,30 @@ NAME_LINKS = {"Bornu Empire": ["ni_bornu_emp"], "Mataram Sultanate": ["id_matara
               "Russian Empire": ["ru_romanov_dyn_2", "ru_romanov_dyn_1"], "Sharifian Empire": ["mo_alawi_dyn_1"]}
 # coded polities never drawn as points: composite empires whose parts are drawn already
 NO_POINT = {"gb_british_emp_1", "gb_british_emp_2", "at_austro_hungarian_emp"}
+# colonies (second review): territory ruled directly from the metropole shows the empire's score, hatched; protectorates,
+# company lands and trading forts (data/manual/colony_rules.csv, or any colony outline under POST_KM2) get no score
+POST_KM2 = 30_000
+FRAGMENT_SHARE = 0.1  # an outline under this share of the same Cliopatria polity's largest extent is labelled a fragment
+# colony_of names whose empire is drawn under another name in some frames
+EMPIRE_ALIASES = {"Belgium": ["Kingdom of Belgium"], "Denmark-Norway": ["Denmark"], "French Republic": ["French Consulate"]}
+FRAGMENT_KM2 = 20_000  # ...and is small in absolute terms (a shrunken empire such as the late Mughals is not a fragment)
+PHASE_JUMP = 0.5  # SPC1 change at a Seshat phase boundary worth a tooltip note
+PREV = {}  # Cliopatria name -> (seshat id, Seshat name, SPC1) in the previous frame, for phase-boundary notes
+
+
+def colony_rule(name, area_km2, rules):
+    if name in rules.index:
+        return rules[name]
+    return "post" if area_km2 < POST_KM2 else "direct"
+
+
+def missing_state(q50, density, urban_share):
+    """A stateless cell estimated above what societies without a state reach is called a probable missing state only
+    with a signal independent of that estimate (MAE 1.3 cannot decide it alone; second review): dense settlement
+    (50+ people per km2) or 10+ per km2 with at least 2 % urban. The rest keep their estimate, marked as above the
+    stateless range."""
+    above = q50 > STATELESS_MAX
+    return above & ((density >= 50) | ((density >= 10) & (urban_share >= 0.02))), above
 
 
 def locations():
@@ -75,7 +99,11 @@ def review_numbers():
     r = R[R.target == "SPC1"].set_index(["scheme", "model"])
     return {"lin2_region": r3(r.loc[("region", "lin2"), "MAE"]), "gbm_time": r3(r.loc[("time", "gbmV1"), "MAE"]),
             "mean_time": r3(r.loc[("time", "mean"), "MAE"]), "lin2_time": r3(r.loc[("time", "lin2"), "MAE"]),
-            "n_time": int(r.loc[("time", "gbmV1"), "n"])}
+            "n_time": int(r.loc[("time", "gbmV1"), "n"]), "gbm2_time": r3(r.loc[("time", "gbm2"), "MAE"]),
+            "gbm_time_new": r3(r.loc[("time, no earlier phase in training", "gbmV1"), "MAE"]),
+            "mean_time_new": r3(r.loc[("time, no earlier phase in training", "mean"), "MAE"]),
+            "n_time_new": int(r.loc[("time, no earlier phase in training", "gbmV1"), "n"]),
+            "n_time_am": int(r.loc[("time, Americas", "gbmV1"), "n"])}
 
 
 def skill():
@@ -91,8 +119,13 @@ def region_errors():
     map uses (global conformal margin, or the region's own where larger; src.model.predict_all.region_margins)."""
     from src.model.extrapolate import conformal_q
     from src.model.predict_all import ETHNO_REGIONS
+    from src.model.predict_all import ethno_gate
     cv0 = pd.read_csv(D / "cv_region_predictions.csv")
-    cve = pd.read_csv(D / "ethno_cv_all_w.25.csv")  # the map uses the Seshat + ethnography model here
+    cve = pd.read_csv(D / "ethno_cv_all_w.25.csv")  # the map uses the Seshat + ethnography model for indigenous polities
+    cve = cve.merge(cv0[["unit", "year", "polity_id"]], on=["unit", "year"], how="left")
+    gate = ethno_gate(cve.region.values, cve.year.values, [[str(i)] for i in cve.polity_id])
+    alt = cv0.set_index(["unit", "year"]).loc[list(zip(cve.unit[~gate], cve.year[~gate]))].reset_index()
+    cve = pd.concat([cve[gate], alt[cve.columns]], ignore_index=True)
     rows = {}
     for src_cv, regs in ((cv0, sorted(set(cv0.region) - set(ETHNO_REGIONS))), (cve, ETHNO_REGIONS)):
         q = conformal_q(src_cv, "SPC1")
@@ -146,7 +179,7 @@ def stateless_max():
 STATELESS_MAX = None
 
 
-def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
+def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped, rules, maxarea):
     pan = panel[panel.year == y].set_index("polity_id")
     u = U[U.year == y].set_index("unit")
     pred = P[P.year == y].set_index("unit")
@@ -165,9 +198,13 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
         if sid not in pan.index:
             sid = next((c for c in NAME_LINKS.get(g.Name, []) if c in pan.index), sid)
         if p["colony_of"]:
-            # a colony gets no score of its own: Seshat codes the empire as a whole, and its score says little
-            # about the colony (Bahrain is not as complex as the British Empire); no model estimate either
-            p.update({"tier": "colony", "empire_spc1": r3(pan.loc[sid, "SPC1"]) if sid in pan.index else None})
+            # a colony gets no model estimate of its own. Ruled directly, it is part of the empire Seshat codes and shows
+            # that score (hatched); a protectorate, company land or fort is not (Bahrain is not the British Empire)
+            rule = colony_rule(g.Name, p["area_km2"], rules)
+            p.update({"tier": "colony", "rule": rule, "empire_spc1": r3(pan.loc[sid, "SPC1"]) if sid in pan.index else None})
+            if rule == "direct" and sid in pan.index:
+                cp = coded_props(sid, pan.loc[sid], tiers)
+                p.update({k_: cp[k_] for k_ in ("v", "lo", "hi", "seshat_id", "seshat_name")})
         elif sid in pan.index:
             p.update(coded_props(sid, pan.loc[sid], tiers))
             if sid != g.seshat_id:
@@ -184,9 +221,24 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
                           "spc1_with_region": None})
         else:
             continue
+        mx = maxarea.get(g.Name)
+        if mx and p["area_km2"] < FRAGMENT_SHARE * mx and p["area_km2"] < FRAGMENT_KM2 and p["tier"] != "colony":
+            p["fragment_of_km2"] = round(mx)
         counts[p["tier"]] += 1
         shapes.append(g.geometry)
         feats.append({"type": "Feature", "properties": p, "geometry": rounded(mapping(geom))})
+    byname = {f["properties"]["name"]: f["properties"] for f in feats if f["properties"].get("v") and f["properties"]["tier"] != "colony"}
+    for f in feats:
+        p = f["properties"]
+        if p["tier"] != "colony" or p["rule"] != "direct" or p.get("v"):
+            continue
+        e = next((byname[n] for n in [p["colony_of"]] + EMPIRE_ALIASES.get(p["colony_of"], []) if n in byname), None)
+        if e is None:  # another directly ruled colony of the same empire that has the empire's coded value
+            e = next((f2["properties"] for f2 in feats if f2["properties"]["tier"] == "colony" and f2["properties"].get("seshat_name")
+                      and f2["properties"]["colony_of"] == p["colony_of"]), None)
+        if e is not None:
+            p.update({"v": e["v"], "lo": e["lo"], "hi": e["hi"], "empire_tier": e.get("empire_tier") or e["tier"],
+                      "seshat_name": e.get("seshat_name") if e["tier"] == "colony" else None})
     # coded polities with no outline in this frame: an approximate territory around the capital, on free land only
     drawn = {f["properties"].get("seshat_id") for f in feats if f["properties"]["tier"] in ("T0", "T1")}
     taken = unary_union([g.buffer(0) for g in shapes])
@@ -221,13 +273,26 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped):
         counts["approx"] = counts.get("approx", 0) + 1
         feats.append({"type": "Feature", "properties": p, "geometry": rounded(mapping(geom))})
     c = C[C.year == y]
-    # a cell estimated above what societies without a state reach (95th percentile of ethnographic societies with
-    # at most two levels above the community) is probably under a state missing from the borders data, e.g.
-    # around Delhi in 1300 (review): it gets no T3 score
+    # STATELESS_MAX: 95th percentile SPC1 of ethnographic societies with at most two levels above the community.
+    # sl = probably under a state missing from the borders data (no score, e.g. around Delhi in 1300); ab = estimate
+    # above the stateless range without such a signal (kept, marked)
+    sl, ab = missing_state(c.SPC1_q50.values, (c["pop"] / c.km2).values, c.urban_share.values)
     cells = [[round(float(a), 1), round(float(b), 1), r3(pp / k), round(float(m), 2), round(float(lo), 2), round(float(hi), 2), int(o),
-              int(m > STATELESS_MAX)]
-             for a, b, pp, k, m, lo, hi, o in zip(c.lon, c.lat, c["pop"], c.km2, c.SPC1_q50, c.SPC1_q05, c.SPC1_q95, c.outside_training)]
-    counts["T3_state_like"] = sum(x[-1] for x in cells)
+              int(s_), int(a_ and not s_)]
+             for a, b, pp, k, m, lo, hi, o, s_, a_ in zip(c.lon, c.lat, c["pop"], c.km2, c.SPC1_q50, c.SPC1_q05, c.SPC1_q95,
+                                                          c.outside_training, sl, ab)]
+    counts["T3_state_like"] = sum(x[7] for x in cells)
+    counts["T3_above_range"] = sum(x[8] for x in cells)
+    # Seshat phase boundaries: a coded polity whose previous frame was coded under another phase can jump (Russia 1780)
+    for f in feats:
+        p = f["properties"]
+        if p["tier"] in ("T0", "T1") and p["name"] in PREV:
+            sid0, nm0, v0 = PREV[p["name"]]
+            if sid0 != p["seshat_id"] and v0 is not None and p["v"]["SPC1"] is not None and abs(p["v"]["SPC1"] - v0) >= PHASE_JUMP:
+                p.update({"phase_from": nm0, "phase_delta": r3(p["v"]["SPC1"] - v0)})
+    PREV.clear()
+    PREV.update({f["properties"]["name"]: (f["properties"]["seshat_id"], f["properties"].get("seshat_name"), f["properties"]["v"]["SPC1"])
+                 for f in feats if f["properties"]["tier"] in ("T0", "T1")})
     pol = pan[["start_year", "end_year", "homeNGA"]]
     eqy = eq.assign(Time=eq.Time.replace(0, 1))  # Equinox has no year 0 vs our 1 CE: treat 0 as 1
     chk = check_equinox(eqy, pan[["SPC1"]], pol, y)
@@ -243,6 +308,13 @@ def main():
     panel = pd.read_parquet(D / "panel.parquet")
     tiers = seshat_cc_coverage().set_index("polity_id").tier
     U, P, C = (pd.read_parquet(D / f) for f in ("units.parquet", "pred_units_all.parquet", "pred_cells_all.parquet"))
+    C = C.merge(pd.read_parquet(D / "cells.parquet")[["cell", "year", "urban_share"]], on=["cell", "year"], how="left")
+    rules = pd.read_csv(MAN / "colony_rules.csv").set_index("name").rule
+    maxarea = {}
+    for y in YEARS:
+        gg = pd.read_parquet(D / f"unit_geoms_{y}.parquet", columns=["Name", "Area"])
+        for n_, a_ in gg.groupby("Name").Area.sum().items():
+            maxarea[n_] = max(maxarea.get(n_, 0), a_)
     reg_err = region_errors()
     eq = pd.read_excel(RAW / "seshat_equinox/Equinox_on_GitHub_June9_2022.xlsx", "SPC_MilTech")
     global STATELESS_MAX
@@ -250,7 +322,7 @@ def main():
     frames, locs, dropped = [], locations(), []
     land = unary_union(gpd.read_file(RAW / "naturalearth/ne_50m_land.shp").geometry)
     for y in YEARS:
-        f = frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped)
+        f = frame(y, panel, tiers, U, P, C, reg_err, eq, locs, land, dropped, rules, maxarea)
         print(f)
         frames.append(f)
     pd.DataFrame(dropped).to_csv(ROOT / "reports/unplaced_polities.csv", index=False)

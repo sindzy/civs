@@ -16,3 +16,16 @@ Numbers from `python -m src.model.review` (reports/review.md) and `src.model.ext
 | Outside checks not independent | Agreed; the page now says so and points to the over-time test. |
 
 Not done: T0 uncertainty still uses Seshat's coded midpoints (ranges collapsed); a fuller treatment would sample Seshat's coded ranges.
+
+## Second review (2026-12-07)
+
+| Point | Response |
+|---|---|
+| 1. Americas sent to the ethnographic model by region | Now by who ruled: indigenous American states only, meaning all before 1500 and, after it, those listed in `data/manual/indigenous_americas.csv` (Itza, Haudenosaunee, Hawaii, Shuar...; `predict_all.ethno_gate`). Colonial states and republics use the Seshat-only model: Haiti, El Salvador, Uruguay and the others are no longer in chiefdom range. The map's region check scores the Americas the same way. |
+| 2. "Too dense to be stateless" cells mostly not dense | A cell is hidden as a probable missing state only with an independent signal: estimate above −1.26 and 50+ people per km², or 10+ with at least 2 % urban (`export_map.missing_state`). That is about 1,000 cell-frames instead of 14,640; none in the Papua New Guinea highlands or Amazonia. The rest keep their estimate, flagged in the tooltip as above the stateless range. |
+| 3. Colony rule too broad | Split: directly ruled colonies show the empire's value with the lined texture; protectorates, company lands and trading posts (`data/manual/colony_rules.csv`, or colonial outlines under 30,000 km²) get no value. |
+| 4. Over-time caveats | `review.py --summary` adds the 108 Polaris additions with no earlier phase in training (gbmV1 0.71, mean 0.81) and the count of American units (4). The page, README and article now say the over-time edge comes from neighbouring and earlier coded polities, since lin2 and gbm2 do no better than the mean there, and that 4 American polities cannot judge the ethnographic model. |
+| Renames break smoothing | Smoothing links outlines in adjacent frames that share at least half of each other's area (`predict_all.links`), so renamed states smooth together; coded neighbours count, carried values are not smoothed. |
+| Fragments carry their parent's name | Outlines under a tenth of the same polity's largest extent are labelled "(fragment)" with a tooltip note. |
+| Phase boundaries as jumps | Coded features whose previous frame was a different Seshat phase carry `phase_from`/`phase_delta`; the tooltip says coded values jump at phase boundaries. |
+| Carry rule jump and validation mismatch | Validation now uses the nearest coded frame, as the map does. Carry runs before smoothing, so neighbours of carried frames are pulled toward them. The rule's error is the same at 100–200 years as within 100 (0.60, 52 pairs), so its window is now 200 years: Norway 1100 is carried from 1300 instead of modelled at 1.6. |

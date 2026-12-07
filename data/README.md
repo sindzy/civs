@@ -4,7 +4,7 @@
 |---|---|---|
 | `raw/` | Untouched downloads, one subfolder per source | No (gitignored) |
 | `interim/` | Joined tables made by `src/`; the large parquet files under `interim/model/` are rebuilt by the pipeline | Small files only |
-| `manual/` | Hand-placed capitals (`polity_locations.csv`, `nga_locations.csv`) and colonies Cliopatria draws without a parent (`colonies.csv`) | Yes |
+| `manual/` | Hand-placed capitals (`polity_locations.csv`, `nga_locations.csv`) and colonies Cliopatria draws without a parent (`colonies.csv`); how each colony was ruled (`colony_rules.csv`); indigenous American polities after 1500 (`indigenous_americas.csv`) | Yes |
 | `processed/` | Unused; the map's frames are written to `web/model/` by `src.model.export_map` | – |
 
 ## raw/ layout
