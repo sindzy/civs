@@ -25,6 +25,10 @@ def r3(x):
 
 def region_errors():
     cv = pd.read_csv(D / "cv_region_predictions.csv")
+    # the map uses the Seshat + ethnography model in these regions, so report its held-out errors there
+    from src.model.predict_all import ETHNO_REGIONS
+    cve = pd.read_csv(D / "ethno_cv_all_w.25.csv")
+    cv = pd.concat([cv[~cv.region.isin(ETHNO_REGIONS)], cve[cve.region.isin(ETHNO_REGIONS)]])
     return cv.groupby("region").apply(lambda g: pd.Series({
         "mae": (g.SPC1_q50 - g.SPC1).abs().mean(), "bias": (g.SPC1_q50 - g.SPC1).mean(),
         "cov": ((g.SPC1 >= g.SPC1_q05) & (g.SPC1 <= g.SPC1_q95)).mean(), "n": len(g)}), include_groups=False)
@@ -56,13 +60,14 @@ def frame(y, panel, tiers, U, P, C, reg_err, eq):
                       "v": {c: r3(q[f"{c}_q50"]) for c in DIMS}, "lo": {c: r3(q[f"{c}_q05"]) for c in DIMS},
                       "hi": {c: r3(q[f"{c}_q95"]) for c in DIMS},
                       "spc1_with_region": r3(q.SPC1_with_region), "smooth": r3(q.SPC1_smooth_delta),
-                      "outside": bool(q.outside_training)})
+                      "outside": bool(q.outside_training), "ethno": q.model == "seshat+ethnography"})
         else:
             continue
         counts[p["tier"]] += 1
         feats.append({"type": "Feature", "properties": p, "geometry": rounded(mapping(geom))})
     c = C[C.year == y]
-    cells = [[round(float(a), 1), round(float(b), 1), r3(pp / k)] for a, b, pp, k in zip(c.lon, c.lat, c["pop"], c.km2)]
+    cells = [[round(float(a), 1), round(float(b), 1), r3(pp / k), round(float(m), 2), round(float(lo), 2), round(float(hi), 2), int(o)]
+             for a, b, pp, k, m, lo, hi, o in zip(c.lon, c.lat, c["pop"], c.km2, c.SPC1_q50, c.SPC1_q05, c.SPC1_q95, c.outside_training)]
     pol = pan[["start_year", "end_year", "homeNGA"]]
     eqy = eq.assign(Time=eq.Time.replace(0, 1))  # Equinox has no year 0 vs our 1 CE: treat 0 as 1
     chk = check_equinox(eqy, pan[["SPC1"]], pol, y)
@@ -77,7 +82,7 @@ def main():
     (OUT / "frames").mkdir(parents=True, exist_ok=True)
     panel = pd.read_parquet(D / "panel.parquet")
     tiers = seshat_cc_coverage().set_index("polity_id").tier
-    U, P, C = (pd.read_parquet(D / f) for f in ("units.parquet", "pred_units_all.parquet", "cells.parquet"))
+    U, P, C = (pd.read_parquet(D / f) for f in ("units.parquet", "pred_units_all.parquet", "pred_cells_all.parquet"))
     reg_err = region_errors()
     eq = pd.read_excel(RAW / "seshat_equinox/Equinox_on_GitHub_June9_2022.xlsx", "SPC_MilTech")
     frames = []
@@ -92,7 +97,9 @@ def main():
             "validation": {s: {"mae": r3(m.loc[s, "MAE"]), "baseline": r3(m.loc[s, "MAE_mean_baseline"]),
                                "cov_raw": r3(m.loc[s, "coverage_90"])} for s in m.index},
             "region_check": {k: {"mae": r3(v.mae), "bias": r3(v.bias), "cov": r3(v["cov"]), "n": int(v.n)}
-                             for k, v in reg_err.iterrows()}}
+                             for k, v in reg_err.iterrows()},
+            "region_check_seshat_only": {"Americas": {"mae": 2.29, "bias": 1.98}},
+            "t3": {"mae": 1.28, "baseline": 1.43, "bias": -0.19, "mae_low_seshat": 0.98, "mae_low_seshat_before": 3.68}}
     (OUT / "meta.json").write_text(json.dumps(meta, separators=(",", ":"), allow_nan=False))
     land = gpd.read_file(RAW / "naturalearth/ne_50m_land.shp").clip(box(-180, -60, 180, 90))
     lj = {"type": "FeatureCollection", "features": [

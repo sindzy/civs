@@ -35,7 +35,7 @@ aside{padding:18px 20px;border-left:1px solid var(--rule);background:var(--panel
 .ramp{height:12px;border-radius:3px}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:4px}
 .sw{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
-.sw svg{flex:none}
+.sw svg{flex:none}.sw[hidden]{display:none}
 .reg{display:flex;flex-direction:column;gap:2px}
 .row{display:grid;grid-template-columns:9em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px;padding:2px 0}
 .row b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -74,13 +74,13 @@ table.v td:first-child,table.v th:first-child{text-align:left}
 <header class="top">
   <div>
     <h1>Social complexity, 2000 BCE to 1900 CE, with estimates for the gaps</h1>
-    <p class="sub">Seshat-coded states on the Turchin 2018 scale, plus model estimates for uncoded states. Texture shows how each value was obtained. Land with no state shows population only: the model failed its test there.</p>
+    <p class="sub">Seshat-coded states on the Turchin 2018 scale, plus model estimates for uncoded states. Texture shows how each value was obtained. Land without a state gets a rough estimate learned from ethnographic societies.</p>
   </div>
   <div class="ctl">
     <div><label for="dim">Measure</label><select id="dim"></select></div>
     <div><label for="show">Show</label><select id="show">
       <option value="0">Coded only</option><option value="1">Coded + imputed</option>
-      <option value="2" selected>+ modelled states</option><option value="3">+ population on stateless land</option></select></div>
+      <option value="2" selected>+ modelled states</option><option value="3">+ rough estimates for land without states</option></select></div>
     <div><label for="scale">Colour scale</label><select id="scale"><option value="all">All eras</option><option value="year">This year</option></select></div>
   </div>
 </header>
@@ -102,11 +102,11 @@ table.v td:first-child,table.v th:first-child{text-align:left}
       <div class="sw"><svg width="24" height="14"><rect width="24" height="14" fill="#2370cd" fill-opacity=".55"/><rect width="24" height="14" fill="url(#dotsK)"/></svg>Modelled estimate (T2)</div>
       <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="#2370cd" fill-opacity=".35" stroke="#2370cd"/></svg>Colony: shows its empire's score</div>
       <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg>State without a value</div>
-      <div class="sw"><svg width="24" height="14"><rect x="1" y="1" width="22" height="12" fill="#2370cd" fill-opacity=".55" stroke="#c06a00" stroke-width="2"/></svg>Modelled, in the Americas: likely too high</div>
+      <div class="sw" id="t3key2" hidden><svg width="24" height="14"><rect width="24" height="14" fill="#6aabf1" fill-opacity=".45"/><rect width="24" height="14" fill="url(#crossK)"/></svg>No state: rough estimate (T3)</div>
       <div class="sw" id="t3key" hidden><svg width="24" height="14"><defs><linearGradient id="sg"><stop offset="0" stop-color="#f3ead8"/><stop offset="1" stop-color="#9c6b2f"/></linearGradient></defs><rect width="24" height="14" fill="url(#sg)"/></svg>No state: people per km² (0.1 to 30+)</div>
     </div>
     <h2>Register</h2>
-    <p class="sub" style="font-size:13px;margin-bottom:8px">Dot = value, line = 90 % range. Filled dot: coded; pale: partly imputed; ring: modelled. ⚠ = modelled in the Americas.</p>
+    <p class="sub" style="font-size:13px;margin-bottom:8px">Dot = value, line = 90 % range. Filled dot: coded; pale: partly imputed; ring: modelled.</p>
     <div class="reg" id="reg"></div>
   </aside>
 </div>
@@ -117,13 +117,15 @@ table.v td:first-child,table.v th:first-child{text-align:left}
     <table class="v" id="regtab"></table></div>
   <div><h2>Bias check</h2>
     <p id="bias"></p>
-    <p>The model is trained on Seshat, which samples Eurasia far more than Africa and the Americas. Region is not a model input. Adding it moves estimates for uncoded states very little (see the tooltip of each modelled state). The bigger problem is that neighbour features already carry regional information.</p></div>
+    <p>The model is trained on Seshat, which samples Eurasia far more than Africa and the Americas. Region is not a model input. Adding it moves estimates for uncoded states very little (see the tooltip of each modelled state). The bigger problem is that neighbour features already carry regional information.</p>
+    <p>Adding 1,256 societies from the Ethnographic Atlas and the Standard Cross-Cultural Sample fixed the Americas but made held-out errors worse in Africa, Europe and East Asia. So the map uses it only for the Americas and for land without states.</p></div>
   <div><h2>Method in brief</h2>
     <p>Gradient-boosted quantile regression, one model per measure, trained on every Seshat-coded polity in all 16 frames (2000 BCE to 1900 CE). Inputs: polygon area, HYDE population and urban population, density, year, how long the polity lasted, and the scores of nearby and preceding coded polities. The 90 % ranges are widened so that 90 % of held-out values fall inside them, for whole held-out regions.</p>
     <p>Modelled states are smoothed over time: where the same polygon exists in neighbouring frames up to 200 years apart, its estimate is averaged with them (weights ¼, ½, ¼). This changes SPC1 by 0.1 on average. Frames are uneven: every 500 years before 1000 CE, then every century. The 1500 BCE and 500 BCE population layers are interpolated by HYDE.</p>
-    <p>Land with no state polygon gets no complexity estimate. A population-only model was tried and failed the held-out test on low-complexity societies (typical error 3.6 SPC1 points), so the map shows HYDE population there instead.</p></div>
+    <p>Land with no state polygon gets a rough SPC1 estimate per 2° cell, from local population density and nearby states. It is trained on ethnographic societies (mostly described 1850 to 1950) and assumes the link between density and complexity held earlier too. On held-out regions its typical error is 1.3 points; guessing the average gives 1.4. Treat it as "small-scale society" versus "chiefdom-like", not as a precise score. Other measures show population density there instead.</p>
+    <p>Ethnographic codes were mapped onto Seshat's scale (levels of jurisdiction, community size, writing, money) and calibrated on 23 societies that both sources describe. The two still differ by about 1.2 SPC1 points for the same society.</p></div>
   <div><h2>Credits</h2>
-    <p>Seshat Global History Databank (CC BY-NC-SA, non-commercial). Cliopatria, Bennett et al. 2025 (CC BY 4.0). HYDE 3.3, Klein Goldewijk et al. (CC BY). Natural Earth. Turchin et al. 2018, PNAS 115(2). Estimates on Seshat's scale, not a ranking of civilisations.</p></div>
+    <p>Seshat Global History Databank (CC BY-NC-SA, non-commercial). Cliopatria, Bennett et al. 2025 (CC BY 4.0). HYDE 3.3, Klein Goldewijk et al. (CC BY). Natural Earth. Turchin et al. 2018, PNAS 115(2). D-PLACE, Kirby et al. 2016 (CC BY-NC 4.0): Ethnographic Atlas, Murdock et al. 1999; Standard Cross-Cultural Sample, Murdock and White 1969; complexity scales, Murdock and Provost 1973. Estimates on Seshat's scale, not a ranking of civilisations.</p></div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
@@ -142,18 +144,19 @@ let data,meta,land,dim="SPC1",show=2,scaleMode="all",curK=1,fi=13,timer=null;
 const cache=new Map();
 const yl=y=>y<0?`${-y} BCE`:`${y} CE`;
 function cellFeats(d){if(d._cells)return d._cells;const h=1;
-  d._cells=d.cells.map(([x,y,den])=>({type:"Feature",properties:{density:den,lon:x,lat:y},geometry:{type:"Polygon",coordinates:[[[x-h,y-h],[x-h,y+h],[x+h,y+h],[x+h,y-h],[x-h,y-h]]]}}));return d._cells}
+  d._cells=d.cells.map(([x,y,den,v,lo,hi,out])=>({type:"Feature",properties:{density:den,lon:x,lat:y,v,lo,hi,out},geometry:{type:"Polygon",coordinates:[[[x-h,y-h],[x-h,y+h],[x+h,y+h],[x+h,y-h],[x-h,y-h]]]}}));return d._cells}
 const load=i=>{const y=meta.frames[i].year;if(!cache.has(y))cache.set(y,fetch(`frames/${y}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));return cache.get(y)};
-const amer=p=>p.tier==="T2"&&p.region==="Americas";
+
 const svg=d3.select("#map"),defs=svg.append("defs"),g=svg.append("g");
 const pat=(id,w,draw)=>{const p=defs.append("pattern").attr("id",id).attr("patternUnits","userSpaceOnUse").attr("width",w).attr("height",w);draw(p)};
 for(const s of ["","K"]){
   pat("hatch"+s,5,p=>p.attr("patternTransform","rotate(45)").append("rect").attr("width",1.8).attr("height",5).attr("fill","#fff").attr("fill-opacity",.75));
+  pat("cross"+s,6,p=>{p.append("path").attr("d","M0,0L6,6M6,0L0,6").attr("stroke","#fff").attr("stroke-width",.8).attr("stroke-opacity",.7)});
   pat("dots"+s,5,p=>p.append("circle").attr("cx",2.5).attr("cy",2.5).attr("r",1.1).attr("fill","#fff").attr("fill-opacity",.9));
 }
 const clip=defs.append("clipPath").attr("id","landclip");
 const proj=d3.geoEqualEarth(),path=d3.geoPath(proj);
-const zoom=d3.zoom().scaleExtent([1,12]).on("zoom",e=>{curK=e.transform.k;g.attr("transform",e.transform);g.selectAll(".st").attr("stroke-width",.6/curK);g.selectAll(".am").attr("stroke-width",1.6/curK)});
+const zoom=d3.zoom().scaleExtent([1,12]).on("zoom",e=>{curK=e.transform.k;g.attr("transform",e.transform);g.selectAll(".st").attr("stroke-width",.6/curK)});
 svg.call(zoom);
 $("zin").onclick=()=>svg.transition().call(zoom.scaleBy,1.6);$("zout").onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);
 const lvl=p=>p.tier==="T0"?0:p.tier==="T1"?1:p.tier==="T2"?2:9;
@@ -172,28 +175,33 @@ function draw(){
   clip.selectAll("path").data(land.features).join("path").attr("d",path);
   g.append("path").datum({type:"Sphere"}).attr("d",path).attr("fill","var(--sea)");
   g.append("g").selectAll("path").data(land.features).join("path").attr("d",path).attr("fill","var(--land)");
-  $("t3key").hidden=show<3;
+  const c=color(),t3=show>=3&&dim==="SPC1";
+  $("t3key").hidden=!(show>=3&&!t3);$("t3key2").hidden=!t3;
   if(show>=3){
     const cg=g.append("g").attr("clip-path","url(#landclip)");
-    cg.selectAll("path").data(cellFeats(data)).join("path").attr("d",path).attr("fill",f=>SAND(Math.max(f.properties.density,0.1)))
+    cg.selectAll("path").data(cellFeats(data)).join("path").attr("d",path)
+      .attr("fill",f=>t3?c(f.properties.v):SAND(Math.max(f.properties.density,0.1))).attr("fill-opacity",t3?.45:1)
       .on("mousemove",(e,f)=>cellTip(e,f.properties)).on("mouseleave",hide);
+    if(t3)g.append("rect").attr("pointer-events","none").attr("clip-path","url(#landclip)").attr("x",-1e4).attr("y",-1e4).attr("width",2e4).attr("height",2e4).attr("fill","url(#cross)");
   }
-  const c=color(),fs=data.features.slice().sort((a,b)=>b.properties.area_km2-a.properties.area_km2);
+  const fs=data.features.slice().sort((a,b)=>b.properties.area_km2-a.properties.area_km2);
   const base=g.append("g").selectAll("path").data(fs).join("path").attr("d",path).attr("class","st")
     .attr("fill",f=>{const p=f.properties;return shown(p)?c(p.v[dim]):(show>=3?"none":"var(--land)")})
     .attr("fill-opacity",f=>{const p=f.properties;return !shown(p)?1:p.colony_of?.35:p.tier==="T2"?.55:1})
-    .attr("stroke",f=>{const p=f.properties;return !shown(p)?"var(--uncoded)":amer(p)?"#c06a00":p.colony_of?c(p.v[dim]):"var(--edge)"})
+    .attr("stroke",f=>{const p=f.properties;return !shown(p)?"var(--uncoded)":p.colony_of?c(p.v[dim]):"var(--edge)"})
     .attr("stroke-dasharray",f=>shown(f.properties)?null:"3 2").attr("stroke-width",.6/curK);
   g.append("g").attr("pointer-events","none").selectAll("path").data(fs.filter(f=>shown(f.properties)&&!f.properties.colony_of&&imputed(f.properties))).join("path")
     .attr("d",path).attr("fill",f=>f.properties.tier==="T2"?"url(#dots)":"url(#hatch)");
-  base.filter(f=>shown(f.properties)&&amer(f.properties)).raise().attr("stroke-width",1.6/curK).classed("st",false).classed("am",true);
   base.style("cursor","pointer").on("mousemove",(e,f)=>tip(e,f.properties)).on("click",(e,f)=>tip(e,f.properties)).on("mouseleave",hide);
   legend(c);register(c);
 }
 const hide=()=>$("tip").style.display="none";
 function place(e,h){const t=$("tip"),r=$("fig").getBoundingClientRect();t.innerHTML=h;t.style.display="block";
   t.style.left=Math.min(e.clientX-r.left+14,r.width-310)+"px";t.style.top=Math.max(4,Math.min(e.clientY-r.top+14,r.height-t.offsetHeight-8))+"px"}
-function cellTip(e,p){place(e,`<strong>No state polygon</strong><span class="m">2° cell · ${esc(yl(data.year))}</span><br>${esc(p.density.toFixed(p.density<1?2:1))} people per km² (HYDE 3.3)<br><span class="m">No complexity estimate: the model failed its test for societies without states.</span>`)}
+function cellTip(e,p){let h=`<strong>No state polygon</strong><span class="m">2° cell · ${esc(yl(data.year))}</span><br>${esc(p.density.toFixed(p.density<1?2:1))} people per km² (HYDE 3.3)`;
+  if(p.v!=null)h+=`<br>SPC1, rough estimate (T3): <b>${esc(p.v.toFixed(1))}</b><br><span class="m">90 % range ${esc(p.lo.toFixed(1))} to ${esc(p.hi.toFixed(1))}. Learned from ethnographic societies of 1850 to 1950; held-out error about 1.3.</span>`;
+  if(p.out)h+=`<br><span class="warn">Density outside the range of the ethnographic societies.</span>`;
+  place(e,h)}
 function tip(e,p){
   const nm=DIMS.find(d=>d[0]===dim)[1];
   let h=`<strong>${esc(p.name)}</strong><span class="m">${esc(yl(data.year))} · ${esc(Math.round(p.area_km2).toLocaleString())} km² polygon${p.region?" · "+esc(p.region):""}</span><br>`;
@@ -206,9 +214,9 @@ function tip(e,p){
   if(p.tier==="T2"){
     if(dim==="SPC1"&&p.spc1_with_region!=null)h+=`<br><span class="m">With region as an input: ${esc(p.spc1_with_region.toFixed(2))}</span>`;
     const rc=meta.region_check[p.region];if(rc)h+=`<br><span class="m">Held-out test for ${esc(p.region)}: typical SPC1 error ${esc(rc.mae.toFixed(2))}, bias ${rc.bias>0?"+":""}${esc(rc.bias.toFixed(2))} (${rc.n} states)</span>`;
-    if(amer(p))h+=`<br><span class="warn">⚠ Americas: held-out tests show estimates here run too high.</span>`;
+    if(p.ethno)h+=`<br><span class="m">Estimated with ethnographic societies added to the training data (Americas only).</span>`;
     if(p.outside)h+=`<br><span class="warn">Outside the size or density range the model was trained on.</span>`;
-    if(dim==="SPC1"&&p.smooth)h+=`<br><span class="m">Smoothing over time moved SPC1 by ${p.smooth>0?"+":""}${esc(p.smooth.toFixed(2))}</span>`;
+    if(dim==="SPC1"&&p.smooth&&Math.abs(p.smooth)>=0.005)h+=`<br><span class="m">Smoothing over time moved SPC1 by ${p.smooth>0?"+":""}${esc(p.smooth.toFixed(2))}</span>`;
     if(p.seshat_id)h+=`<br><span class="m">Seshat ID ${esc(p.seshat_id)} exists but has no data for ${esc(yl(data.year))}.</span>`;
   }else{h+=`<br><span class="m">Seshat: ${esc(p.seshat_name)} (${esc(p.seshat_id)}, ${esc(p.seshat_years.join(" to "))}); ${Math.round(p.coded_share*100)} % of variables coded</span>`}
   if(!shown(p))h+=`<br><span class="m">Hidden by the Show setting.</span>`;
@@ -226,7 +234,7 @@ function register(c){
   const [a,b]=c.domain(),x=v=>Math.max(0,Math.min(100,(v-a)/(b-a)*100));
   $("reg").innerHTML=rows.length?rows.map(p=>{const imp=imputed(p),lo=imp&&p.lo[dim]!=null?p.lo[dim]:p.v[dim],hi=imp&&p.hi[dim]!=null?p.hi[dim]:p.v[dim];
     const cls=p.tier==="T2"?"t2":imp?"t1":"";
-    return `<div class="row"><b title="${esc(p.name)}">${esc(p.name)}${p.tier==="T2"?` <small>est.${amer(p)?" ⚠":""}</small>`:""}</b><span class="trk"><i style="left:${x(lo)}%;width:${Math.max(0,x(hi)-x(lo))}%"></i><u class="${cls}" style="left:${x(p.v[dim])}%"></u></span><em>${esc(fmt(dim,p.v[dim]))}</em></div>`}).join(""):"<p class='sub'>Nothing to list for this setting.</p>";
+    return `<div class="row"><b title="${esc(p.name)}">${esc(p.name)}${p.tier==="T2"?" <small>est.</small>":""}</b><span class="trk"><i style="left:${x(lo)}%;width:${Math.max(0,x(hi)-x(lo))}%"></i><u class="${cls}" style="left:${x(p.v[dim])}%"></u></span><em>${esc(fmt(dim,p.v[dim]))}</em></div>`}).join(""):"<p class='sub'>Nothing to list for this setting.</p>";
 }
 $("dim").onchange=e=>{dim=e.target.value;draw()};
 $("show").onchange=e=>{show=+e.target.value;draw()};
@@ -251,7 +259,8 @@ Promise.all([fetch("meta.json").then(r=>r.json()),fetch("land.json").then(r=>r.j
   const rc=Object.entries(m.region_check).sort((a,b)=>b[1].mae-a[1].mae);
   $("regtab").innerHTML=`<tr><th>Held-out region</th><th>States</th><th>Error</th><th>Bias</th></tr>`+rc.map(([k,r])=>`<tr><td>${esc(k)}</td><td>${r.n}</td><td>${esc(r.mae.toFixed(2))}</td><td>${r.bias>0?"+":""}${esc(r.bias.toFixed(2))}</td></tr>`).join("");
   const am=m.region_check.Americas;
-  $("bias").textContent=am?`The weakest result is the Americas: held out, the model overestimates them by ${am.bias.toFixed(1)} SPC1 points on average and its range catches only ${Math.round(am.cov*100)} % of true values. Modelled states there have an orange outline and a ⚠ in the register.`:"";
+  const am0=m.region_check_seshat_only&&m.region_check_seshat_only.Americas;
+  $("bias").textContent=am?`The Americas were the weakest result: held out, the Seshat-only model overestimated them by ${am0?am0.bias.toFixed(1):"2"} SPC1 points. With ethnographic societies added, the bias there is ${am.bias>0?"+":""}${am.bias.toFixed(1)} and the typical error ${am.mae.toFixed(1)}, still the largest of any region.`:"";
   new ResizeObserver(()=>data&&draw()).observe($("fig"));
   return go(fi);
 }).catch(err=>{console.error(err);const s=$("status");if(s)s.textContent="Could not load map data."});
